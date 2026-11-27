@@ -233,6 +233,4 @@
 .live p.touch-only { display: block !important; }
 .live .mouse-only { display: none !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-.live #wall, .live .stage-box { animation: none !important; }
-}
+/* the live preview moves whatever Windows' "Animation effects" says (owner, 27 Nov) */
