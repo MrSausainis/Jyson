@@ -3,6 +3,98 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.1.1
+
+Jyson 1.1.1 makes Mochi and the taskbar smooth: they are now drawn and moved by your graphics card.
+
+**Everything is free until New Year**, with or without an account. The Jyson taskbar now replaces Windows' taskbar from the first start; switch it off in Settings > Taskbar.
+
+### Jyson Mochi
+
+- Grows, shrinks and changes shape smoothly, at your monitor's own refresh rate.
+- **Liquid glass:** what is behind Mochi shows through softly, with a thin light edge. Clear and Prism bend it like a lens. Pick one in Settings > Mochi > Look.
+- **File shelf:** drop files on Mochi to ask Jyson about them, keep them at hand for a day, or save them in Files. Drag them out again when you need them.
+- New screenshots and downloads can be dragged straight from Mochi into Discord, a browser or a folder.
+- **Clipboard:** what you copied is a page of Mochi, with texts and pictures apart. API keys in it are hidden.
+- Files and clips can be dragged out of Jyson's window: to Mochi, Discord or a folder. Jyson asks before it copies a big file.
+- A timer beside your music becomes a small shape of its own.
+- **Chat in Mochi:** ask (Ctrl+Alt+A), read the answer, regenerate it or ask on in the same small card, or open it in the full chat. Sums, units and money ("45 eur to usd") are answered while you type.
+- Click Mochi to ask, right-click it for notes, clips and the microphone. Type "7 min" and it is a timer.
+- Spotify: search with covers, the queue of what plays next, and volume and mute that work on Spotify alone.
+
+### Taskbar
+
+- App icons rise gently under the pointer, without lag.
+- Right-click the bar anywhere: Task Manager, the desktop and the bar's settings.
+- Start and the Wi-Fi / sound panel open at once and grow out of the bar. They can be liquid glass too.
+- Tray icons on the bar, two rows of apps, a notification centre, and a +N button for apps that don't fit.
+- Click a widget for a card with everything it knows: weather, this PC, network, battery.
+- Start shows the busiest apps and what fills your drive.
+- Type "restart" or "shut down" in Start and press Enter twice. Right-click an app to run it as administrator.
+- The keyboard shortcuts (Win, Win+D) are switched off for as long as a game runs.
+
+### Clips
+
+- Records full-screen games only, unless you choose otherwise.
+- A saved clip is copied for Discord with one click, or dragged straight out of Mochi.
+- CS2 highlights: a 4K or an ace saves a clip by itself.
+- Leave the PC sound, Discord or your microphone out of a saved clip.
+- "Hide from clips and streams" keeps Mochi and the taskbar on your screen only.
+
+### AI and voice
+
+- Answers start sooner: when one AI service is overloaded, Jyson goes straight to another.
+- Jyson starts speaking at the first finished sentence.
+- Fish Audio voices: your own key and the link of any voice there (Settings > Voice & Audio).
+- Searches the web only when the answer needs it.
+- Settings > Memory > Personalization: your own instructions, tone and style.
+- "Play my liked songs" works. Weather answers come as a card.
+- **Search chats** (Ctrl+K): find any old chat by its words.
+- A new chat is named after what it is about.
+
+### Games and power
+
+- Settings > System > Power: Performance for games, and quiet and cool when you are away.
+- Much less work in the background. Fixed: after a few hours, starting a song could drop a game to 3 FPS.
+
+### Also fixed
+
+- A question could hang for two minutes when the AI service was busy.
+
+## 1.0.1
+
+Bug fixes after the first week of Jyson 1.0.
+
+### Voice
+
+- Hears "Jyson" much more often (about 15 of 20 tries instead of 8).
+- "Clip the last 30 seconds" / "two minutes" saves a clip of that length right away.
+- "What's the weather tomorrow?" is answered on your PC in about a second (also "koks oras rytoj").
+- "Turn the volume up to the max" sets 100 %.
+- Two actions in one sentence ("open Notepad and then tell me a joke") each run.
+- Asked by voice with Read aloud off, the answer opens on Jyson Mochi by itself.
+
+### AI
+
+- Gemini answers after an action no longer fail ("I couldn't finish the answer").
+- Jyson no longer says it did something it didn't.
+
+### Jyson Mochi
+
+- Shows the song at once and keeps it while another app (a browser, Discord) makes sound.
+- Less CPU while music plays.
+
+### Taskbar
+
+- New Surface setting: Opaque, Acrylic, Clear (fully see-through) and Clear with blur. The Clear theme is really clear now.
+- Hover highlight at once; icons rise and fall more smoothly. Lighter on the CPU.
+- Win, Win+S and Win while dragging a window open Jyson's Start, not Windows'.
+- The Sun widget no longer says "no location".
+
+### Clips
+
+- Long recordings: the timeline shows readable times and pictures (an 87 min recording had none).
+
 ## 1.0.0 - first public version
 
 Jyson 1.0 is the first version for everyone. Versions 2.1 to 2.4 were private tests with a few people; they are

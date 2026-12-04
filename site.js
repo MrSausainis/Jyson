@@ -3,8 +3,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_iS9do7OPQuY-zEeAFfSrWQ_zA_IAObI";
 
 const SHOTS = {
   chat: ["A chat with Jyson planning a 250 euro weekend in Riga.", "Ask anything. Answers are formatted, and you can copy, rename, export or delete a chat."],
-  activity: ["The activity list open over a chat, showing recent commands and a photo from the phone.", "Commands you gave by voice, typing or phone, with what happened. Run one again with one click."],
-  files: ["The Files page with photos and documents received from the phone.", "Files from your phone land here, not on your Desktop. Search, filter and open them."],
+  activity: ["The Activity page with recent commands.", "Commands you gave by voice or typing, with what happened. Run one again with one click."],
+  files: ["The Files page with photos and documents.", "Photos, videos, clips and documents in one place. Search, filter and open them."],
   notes: ["The Notes page with a pinned note, open notes and a finished one.", "Notes you or Jyson saved. Pin, tick off, copy or delete them."],
 };
 document.querySelectorAll(".tour-tab").forEach((tab) => tab.addEventListener("click", () => {
@@ -112,8 +112,8 @@ Promise.all([
   const fact = document.getElementById("membershipFact");
   const line = document.getElementById("trialLine");
   if (release) {
-    if (fact) fact.innerHTML = `<strong>Free release membership.</strong> Every account made before ${longDate(release)} gets all features free until that day. No card, nothing to pay, and it ends by itself.`;
-    if (line) line.textContent = "";
+    if (fact) fact.innerHTML = `<strong>Free until ${longDate(release)}.</strong> Every feature, no card. Nothing is charged afterwards.`;
+    if (line) line.textContent = "After New Year the basics stay free: chat, voice, music on Mochi and the taskbar. The extras come with a plan.";
   } else if (trialOpen && p.trial_on_signup) {
     if (fact) fact.innerHTML = `<strong>Free trial.</strong> Every new account gets every feature for ${days} days. No card, nothing to pay, and it ends by itself.`;
     if (line) line.textContent = `${days}-day free trial for every new account. No card needed.`;
@@ -125,8 +125,10 @@ Promise.all([
     if (fact) fact.innerHTML = "<strong>Free to start.</strong> Jyson works on Free, no card needed.";
     if (line) line.textContent = "";
   }
+  if (!release) document.querySelectorAll("[data-free]").forEach((e) => { e.textContent = e.dataset.free; });   // after New Year
   const note = document.getElementById("pricingNote");
   if (note) note.textContent = show && p.checkout_open ? "Every plan has every feature. Pay on your account page; cancel any time."
+    : release ? `Everything is free until ${longDate(release)}, with or without an account.` + (show ? " These are the planned prices after that. Nothing can be bought yet." : "")
     : show ? "These are the planned prices. Paid plans aren't on sale yet while we finish the paperwork - until then the free trial gives you every paid feature."
     : trialOpen ? "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until prices are announced, the free trial gives you everything the paid version has: every feature, no card, and it ends by itself."
     : "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until then Jyson works on Free.";

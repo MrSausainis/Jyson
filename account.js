@@ -790,7 +790,7 @@ async function refreshSession(){
   el("planManage").classList.toggle("hidden", !paid);
   const planNote = source === "manual" ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
     : source === "trial" && Number.isFinite(expiresAt) && expiresAt > Date.now()
-      ? (effectiveEntitlement.tier_id === "release" ? "Free for everyone during the release, until " : "Your free trial runs until ")
+      ? (effectiveEntitlement.tier_id === "release" ? "Everything is free for everyone until " : "Your free trial runs until ")
         + `${longDay(expiresAt)}. No card, nothing to pay, and it ends by itself.`
     : !SALES_OPEN && !paid ? "Paid plans aren't on sale yet while we finish the paperwork. Until prices are announced, the free trial gives you every paid feature." : "";
   el("planManual").textContent = planNote;
