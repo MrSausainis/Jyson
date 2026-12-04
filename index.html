@@ -44,10 +44,11 @@
 <main id="main-content">
   <section class="hero2">
     <div class="shell">
+      <div class="hero2-top">
       <div class="hero2-copy">
         <p class="pill">AI assistant for Windows</p>
         <h1>Your PC, with a little life at the top.</h1>
-        <p class="hero-copy">An assistant you can talk to, a notch called Mochi, a taskbar that's yours and clips of the last 30 seconds. Try it right here.</p>
+        <p class="hero-copy">An assistant you can talk to, a notch called Mochi, a taskbar that's yours and clips of the last 30 seconds.</p>
         <div class="hero-actions">
           <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-AI-Setup.exe">Download for Windows</a>
           <button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button>
@@ -55,6 +56,21 @@
         </div>
         <p class="dl-phone-note">Jyson is a Windows PC app. Open this page on your PC to download it.</p>
         <p class="hero-meta2">Free · 14-day trial of everything · Windows 11</p>
+        <details class="first-launch dl" id="firstLaunch">
+          <summary>First launch? Windows may stop it once</summary>
+          <ol>
+            <li>Open <strong>Jyson-AI-Setup.exe</strong> from this page.</li>
+            <li>"Windows protected your PC" appears: click <strong>More info</strong>.</li>
+            <li>Click <strong>Run anyway</strong>.</li>
+          </ol>
+          <p>Windows shows this for new apps without a paid code-signing certificate. Jyson doesn't have one yet.</p>
+        </details>
+      </div>
+      <figure class="hero-film">
+        <video id="heroFilm" src="img/mochi.mp4" poster="img/mochi-poster.webp" width="560" height="350" autoplay muted loop playsinline aria-label="Jyson Mochi at the top of the screen: the song with its controls, then a question and its answer."></video>
+        <button type="button" id="heroFilmPause" aria-pressed="false">Pause</button>
+        <figcaption>Mochi, filmed on a real PC</figcaption>
+      </figure>
       </div>
       <div class="live" id="try">
       <div class="stage-box">
@@ -241,7 +257,7 @@
           <p>Every feature for a year - about a third off the monthly price.</p>
         </article>
         <article class="plan plan-offer" id="lifetimePlan">
-          <div class="plan-badge">Launch offer</div>
+          <div class="plan-badge">Founders</div>
           <h3>Lifetime</h3>
           <div class="plan-price"><span data-price="lifetime">16.99</span> <span data-currency>EUR</span><small>once</small></div>
           <p id="lifetimeTerms">For the first 100 people, until 31 December.</p>
@@ -252,6 +268,14 @@
       <div class="plans-hold" id="plansHold">
         <strong id="plansHoldTitle">Plans open soon.</strong>
         <span id="plansHoldText">The prices go up here at launch. Until then: Jyson on Free, or every feature with a free trial.</span>
+      </div>
+      <div class="notify" id="notify">
+        <div>
+          <strong>Want to know when plans open?</strong>
+          <p id="foundersLine">The first people to join get the Founders price: pay once, keep every feature.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:Jysonsupport@gmail.com?subject=Tell%20me%20when%20Jyson%20plans%20open&amp;body=Please%20e-mail%20me%20once%20when%20the%20plans%20open.">Notify me</a>
+        <p class="notify-note">Opens your e-mail app with a ready message to Jysonsupport@gmail.com. You get one answer, when plans open. Nothing is paid or reserved.</p>
       </div>
       <p class="plans-trial" id="trialLine">Start on Free, or take a free 14-day trial from your account page - every feature, no card, and it ends by itself.</p>
     </div>
@@ -278,7 +302,7 @@
           <div class="fact-list">
             <div class="fact"><div><strong>No account needed to try it.</strong> An account adds the free trial and synced appearance settings.</div></div>
             <div class="fact"><div id="membershipFact"><strong>Free trial.</strong> Every feature for 14 days, started from your account page when you want. No card, nothing to pay, and it ends by itself.</div></div>
-            <div class="fact"><div><strong>The installer is not code-signed yet.</strong> Windows SmartScreen may warn the first time. Updates are checked with a signature before they install.</div></div>
+            <div class="fact"><div><strong>The installer is not code-signed yet.</strong> Windows SmartScreen may warn the first time: click <strong class="inline">More info</strong>, then <strong class="inline">Run anyway</strong>. Updates are checked with a signature before they install.</div></div>
           </div>
           <div class="notice">Download only from the official GitHub release linked on this page. See <a href="security.html#downloads">download security</a>.</div>
         </div>

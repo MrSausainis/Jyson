@@ -18,6 +18,7 @@ const publicFiles = [
   "site.css", "site.js", "live.css", "live.js", "account.js", "favicon.svg", "logo.svg",
   "vendor/supabase-2.117.2.min.js",
   "img/app-chat.png", "img/app-activity.png", "img/app-activity-phone.webp", "img/app-files.png", "img/app-notes.png",
+  "img/mochi.mp4", "img/mochi-poster.webp",
   "robots.txt", "sitemap.xml", "extensions_manifest.json",
   "_headers", ".well-known/security.txt",
 ];

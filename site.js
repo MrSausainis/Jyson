@@ -75,12 +75,19 @@ Promise.all([
     document.getElementById("lifetimeTerms").textContent = terms.length ? `For ${terms.join(", ")}.` : "Pay once, keep it.";
     if (typeof life.left === "number" && life.limit > 0) {
       document.getElementById("lifetimeBar").style.width = `${Math.min(100, 100 * life.taken / life.limit)}%`;
-      document.getElementById("lifetimeLeft").textContent = life.open ? `${life.left} of ${life.limit} left` : "This offer has ended.";
+      document.getElementById("lifetimeLeft").textContent = life.open ? `${life.left} of ${life.limit} Founder spots left` : "This offer has ended.";
     } else if (life.open === false) {
       document.getElementById("lifetimeLeft").textContent = "This offer has ended.";
     }
     plan.classList.toggle("plan-soldout", life.open === false);
   }
+
+  // while nothing can be bought: "Notify me", with how many Founder spots there really are (from the database)
+  const founders = document.getElementById("foundersLine");
+  document.getElementById("notify").hidden = p.checkout_open === true;
+  if (life.open === false || !(life.limit > 0)) founders.textContent = "One e-mail, on the day they open.";
+  else if (typeof life.left === "number") founders.textContent =
+    `The first ${life.limit} people get the Founders price: pay once, keep every feature. ${life.left} of ${life.limit} spots left.`;
 
   // the plans themselves, or why they are not here yet
   const show = p.show_plans === true;
@@ -124,6 +131,17 @@ Promise.all([
     : trialOpen ? "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until prices are announced, the free trial gives you everything the paid version has: every feature, no card, and it ends by itself."
     : "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until then Jyson works on Free.";
 }).catch(() => { /* the written texts stay */ });
+
+// The film at the top: it can be paused. A download opens the three steps of Windows' first-launch warning.
+document.getElementById("heroFilmPause").addEventListener("click", (event) => {
+  const film = document.getElementById("heroFilm");
+  film.paused ? film.play() : film.pause();
+  event.target.textContent = film.paused ? "Play" : "Pause";
+  event.target.setAttribute("aria-pressed", String(film.paused));
+});
+document.querySelectorAll("a.dl").forEach((link) => link.addEventListener("click", () => {
+  document.getElementById("firstLaunch").open = true;
+}));
 
 // The Discord server window, only after a click (it is Discord's page and sets Discord's cookies).
 document.getElementById("discordLoad")?.addEventListener("click", () => {
