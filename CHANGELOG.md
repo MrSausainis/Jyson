@@ -3,6 +3,51 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.2.0
+
+Jyson 1.2.0 brings new taskbar themes, a more useful Mochi and a Jyson that knows itself.
+
+**Everything is still free until New Year**, with or without an account.
+
+### Taskbar themes
+
+- Eight new looks: Obsidian glass, Alabaster, Pure lens, Chroma (takes its colour from your wallpaper), Carbon matte, Overclock, Nordic mist and Paper. Pick one in Settings > Taskbar.
+- Text stays readable on a see-through bar, on any wallpaper.
+- Widgets are thicker and easy to read on light bars too. CPU and memory are two rings.
+- Fixed: a bar moved to the top could leave its old picture behind.
+
+### Jyson Mochi
+
+- The Command Center's big buttons are the switches you use all day, each showing its state: your microphone, sound output, sound level, Do not disturb, Night light and Game mode.
+- **Sound output:** click it and pick your speakers or headset from a list.
+- Right-click a button for its second action (Open Jyson and New chat are on Settings and Ask).
+- Play / pause no longer jumps around when you click it fast.
+- Touchpads scroll through Mochi's layers smoothly.
+
+### Taskbar and Start
+
+- The search button opens Jyson's Start. Click it again to close it.
+- App icons no longer tremble as they rise under the pointer.
+
+### Calendar
+
+- Add to your calendar by voice or chat: "add the dentist to my calendar on Friday at 3 pm", "put mom's birthday in my calendar on 12 December every year".
+- "What's on my calendar this week?" reads what's coming up.
+- "Remind me to call the dentist on Friday at 3" saves a reminder for that day, kept even if Jyson restarts.
+
+### AI
+
+- Jyson knows its own features and settings in detail, and answers questions about itself from its guide.
+
+### Games
+
+- A game whose launcher is still starting (a cold Steam) gets up to 3 minutes before Jyson says it didn't start.
+- Closing a game from the taskbar: Jyson waits for it to close and asks in plain words before forcing it.
+
+### Also fixed
+
+- The desktop clock looks like the real Mond: its wide spacing and the right letters.
+
 ## 1.1.1
 
 Jyson 1.1.1 makes Mochi and the taskbar smooth: they are now drawn and moved by your graphics card.
