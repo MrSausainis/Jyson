@@ -161,7 +161,7 @@
         <div class="summary-card"><div class="summary-label">Theme</div><div class="summary-value" id="overviewTheme">—</div><div class="summary-note">Used next time you sign in to Jyson</div></div>
         <div class="summary-card"><div class="summary-label">Account name</div><div class="summary-value" id="overviewName">—</div><div class="summary-note">Shown with your review</div></div>
       </div>
-      <div class="action-band">
+<div class="action-band">
         <div><h3>Get the latest Jyson</h3><p>The official installer, straight from the GitHub release.</p></div>
         <div class="actions">
           <button class="btn btn-secondary" data-open-section="plan">See my plan</button>
@@ -182,16 +182,15 @@
         <div class="summary-note" id="dashSource" hidden>—</div>
 
         <div id="planChoose" class="hidden">
-          <label class="check-row" for="startNow"><input type="checkbox" id="startNow" /><span>Start my plan right away. If I withdraw within 14 days, a subscription gives back the part I didn't use, and lifetime gives back the whole payment.</span></label>
+          <label class="check-row" for="startNow"><input type="checkbox" id="startNow" /><span>I agree that Pro access starts immediately upon payment confirmation, and I acknowledge that I lose my 14-day EU right of withdrawal once Pro access is activated.</span></label>
           <div class="plan-cards">
-            <div class="plan-card"><h3>Monthly</h3><div class="plan-price">€<span data-plan-price="monthly">2.49</span> <small>/ month</small></div><p>Renews every month. Stop any time.</p><button class="btn btn-primary block" id="upgradeMonthlyBtn">Choose monthly</button></div>
-            <div class="plan-card"><h3>Annual</h3><div class="plan-price">€<span data-plan-price="annual">19.99</span> <small>/ year</small></div><p>About a third off the monthly price.</p><button class="btn btn-secondary block" id="upgradeAnnualBtn">Choose annual</button></div>
-            <div class="plan-card hidden" id="lifetimeCard"><h3>Lifetime</h3><div class="plan-price">€<span data-plan-price="lifetime">16.99</span> <small>once</small></div><p id="lifetimeOffer">Pay once, keep every feature. Launch offer.</p><button class="btn btn-secondary block" id="upgradeLifetimeBtn">Choose lifetime</button></div>
+            <div class="plan-card hidden"><h3>Monthly</h3><div class="plan-price">€<span data-plan-price="monthly">2.49</span> <small>/ month</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeMonthlyBtn" disabled>Coming soon</button></div>
+            <div class="plan-card hidden"><h3>Annual</h3><div class="plan-price">€<span data-plan-price="annual">19.99</span> <small>/ year</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeAnnualBtn" disabled>Coming soon</button></div>
+            <div class="plan-card" id="lifetimeCard"><h3>Founders Edition</h3><div class="plan-price">€<span data-plan-price="lifetime">17</span> <small>once</small></div><p id="lifetimeOffer">One-time payment for permanent Pro access. No recurring subscription.</p><button class="btn btn-primary block" id="upgradeLifetimeBtn">Buy Founders Edition — €17</button></div>
           </div>
-          <p class="panel-lede" style="margin-top:12px;">Payment is handled by Stripe. Card details never reach this website.</p>
+          <p class="panel-lede" style="margin-top:12px;">Payment is processed securely by Paysera LT, UAB. Your bank or card details never reach this website.</p>
         </div>
-
-        <div id="planManage" class="hidden">
+<div id="planManage" class="hidden">
           <div class="plan-actions">
             <button class="btn btn-secondary" id="renewalBtn">Stop renewal</button>
             <button class="btn btn-secondary danger-btn hidden" id="withdrawBtn">Withdraw and get a refund</button>
@@ -199,7 +198,6 @@
           </div>
           <p class="panel-lede" id="planManageNote" style="margin-top:12px;"></p>
         </div>
-
         <p class="panel-lede hidden" id="planManual" style="margin-top:10px;">This plan was given to you by the Jyson team. There is nothing to pay or cancel.</p>
         <div class="hidden" id="planTrial" style="margin-top:14px;">
           <p class="panel-lede" id="planTrialNote"></p>

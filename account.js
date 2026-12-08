@@ -11,7 +11,7 @@ const DOWNLOAD_URL = "https://github.com/MrSausainis/Jyson/releases/latest/downl
 const RESEND_COOLDOWN_SECONDS = 30;
 // Owner, 7 Nov 2026: no paid sales until the seller can register. Since 14 Nov a new account starts on Free and can take
 // a free trial (public.start_trial; one per account every 60 days). Flip with create-checkout's SALES_OPEN at launch.
-const SALES_OPEN = false;
+const SALES_OPEN = true;
 const LEGAL_RELEASE = {
   version: "2026-12-08.1",
   terms_sha256: "0c5c94715b900a7cfb318626e79bd4e9409c2590733834b61c3dafb672d4128c",
@@ -406,13 +406,13 @@ el("downloadBtn").onclick = () => { window.location.href = DOWNLOAD_URL; };
 
 async function startCheckout(tierKey) {
   hideMsg("upgradeMsg");
-  if (tierKey !== "monthly" && tierKey !== "annual" && tierKey !== "lifetime") {
-    showMsg("upgradeMsg", "Unknown plan.", "error");
+  if (tierKey !== "lifetime") {
+    showMsg("upgradeMsg", "Only the €17 Founders Edition is available right now.", "error");
     return;
   }
   if (!el("startNow").checked) {
     el("startNow").closest?.(".check-row")?.classList.add("invalid");
-    showMsg("upgradeMsg", "Tick the box above first, so your plan can start right away.", "error");
+    showMsg("upgradeMsg", "Tick the box above first to confirm immediate activation and the EU withdrawal terms.", "error");
     return;
   }
   if (!await refreshLegalState()) {
@@ -420,21 +420,27 @@ async function startCheckout(tierKey) {
     el("legalPanel").scrollIntoView({ block: "start", behavior: "auto" });
     return;
   }
-  showMsg("upgradeMsg", "Opening checkout...", "ok");
+  showMsg("upgradeMsg", "Opening Paysera checkout...", "ok");
   const { data, error } = await supa.functions.invoke("create-checkout", {
-    // The buyer's request to start now (EU withdrawal rules): a refund on withdrawal is then the unused part.
-    body: { plan: tierKey, immediate_start: true },
+    body: {
+      plan: "lifetime",
+      withdrawal_waiver_accepted: true,
+      legal_version: LEGAL_RELEASE.version,
+    },
   });
   if (error) {
-    showMsg("upgradeMsg", "Couldn't start checkout: " + error.message, "error");
+    let msg = error.message;
+    try { msg = (await error.context.json()).error || msg; } catch {}
+    showMsg("upgradeMsg", "Couldn't start checkout: " + msg, "error");
     return;
   }
   if (data && data.url) {
     window.location.href = data.url;
   } else {
-    showMsg("upgradeMsg", "Checkout didn't return a URL - try again in a moment.", "error");
+    showMsg("upgradeMsg", "Paysera didn't return a checkout URL - try again in a moment.", "error");
   }
 }
+
 el("upgradeMonthlyBtn").onclick = () => startCheckout("monthly");
 el("upgradeAnnualBtn").onclick = () => startCheckout("annual");
 el("upgradeLifetimeBtn").onclick = () => startCheckout("lifetime");
@@ -759,7 +765,8 @@ async function refreshSession(){
   showWrap("dash");
   const displayTier = effectiveEntitlement.tiers?.display_name || effectiveEntitlement.tier_id;
   const source = effectiveEntitlement.tier_source;
-  const sourceLabel = source === "manual" ? "Given by the Jyson team" :
+const sourceLabel = source === "manual" ? "Given by the Jyson team" :
+                      source === "paysera" ? "Paid once - Founders Edition" :
                       source === "stripe" ? (effectiveEntitlement.tier_id === "lifetime" ? "Paid once - lifetime" : "Paid plan") :
                       source === "trial" ? (effectiveEntitlement.tier_id === "release" ? "Free release membership" : "Free trial") :
                       source === "expired" ? "Plan ended" : "Free";
@@ -785,29 +792,31 @@ async function refreshSession(){
     : source === "manual" ? sourceLabel : "";
   el("settingsName").value = profile.account_name;
   // Show only what fits this plan: choices when there is none, controls for a paid one, a note for a given one.
-  const paid = source === "stripe" && effectiveEntitlement.tier_id !== "free";
+const isPayseraOneTime = source === "paysera";
+  const paid = (source === "stripe" || isPayseraOneTime) && effectiveEntitlement.tier_id !== "free";
   el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || source === "manual" || source === "trial");
-  el("planManage").classList.toggle("hidden", !paid);
-  const planNote = source === "manual" ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
+  el("planManage").classList.toggle("hidden", source !== "stripe" || effectiveEntitlement.tier_id === "free");
+  const planNote = isPayseraOneTime ? "Paid once via Paysera — your Founders Edition Pro access is active permanently. There is nothing to renew or cancel."
+    : source === "manual" ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
     : source === "trial" && Number.isFinite(expiresAt) && expiresAt > Date.now()
       ? (effectiveEntitlement.tier_id === "release" ? "Everything is free for everyone until " : "Your free trial runs until ")
         + `${longDay(expiresAt)}. No card, nothing to pay, and it ends by itself.`
-    : !SALES_OPEN && !paid ? "Paid plans aren't on sale yet while we finish the paperwork. Until prices are announced, the free trial gives you every paid feature." : "";
+    : !SALES_OPEN && !paid ? "Paid plans aren't on sale yet while we finish the paperwork." : "";
   el("planManual").textContent = planNote;
   el("planManual").classList.toggle("hidden", !planNote);
-  if (paid) loadSubscription();
+  if (source === "stripe" && effectiveEntitlement.tier_id !== "free") loadSubscription();
   loadTrial();
   if (SALES_OPEN && !paid) loadOffer().catch(() => {});
   if (window.location.hash === "#plan") openDashboardSection("plan");
 
   const checkoutState = params.get("checkout");
   if (checkoutState === "success") {
-    showMsg("dashMsg", "Checkout completed. Stripe may take a moment to refresh your plan access.", "ok");
+    showMsg("dashMsg", "Checkout completed. Paysera may take a moment to refresh your plan access.", "ok");
   } else if (checkoutState === "cancelled") {
     showMsg("dashMsg", "Checkout was cancelled. Your current plan was not changed.", "warn");
   }
   if (params.get("billing") === "return") {
-    showMsg("dashMsg", "Returned from Stripe. Your plan has been refreshed; billing changes can take a moment to sync.", "ok");
+    showMsg("dashMsg", "Returned from Paysera. Your plan has been refreshed; billing changes can take a moment to sync.", "ok");
   }
 
   renderFeatures(effectiveEntitlement.tiers || {});
@@ -986,7 +995,7 @@ async function exportAccountData(){
       },
       profile: profileResult.data, entitlement: entitlementResult.data, review: reviewResult.data || null,
       legal_acceptances: legalResult.data,
-      note: "Basic export of your profile, entitlement, review and selected authentication fields, including user-provided metadata. It does not include payment-provider records, server logs, authentication/session tokens or desktop data. Payment-card data is handled by Stripe and is not stored by this website.",
+      note: "Basic export of your profile, entitlement, review and selected authentication fields, including user-provided metadata. It does not include payment-provider records, server logs, authentication/session tokens or desktop data. Payment-card data is handled by Paysera LT, UAB and is not stored by this website.",
     };
     const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
     const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="jyson-account-data.json"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
