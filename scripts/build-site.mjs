@@ -14,6 +14,7 @@ const publicFiles = [
   "terms-2026-11-07.1.html", "privacy-2026-11-07.1.html",
   "terms-2026-11-14.1.html", "privacy-2026-11-14.1.html",
   "terms-2026-11-20.1.html", "privacy-2026-11-20.1.html",
+  "terms-2026-12-08.1.html", "privacy-2026-12-08.1.html",
   "security.html", "accessibility.html",
   "site.css", "site.js", "live.css", "live.js", "account.js", "favicon.svg", "logo.svg",
   "vendor/supabase-2.117.2.min.js",

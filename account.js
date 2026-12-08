@@ -13,9 +13,9 @@ const RESEND_COOLDOWN_SECONDS = 30;
 // a free trial (public.start_trial; one per account every 60 days). Flip with create-checkout's SALES_OPEN at launch.
 const SALES_OPEN = false;
 const LEGAL_RELEASE = {
-  version: "2026-11-20.1",
-  terms_sha256: "df466a600ed5d1d28e278daeb90044c07f65de34fed30f96725c11bc044ec7db",
-  privacy_sha256: "ee67cc93635ed0c7b8c52e93ed23afba0813da5de355d5e1dd91dff15b40d44b",
+  version: "2026-12-08.1",
+  terms_sha256: "0c5c94715b900a7cfb318626e79bd4e9409c2590733834b61c3dafb672d4128c",
+  privacy_sha256: "ad1360094949171e8d5dba0bb008f29c1fdd720b324563c16724e797226958a4",
 };
 
 // The app's themes (jyson_theme.THEMES): background, surface and accent.
