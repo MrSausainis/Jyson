@@ -457,7 +457,7 @@ async function loadOffer() {
     if (Number.isFinite(value) && value > 0) node.textContent = value.toFixed(2);
   });
   const life = offer?.lifetime || {};
-  el("lifetimeCard").classList.toggle("hidden", life.open !== true);
+  el("lifetimeCard").classList.remove("hidden");
   if (life.open === true) {
     const parts = [];
     if (typeof life.left === "number") parts.push(`${life.left} of ${life.limit} places left`);
@@ -794,7 +794,7 @@ const sourceLabel = source === "manual" ? "Given by the Jyson team" :
   // Show only what fits this plan: choices when there is none, controls for a paid one, a note for a given one.
 const isPayseraOneTime = source === "paysera";
   const paid = (source === "stripe" || isPayseraOneTime) && effectiveEntitlement.tier_id !== "free";
-  el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || source === "manual" || source === "trial");
+  el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || source === "manual");
   el("planManage").classList.toggle("hidden", source !== "stripe" || effectiveEntitlement.tier_id === "free");
   const planNote = isPayseraOneTime ? "Paid once via Paysera — your Founders Edition Pro access is active permanently. There is nothing to renew or cancel."
     : source === "manual" ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
