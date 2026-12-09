@@ -72,22 +72,22 @@ Promise.all([
   if (p.lifetime_until) terms.push(`until ${longDate(p.lifetime_until)}`);
   const plan = document.getElementById("lifetimePlan");
   if (plan) {
-    document.getElementById("lifetimeTerms").textContent = terms.length ? `For ${terms.join(", ")}.` : "Pay once, keep it.";
+    document.getElementById("lifetimeTerms").textContent = terms.length ? `Pay once, keep every feature forever (${terms.join(", ")}).` : "Pay once, keep every feature forever.";
     if (typeof life.left === "number" && life.limit > 0) {
       document.getElementById("lifetimeBar").style.width = `${Math.min(100, 100 * life.taken / life.limit)}%`;
-      document.getElementById("lifetimeLeft").textContent = life.open ? `${life.left} of ${life.limit} Founder spots left` : "This offer has ended.";
+      document.getElementById("lifetimeLeft").textContent = life.open ? `${life.left} of ${life.limit} Lifetime spots left` : "This offer has ended.";
     } else if (life.open === false) {
       document.getElementById("lifetimeLeft").textContent = "This offer has ended.";
     }
     plan.classList.toggle("plan-soldout", life.open === false);
   }
 
-  // while nothing can be bought: "Notify me", with how many Founder spots there really are (from the database)
+  // while nothing can be bought: "Notify me", with how many Lifetime spots there really are (from the database)
   const founders = document.getElementById("foundersLine");
   document.getElementById("notify").hidden = p.checkout_open === true;
   if (life.open === false || !(life.limit > 0)) founders.textContent = "One e-mail, on the day they open.";
   else if (typeof life.left === "number") founders.textContent =
-    `The first ${life.limit} people get the Founders price: pay once, keep every feature. ${life.left} of ${life.limit} spots left.`;
+    `The first ${life.limit} people get Lifetime access with a #1–#${life.limit} badge: pay once, keep every feature. ${life.left} of ${life.limit} spots left.`;
 
   // the plans themselves, or why they are not here yet
   const show = p.show_plans === true;
@@ -177,3 +177,40 @@ function escapeHtml(value){
   div.textContent = value ?? "";
   return div.innerHTML;
 }
+
+(() => {
+  const fill = document.getElementById("scrollFill");
+  if (fill) {
+    let ticking = false;
+    const updateRail = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      fill.style.height = pct.toFixed(2) + "%";
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(updateRail);
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateRail, { passive: true });
+    window.addEventListener("load", updateRail, { passive: true });
+    updateRail();
+  }
+
+  const reveals = document.querySelectorAll(".reveal");
+  if (reveals.length && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("has-reveal");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => observer.observe(el));
+  }
+})();

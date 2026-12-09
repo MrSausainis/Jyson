@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://upiadnvxzpheglvqszvp.supabase.co";
+const SUPABASE_URL = "https://upiadmvxzphegivqszvp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_iS9do7OPQuY-zEeAFfSrWQ_zA_IAObI";
 
 document.querySelectorAll('a[href*="Jyson-AI-Setup.exe"]').forEach((btn) => {

@@ -161,11 +161,11 @@
         <div class="summary-card"><div class="summary-label">Theme</div><div class="summary-value" id="overviewTheme">—</div><div class="summary-note">Used next time you sign in to Jyson</div></div>
         <div class="summary-card"><div class="summary-label">Account name</div><div class="summary-value" id="overviewName">—</div><div class="summary-note">Shown with your review</div></div>
       </div>
-<div class="action-band">
+      <div class="action-band">
         <div><h3>Get the latest Jyson</h3><p>The official installer, straight from the GitHub release.</p></div>
         <div class="actions">
           <button class="btn btn-secondary" data-open-section="plan">See my plan</button>
-          <button class="btn btn-primary" id="downloadBtn">Download</button>
+          <a class="btn btn-primary dl" id="downloadBtn" href="https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-AI-Setup.exe">Download</a>
         </div>
       </div>
       <div class="panel">
@@ -186,11 +186,11 @@
           <div class="plan-cards">
             <div class="plan-card hidden"><h3>Monthly</h3><div class="plan-price">€<span data-plan-price="monthly">2.49</span> <small>/ month</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeMonthlyBtn" disabled>Coming soon</button></div>
             <div class="plan-card hidden"><h3>Annual</h3><div class="plan-price">€<span data-plan-price="annual">19.99</span> <small>/ year</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeAnnualBtn" disabled>Coming soon</button></div>
-            <div class="plan-card" id="lifetimeCard"><h3>Founders Edition</h3><div class="plan-price">€<span data-plan-price="lifetime">17</span> <small>once</small></div><p id="lifetimeOffer">One-time payment for permanent Pro access. No recurring subscription.</p><button class="btn btn-primary block" id="upgradeLifetimeBtn">Buy Founders Edition — €17</button></div>
+            <div class="plan-card" id="lifetimeCard"><h3>Lifetime</h3><div class="plan-price">€<span data-plan-price="lifetime">17</span> <small>once</small></div><p id="lifetimeOffer">One-time payment for permanent Pro access + collectible #1–#50 badge. No recurring subscription.</p><button class="btn btn-primary block" id="upgradeLifetimeBtn">Buy Lifetime — €17</button></div>
           </div>
           <p class="panel-lede" style="margin-top:12px;">Payment is processed securely by Paysera LT, UAB. Your bank or card details never reach this website.</p>
         </div>
-<div id="planManage" class="hidden">
+        <div id="planManage" class="hidden">
           <div class="plan-actions">
             <button class="btn btn-secondary" id="renewalBtn">Stop renewal</button>
             <button class="btn btn-secondary danger-btn hidden" id="withdrawBtn">Withdraw and get a refund</button>

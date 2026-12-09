@@ -402,12 +402,15 @@ async function doLogout(){
 el("logoutBtn").onclick = doLogout;
 el("brokenLogoutBtn").onclick = doLogout;
 
-el("downloadBtn").onclick = () => { window.location.href = DOWNLOAD_URL; };
+const dlBtn = el("downloadBtn");
+if (dlBtn && dlBtn.tagName !== "A") {
+  dlBtn.onclick = () => { window.location.href = DOWNLOAD_URL; };
+}
 
 async function startCheckout(tierKey) {
   hideMsg("upgradeMsg");
   if (tierKey !== "lifetime") {
-    showMsg("upgradeMsg", "Only the €17 Founders Edition is available right now.", "error");
+    showMsg("upgradeMsg", "Only the €17 Lifetime plan is available right now.", "error");
     return;
   }
   if (!el("startNow").checked) {
@@ -460,9 +463,9 @@ async function loadOffer() {
   el("lifetimeCard").classList.remove("hidden");
   if (life.open === true) {
     const parts = [];
-    if (typeof life.left === "number") parts.push(`${life.left} of ${life.limit} places left`);
+    if (typeof life.left === "number") parts.push(`${life.left} of ${life.limit} spots left`);
     if (life.until) parts.push(`until ${new Date(life.until + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long" })}`);
-    el("lifetimeOffer").textContent = "Pay once, keep every feature. Launch offer" + (parts.length ? ": " + parts.join(", ") : "") + ".";
+    el("lifetimeOffer").textContent = "One-time payment for permanent Pro access + collectible #1–#50 badge" + (parts.length ? " (" + parts.join(", ") + ")" : "") + ".";
   }
 }
 
@@ -765,9 +768,9 @@ async function refreshSession(){
   showWrap("dash");
   const displayTier = effectiveEntitlement.tiers?.display_name || effectiveEntitlement.tier_id;
   const source = effectiveEntitlement.tier_source;
-const sourceLabel = source === "manual" ? "Given by the Jyson team" :
-                      source === "paysera" ? "Paid once - Founders Edition" :
-                      source === "stripe" ? (effectiveEntitlement.tier_id === "lifetime" ? "Paid once - lifetime" : "Paid plan") :
+  const sourceLabel = source === "manual" ? "Given by the Jyson team" :
+                      source === "paysera" ? "Paid once - Lifetime (#1–#50)" :
+                      source === "stripe" ? (effectiveEntitlement.tier_id === "lifetime" ? "Paid once - Lifetime" : "Paid plan") :
                       source === "trial" ? (effectiveEntitlement.tier_id === "release" ? "Free release membership" : "Free trial") :
                       source === "expired" ? "Plan ended" : "Free";
   const allowedThemes = [...new Set((effectiveEntitlement.tiers?.allowed_themes || [DEFAULT_THEME]).map(themeName))]
@@ -792,11 +795,11 @@ const sourceLabel = source === "manual" ? "Given by the Jyson team" :
     : source === "manual" ? sourceLabel : "";
   el("settingsName").value = profile.account_name;
   // Show only what fits this plan: choices when there is none, controls for a paid one, a note for a given one.
-const isPayseraOneTime = source === "paysera";
+  const isPayseraOneTime = source === "paysera";
   const paid = (source === "stripe" || isPayseraOneTime) && effectiveEntitlement.tier_id !== "free";
   el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || source === "manual");
   el("planManage").classList.toggle("hidden", source !== "stripe" || effectiveEntitlement.tier_id === "free");
-  const planNote = isPayseraOneTime ? "Paid once via Paysera — your Founders Edition Pro access is active permanently. There is nothing to renew or cancel."
+  const planNote = isPayseraOneTime ? "Paid once via Paysera — your Lifetime Pro access (#1–#50) is active permanently. There is nothing to renew or cancel."
     : source === "manual" ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
     : source === "trial" && Number.isFinite(expiresAt) && expiresAt > Date.now()
       ? (effectiveEntitlement.tier_id === "release" ? "Everything is free for everyone until " : "Your free trial runs until ")
@@ -1049,4 +1052,3 @@ refreshSession();
   document.body.prepend(banner);
   console.error("Jyson account.html fatal init error:", fatalError);
 }
-
