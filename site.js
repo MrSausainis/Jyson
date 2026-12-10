@@ -136,7 +136,7 @@ Promise.all([
   }
   if (!release) document.querySelectorAll("[data-free]").forEach((e) => { e.textContent = e.dataset.free; });   // after New Year
   const note = document.getElementById("pricingNote");
-  if (note) note.textContent = show && p.checkout_open ? "Every plan has every feature. Pay on your account page; cancel any time."
+  if (note) note.textContent = show && p.checkout_open ? (release ? `Everything is free until ${longDate(release)}, with or without an account. ` : "") + "Lifetime is one payment, bought on your account page; Monthly and Yearly come after New Year."
     : release ? `Everything is free until ${longDate(release)}, with or without an account.` + (show ? " These are the planned prices after that. Nothing can be bought yet." : "")
     : show ? "These are the planned prices. Paid plans aren't on sale yet while we finish the paperwork - until then the free trial gives you every paid feature."
     : trialOpen ? "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until prices are announced, the free trial gives you everything the paid version has: every feature, no card, and it ends by itself."
