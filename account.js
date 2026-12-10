@@ -949,17 +949,6 @@ el("deleteAccountBtn").onclick=deleteOwnAccount;
 
 refreshSession();
 
-} catch (fatalError) {
-  const banner = document.createElement("div");
-  banner.style.cssText = "position:fixed;top:0;left:0;right:0;background:#3a1414;" +
-    "color:#ffb0a0;padding:14px 20px;font-family:sans-serif;font-size:14px;" +
-    "z-index:9999;border-bottom:2px solid #ff8a80;";
-  banner.textContent = "This page failed to start: " + fatalError.message +
-    ". Reload the page; if it continues, use the project support link.";
-  document.body.prepend(banner);
-  console.error("Jyson account.html fatal init error:", fatalError);
-}
-
 // ---- Back from Paysera: re-check this account's open order at Paysera (paysera-reconcile) until Lifetime shows, so a
 // slow or lost callback never leaves a buyer waiting (10 Dec 2026).
 async function confirmPayment(tierBefore) {
@@ -1092,3 +1081,14 @@ function downloadJournal(inc) {
 }
 
 document.querySelector('.dash-nav-item[data-section="audit"]')?.addEventListener("click", () => loadAudit());
+
+} catch (fatalError) {
+  const banner = document.createElement("div");
+  banner.style.cssText = "position:fixed;top:0;left:0;right:0;background:#3a1414;" +
+    "color:#ffb0a0;padding:14px 20px;font-family:sans-serif;font-size:14px;" +
+    "z-index:9999;border-bottom:2px solid #ff8a80;";
+  banner.textContent = "This page failed to start: " + fatalError.message +
+    ". Reload the page; if it continues, use the project support link.";
+  document.body.prepend(banner);
+  console.error("Jyson account.html fatal init error:", fatalError);
+}
