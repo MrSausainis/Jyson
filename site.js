@@ -66,19 +66,28 @@ Promise.all([
     const v = money(p[e.dataset.price]);
     if (v) e.textContent = v; else e.closest(".plan")?.remove();
   });
+  // Lifetime (owner, 10 Dec): EUR 17 with a #1-#50 number for the first 50, then EUR 25 - the database says which.
   const life = (offer && offer.lifetime) || {};
-  const terms = [];
-  if (p.lifetime_limit > 0) terms.push(`the first ${p.lifetime_limit} people`);
-  if (p.lifetime_until) terms.push(`until ${longDate(p.lifetime_until)}`);
   const plan = document.getElementById("lifetimePlan");
   if (plan) {
-    document.getElementById("lifetimeTerms").textContent = terms.length ? `Pay once, keep every feature forever (${terms.join(", ")}).` : "Pay once, keep every feature forever.";
+    const now = money(Number(life.current_price)) || money(p.lifetime);
+    const after = money(Number(life.after_price));
+    const early = typeof life.left === "number" && life.left > 0;
+    if (now) {
+      plan.querySelector("[data-price=lifetime]").textContent = now;
+      document.getElementById("lifetimeBuy").textContent = `Get Lifetime — €${now}`;
+    }
+    document.getElementById("lifetimeTerms").textContent = early
+      ? `First ${life.limit} users (#1–#${life.limit} badge)${after ? ` · €${after} after` : ""}. All Pro features + future updates. Pay once.`
+      : `One-time payment · Early #1–#${life.limit || 50} spots claimed. All Pro features + future updates.`;
     if (typeof life.left === "number" && life.limit > 0) {
       document.getElementById("lifetimeBar").style.width = `${Math.min(100, 100 * life.taken / life.limit)}%`;
-      document.getElementById("lifetimeLeft").textContent = life.open ? `${life.left} of ${life.limit} Lifetime spots left` : "This offer has ended.";
+      document.getElementById("lifetimeLeft").textContent = life.open === false ? "This offer has ended." : `${life.left} / ${life.limit} spots left`;
     } else if (life.open === false) {
       document.getElementById("lifetimeLeft").textContent = "This offer has ended.";
     }
+    plan.querySelector(".plan-perk").hidden = !early;
+    plan.querySelector(".plan-badge").hidden = !early;
     plan.classList.toggle("plan-soldout", life.open === false);
   }
 
@@ -87,7 +96,7 @@ Promise.all([
   document.getElementById("notify").hidden = p.checkout_open === true;
   if (life.open === false || !(life.limit > 0)) founders.textContent = "One e-mail, on the day they open.";
   else if (typeof life.left === "number") founders.textContent =
-    `The first ${life.limit} people get Lifetime access with a #1–#${life.limit} badge: pay once, keep every feature. ${life.left} of ${life.limit} spots left.`;
+    `The first ${life.limit} people get Lifetime with a #1–#${life.limit} badge: pay once, keep every feature. ${life.left} / ${life.limit} spots left.`;
 
   // the plans themselves, or why they are not here yet
   const show = p.show_plans === true;

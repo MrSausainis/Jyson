@@ -67,9 +67,9 @@ test('failed or changed confirmation does not navigate or report success; repeat
  const {s,context,el}=setup();el('legalConfirmBtn').disabled=true;await context.confirmCurrentLegal();assert.equal(s.calls.length,0);
 });
 test('new checkout waits for ledger acceptance and fails closed on server status outage',async()=>{
- const {s,context,el}=setup();el('startNow').checked=true;await context.startCheckout('monthly');assert.equal(s.invokes,0);
- s.status.accepted=true;s.status.accepted_at='2026-09-30T20:00:00Z';await context.startCheckout('annual');assert.equal(s.invokes,1);
- s.error={message:'offline'};await context.startCheckout('monthly');assert.equal(s.invokes,1);
+ const {s,context,el}=setup();el('startNow').checked=true;await context.startCheckout('lifetime');assert.equal(s.invokes,0);
+ s.status.accepted=true;s.status.accepted_at='2026-09-30T20:00:00Z';await context.startCheckout('lifetime');assert.equal(s.invokes,1);
+ s.error={message:'offline'};await context.startCheckout('lifetime');assert.equal(s.invokes,1);
 });
 test('actual session renderer keeps billing/data dashboard available while gating desktop token handoff',async()=>{
  for(const accepted of [false,true]) {
@@ -91,8 +91,8 @@ test('actual session renderer keeps billing/data dashboard available while gatin
 });
 test('checkout waits for the start-now box and sends it',async()=>{
  const {s,context,el}=setup();s.status.accepted=true;s.status.accepted_at='2026-09-30T20:00:00Z';
- await context.startCheckout('monthly');assert.equal(s.invokes,0);
- el('startNow').checked=true;await context.startCheckout('monthly');assert.equal(s.invokes,1);
+ await context.startCheckout('lifetime');assert.equal(s.invokes,0);
+ el('startNow').checked=true;await context.startCheckout('lifetime');assert.equal(s.invokes,1);
 });
 test('the sign-up box is recorded once on the server at the first visit, and only for the same version',async()=>{
  const {s,context,el}=setup();s.user={id:'own',user_metadata:{legal_agreed_version:context.release.version}};

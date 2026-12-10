@@ -13,9 +13,9 @@ const RESEND_COOLDOWN_SECONDS = 30;
 // a free trial (public.start_trial; one per account every 60 days). Flip with create-checkout's SALES_OPEN at launch.
 const SALES_OPEN = true;
 const LEGAL_RELEASE = {
-  version: "2026-12-08.1",
-  terms_sha256: "0c5c94715b900a7cfb318626e79bd4e9409c2590733834b61c3dafb672d4128c",
-  privacy_sha256: "ad1360094949171e8d5dba0bb008f29c1fdd720b324563c16724e797226958a4",
+  version: "2026-12-10.1",
+  terms_sha256: "0ee05b6047764569921761493d7e67c609fd117a150e91fb71309f5fe89d9783",
+  privacy_sha256: "e8798e400d84b200c23a7169657e5f0e6f1d908dadf585d03e77307efd343174",
 };
 
 // The app's themes (jyson_theme.THEMES): background, surface and accent.
@@ -410,7 +410,7 @@ if (dlBtn && dlBtn.tagName !== "A") {
 async function startCheckout(tierKey) {
   hideMsg("upgradeMsg");
   if (tierKey !== "lifetime") {
-    showMsg("upgradeMsg", "Only the €17 Lifetime plan is available right now.", "error");
+    showMsg("upgradeMsg", "Only the Lifetime plan is available right now.", "error");
     return;
   }
   if (!el("startNow").checked) {
@@ -461,11 +461,14 @@ async function loadOffer() {
   });
   const life = offer?.lifetime || {};
   el("lifetimeCard").classList.remove("hidden");
-  if (life.open === true) {
-    const parts = [];
-    if (typeof life.left === "number") parts.push(`${life.left} of ${life.limit} spots left`);
-    if (life.until) parts.push(`until ${new Date(life.until + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long" })}`);
-    el("lifetimeOffer").textContent = "One-time payment for permanent Pro access + collectible #1–#50 badge" + (parts.length ? " (" + parts.join(", ") + ")" : "") + ".";
+  // EUR 17 with a #1-#50 number for the first 50, then EUR 25 (the server charges what offer_status says).
+  const now = Number(life.current_price);
+  if (now > 0) document.querySelectorAll('[data-plan-price="lifetime"]').forEach((n) => { n.textContent = Number.isInteger(now) ? String(now) : now.toFixed(2); });
+  const after = Number(life.after_price);
+  if (typeof life.left === "number" && life.left > 0) {
+    el("lifetimeOffer").textContent = `First ${life.limit} users (#1–#${life.limit} badge)${after > 0 ? ` · €${after} after` : ""}. All Pro features + future updates. Pay once. ${life.left} / ${life.limit} spots left.`;
+  } else if (life.open === true) {
+    el("lifetimeOffer").textContent = `One-time payment · Early #1–#${life.limit || 50} spots claimed. All Pro features + future updates.`;
   }
 }
 
@@ -714,7 +717,7 @@ async function refreshSession(){
   const uid = session.user.id;
   const { data: profile } = await supa.from("profiles").select("account_name").eq("id", uid).maybeSingle();
   const { data: entitlement } = await supa.from("entitlements")
-    .select("tier_id, tier_source, tier_expires_at, preferred_theme, tiers(display_name, cloud_enabled, " +
+    .select("tier_id, tier_source, tier_expires_at, preferred_theme, lifetime_number, tiers(display_name, cloud_enabled, " +
             "widgets_enabled, music_player_enabled, office_tools_enabled, " +
             "streamer_tools_enabled, allowed_themes, future_updates)")
     .eq("id", uid).maybeSingle();
@@ -769,7 +772,7 @@ async function refreshSession(){
   const displayTier = effectiveEntitlement.tiers?.display_name || effectiveEntitlement.tier_id;
   const source = effectiveEntitlement.tier_source;
   const sourceLabel = source === "manual" ? "Given by the Jyson team" :
-                      source === "paysera" ? "Paid once - Lifetime (#1–#50)" :
+                      source === "paysera" ? `Paid once - Lifetime${effectiveEntitlement.lifetime_number ? ` #${effectiveEntitlement.lifetime_number}` : ""}` :
                       source === "stripe" ? (effectiveEntitlement.tier_id === "lifetime" ? "Paid once - Lifetime" : "Paid plan") :
                       source === "trial" ? (effectiveEntitlement.tier_id === "release" ? "Free release membership" : "Free trial") :
                       source === "expired" ? "Plan ended" : "Free";
@@ -974,7 +977,7 @@ async function exportAccountData(){
     const uid = user.id;
     const [profileResult, entitlementResult, reviewResult, legalResult] = await Promise.all([
       supa.from("profiles").select("id,account_name,created_at,preferred_theme").eq("id", uid).maybeSingle(),
-      supa.from("entitlements").select("id,account_name,tier_id,tier_source,tier_expires_at,stripe_customer_id,stripe_subscription_id,stripe_subscription_status,preferred_theme,updated_at").eq("id", uid).maybeSingle(),
+      supa.from("entitlements").select("id,account_name,tier_id,tier_source,tier_expires_at,stripe_customer_id,stripe_subscription_id,stripe_subscription_status,preferred_theme,lifetime_number,updated_at").eq("id", uid).maybeSingle(),
       supa.from("reviews").select("id,account_name,rating,body,created_at,updated_at").eq("id", uid).maybeSingle(),
       supa.from("legal_acceptances").select("user_id,version,terms_sha256,privacy_sha256,accepted_at,source").eq("user_id", uid),
     ]);
