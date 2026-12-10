@@ -151,6 +151,7 @@
     <button type="button" class="dash-nav-item" data-section="appearance">Theme</button>
     <button type="button" class="dash-nav-item" data-section="account">Account</button>
     <button type="button" class="dash-nav-item" data-section="feedback">Review</button>
+    <button type="button" class="dash-nav-item hidden" data-section="audit" id="auditTab">Sales</button>
   </nav>
   <div class="msg" id="dashMsg"></div>
 
@@ -190,21 +191,12 @@
           </div>
           <p class="panel-lede" style="margin-top:12px;">Payment is processed securely by Paysera LT, UAB. Your bank or card details never reach this website.</p>
         </div>
-        <div id="planManage" class="hidden">
-          <div class="plan-actions">
-            <button class="btn btn-secondary" id="renewalBtn">Stop renewal</button>
-            <button class="btn btn-secondary danger-btn hidden" id="withdrawBtn">Withdraw and get a refund</button>
-            <button class="btn btn-quiet" id="billingManageBtn">Payment method and invoices</button>
-          </div>
-          <p class="panel-lede" id="planManageNote" style="margin-top:12px;"></p>
-        </div>
         <p class="panel-lede hidden" id="planManual" style="margin-top:10px;">This plan was given to you by the Jyson team. There is nothing to pay or cancel.</p>
         <div class="hidden" id="planTrial" style="margin-top:14px;">
           <p class="panel-lede" id="planTrialNote"></p>
           <button class="btn btn-primary" id="startTrialBtn" style="margin-top:10px;">Start free trial</button>
         </div>
         <div class="msg" id="upgradeMsg"></div>
-        <div class="msg" id="billingMsg" role="status" aria-live="polite"></div>
       </div>
       <div class="panel">
         <h3>What your plan includes</h3>
@@ -262,6 +254,9 @@
         <h3>Need help instead?</h3>
         <p class="panel-lede">Email <a href="mailto:Jysonsupport@gmail.com">Jysonsupport@gmail.com</a>. Never send passwords, API keys or card numbers.</p>
       </div>
+    </section>
+    <section class="dash-section" id="section-audit">
+      <div id="auditBody"></div>
     </section>
   </main>
 </div>

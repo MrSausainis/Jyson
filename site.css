@@ -554,3 +554,22 @@ kbd{font-family:var(--mono);font-size:.72rem;padding:1px 6px;border:1px solid va
 
 /* Seller details (owner, 8 Dec 2026: required for the payment provider) */
 .site-footer .footer-seller{display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);line-height:1.6}.footer-seller p{margin:0;max-width:none}.footer-seller strong{color:var(--muted)}.footer-seller a{color:var(--faint)}.footer-seller a:hover{color:var(--text)}
+/* Owner's sales audit on the account page (admins only, 10 Dec 2026) */
+.audit-good{color:var(--good)}
+.audit-bad{color:var(--danger)}
+.audit-checks{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.audit-checks li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:inherit}
+.audit-checks li strong{font-weight:600;color:var(--text,#e8ecf1)}
+.audit-checks .audit-dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.audit-help{flex-basis:100%;padding-left:18px;font-size:.88rem;opacity:.85}
+.audit-bars{display:grid;gap:6px;margin:6px 0 14px}
+.audit-bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr auto;align-items:center;gap:10px;font-size:.92rem}
+.audit-bar-track{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.audit-bar-fill{display:block;height:100%;border-radius:6px;background:var(--accent-strong)}
+.audit-bar-value{font-variant-numeric:tabular-nums;font-weight:600}
+.audit-bar-total{border-top:1px solid rgba(255,255,255,.1);padding-top:6px}
+.audit-table-wrap{overflow-x:auto}
+.audit-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.audit-table th,.audit-table td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.audit-table th{font-weight:600;opacity:.75}
+#section-audit .panel{margin-top:16px}

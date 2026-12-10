@@ -17,7 +17,7 @@ function setup() {
  vm.runInNewContext(releaseCode+'\nthis.release=LEGAL_RELEASE;',context);
  s.status={...context.release,accepted:false,accepted_at:null};
  vm.runInNewContext(source.slice(source.indexOf('async function acceptCurrentLegal('),source.indexOf('function renderFeatures(')),context);
- vm.runInNewContext(source.slice(source.indexOf('async function startCheckout('),source.indexOf('async function openBillingPortal(')),context);
+ vm.runInNewContext(source.slice(source.indexOf('async function startCheckout('),source.indexOf('el("upgradeMonthlyBtn")')),context);
  return {s,context,el};
 }
 // The database stores the same bodies and CHECKs their SHA-256; the site pins those hashes.
@@ -80,7 +80,7 @@ test('actual session renderer keeps billing/data dashboard available while gatin
   context.refreshLegalState=async uid=>{assert.equal(uid,'own');return accepted;};
   context.PAGE_PARAMS=new URLSearchParams('desktop_callback=http://localhost:1234/callback&desktop_state=state&desktop_handoff=post-v2');
   context.LEGACY_THEME_ALIASES={};context.SALES_OPEN=false;context.DEFAULT_THEME='Mature / Graphite';context.THEME_COLORS={'Mature / Graphite':{}};context.themeName=n=>n;context.showWrap=which=>s.wrap=which;
-  context.renderFeatures=()=>{};context.renderThemeSwatches=()=>{};context.loadOwnReview=()=>{};context.loadTrial=()=>{};
+  context.renderFeatures=()=>{};context.renderThemeSwatches=()=>{};context.loadOwnReview=()=>{};context.loadTrial=()=>{};context.isAdmin=async()=>false;context.confirmPayment=()=>{};
   context.validatedDesktopCallback=()=>new URL('http://localhost:1234/callback');
   context.postDesktopSession=()=>s.handed++;
   vm.runInNewContext(source.slice(source.indexOf('async function refreshSession(){'),source.indexOf('// Server RPCs')),context);

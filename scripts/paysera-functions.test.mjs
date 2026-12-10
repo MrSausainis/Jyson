@@ -1,4 +1,4 @@
-// create-checkout and paysera-webhook on Node with a fake Paysera (fetch) and a fake database - no network.
+// create-checkout, paysera-webhook and paysera-reconcile on Node with a fake Paysera (fetch) and a fake database - no network.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,10 +7,13 @@ import { createHmac } from "node:crypto";
 
 const root = new URL("../supabase/functions/", import.meta.url);
 const SECRET = "test-secret";
+const strip = (path) => stripTypeScriptTypes(readFileSync(new URL(path, root), "utf8"), { mode: "strip" });
 
 async function load(name, db, paysera) {
-  const source = stripTypeScriptTypes(readFileSync(new URL(`${name}/index.ts`, root), "utf8"), { mode: "strip" })
-    .replace(/^import \{ createClient \} from "npm:@supabase\/supabase-js@[^"]+";$/m, "const { createClient } = globalThis.__fake;");
+  const shared = strip("_shared/paysera.ts").replace(/^export /gm, "");
+  const source = strip(`${name}/index.ts`)
+    .replace(/^import \{ createClient \} from "npm:@supabase\/supabase-js@[^"]+";$/m, "const { createClient } = globalThis.__fake;")
+    .replace(/^import \{[^}]+\} from "\.\.\/_shared\/paysera\.ts";$/m, shared);
   let handler = null;
   globalThis.Deno = { env: { get: (k) => (k === "PAYSERA_CLIENT_SECRET" ? SECRET : k === "SUPABASE_URL" ? "https://db.example" : "x") }, serve: (h) => { handler = h; } };
   globalThis.__fake = { createClient: () => db };
@@ -19,14 +22,18 @@ async function load(name, db, paysera) {
   return handler;
 }
 
-function fakeDb({ price = { cents: 1700, numbered: true, open: true }, order = null, fulfil = { ok: true, lifetime_number: 1 } } = {}) {
+// A chainable fake: every filter returns the query; awaiting it gives { data: rows }.
+function fakeDb({ price = { cents: 1700, numbered: true, open: true }, order = null, open = [], isAdmin = false,
+                  fulfil = { ok: true, lifetime_number: 1 } } = {}) {
   const log = { inserts: [], updates: [], rpc: [] };
   const from = (table) => {
+    let rows = table === "payment_orders" ? open : [];
     const q = {
-      select: () => q, eq: () => q,
+      select: () => q, eq: () => q, not: () => q, gte: () => q, lt: () => q, is: () => q, order: () => q, limit: () => q,
       maybeSingle: async () => ({ data: table === "app_config" ? { value: { checkout_open: true } } : table === "payment_orders" ? order : null, error: null }),
       insert: async (row) => { log.inserts.push([table, row]); return { error: null }; },
-      update: (row) => { log.updates.push([table, row]); return q; },
+      update: (row) => { log.updates.push([table, row]); rows = []; return q; },
+      then: (resolve) => resolve({ data: rows, error: null }),
     };
     return q;
   };
@@ -38,6 +45,7 @@ function fakeDb({ price = { cents: 1700, numbered: true, open: true }, order = n
       if (name === "get_legal_acceptance_status") return { data: { accepted: true, version: "2026-12-10.1" }, error: null };
       if (name === "lifetime_checkout_price") return { data: price, error: null };
       if (name === "fulfil_paysera_order") return { data: fulfil, error: null };
+      if (name === "account_is_admin") return { data: isAdmin, error: null };
       return { data: null, error: null };
     },
   };
@@ -59,6 +67,7 @@ function fakePaysera(orderState = { status: "paid", amount_paid: 1700, currency:
 }
 
 const buy = (body) => new Request("https://x/", { method: "POST", headers: { Authorization: "Bearer u", "content-type": "application/json" }, body: JSON.stringify(body) });
+const kinds = (db) => db.log.inserts.filter(([t]) => t === "payment_events").map(([, r]) => r.kind);
 
 test("checkout: no waiver tick, no order and no Paysera call", async () => {
   const db = fakeDb(); const paysera = fakePaysera();
@@ -91,24 +100,25 @@ const callback = (event, secret = SECRET) => {
   const body = JSON.stringify(event);
   return new Request("https://x/", { method: "POST", headers: { "X-Paysera-Signature": createHmac("sha256", secret).update(body).digest("hex") }, body });
 };
-const paidEvent = { event: { type: "order", name: "amount_paid_updated" }, order: { paysera_order_id: "po-1", status: "paid", amount_paid: 1, currency: "EUR" } };
-
-test("webhook: a wrong signature is refused before anything is read", async () => {
-  const db = fakeDb({ order: { status: "pending" } }); const paysera = fakePaysera();
-  const res = await (await load("paysera-webhook", db, paysera))(callback(paidEvent, "wrong"));
-  assert.equal(res.status, 401);
-  assert.equal(db.log.rpc.length, 0);
-});
+const paidEvent = { is_test: true, event: { type: "order", name: "amount_paid_updated" }, order: { paysera_order_id: "po-12345678", status: "paid", amount_paid: 1, currency: "EUR" } };
 
 test("webhook: a paid order is fulfilled with the amount Paysera's API reports, not the callback's", async () => {
   const db = fakeDb({ order: { status: "pending" } }); const paysera = fakePaysera({ status: "paid", amount_paid: 1700, currency: "EUR" });
   const res = await (await load("paysera-webhook", db, paysera))(callback(paidEvent));
   assert.equal(res.status, 200);
-  const [name, args] = db.log.rpc.find(([n]) => n === "fulfil_paysera_order");
-  assert.equal(name, "fulfil_paysera_order");
-  assert.equal(args.p_paysera_order_id, "po-1");
+  const args = db.log.rpc.find(([n]) => n === "fulfil_paysera_order")[1];
+  assert.equal(args.p_paysera_order_id, "po-12345678");
   assert.equal(args.p_amount_paid_cents, 1700);
-  assert.equal(args.p_is_test, false);
+  assert.equal(args.p_is_test, true);                                  // a signed callback's test flag counts
+  assert.deepEqual(kinds(db), ["callback", "fulfilled"]);
+});
+
+test("webhook: a wrong signature is logged, the order is still checked at Paysera, and the body's test flag is ignored", async () => {
+  const db = fakeDb({ order: { status: "pending" } }); const paysera = fakePaysera();
+  const res = await (await load("paysera-webhook", db, paysera))(callback(paidEvent, "wrong"));
+  assert.equal(res.status, 200);
+  assert.equal(db.log.rpc.find(([n]) => n === "fulfil_paysera_order")[1].p_is_test, false);
+  assert.deepEqual(kinds(db), ["bad_signature", "callback", "fulfilled"]);
 });
 
 test("webhook: unknown orders, unpaid orders and repeats grant nothing", async () => {
@@ -118,4 +128,31 @@ test("webhook: unknown orders, unpaid orders and repeats grant nothing", async (
     assert.equal(res.status, 200);
     assert.ok(!db.log.rpc.some(([n]) => n === "fulfil_paysera_order"));
   }
+});
+
+test("webhook: Paysera unreachable is a 500 (Paysera retries) and an error event", async () => {
+  const db = fakeDb({ order: { status: "pending" } });
+  const down = async (url) => String(url).includes("/token") ? new Response("{}", { status: 503 }) : new Response("{}", { status: 404 });
+  const res = await (await load("paysera-webhook", db, down))(callback(paidEvent));
+  assert.equal(res.status, 500);
+  assert.ok(kinds(db).includes("error"));
+});
+
+test("reconcile: an admin re-check settles open orders and reports that Paysera's login works", async () => {
+  const db = fakeDb({ isAdmin: true, open: [{ paysera_order_id: "po-1" }, { paysera_order_id: "po-2" }] });
+  const res = await (await load("paysera-reconcile", db, fakePaysera()))(buy({}));
+  const body = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(body.paysera_login, "ok");
+  assert.equal(body.checked, 2);
+  assert.equal(body.paid, 2);
+  assert.ok(kinds(db).includes("reconcile"));
+});
+
+test("reconcile: a buyer's re-check never reports on Paysera's login", async () => {
+  const db = fakeDb({ isAdmin: false, open: [{ paysera_order_id: "po-1" }] });
+  const body = await (await (await load("paysera-reconcile", db, fakePaysera({ status: "pending_payment" })))(buy({}))).json();
+  assert.equal(body.paysera_login, undefined);
+  assert.equal(body.still_open, 1);
+  assert.ok(!kinds(db).includes("reconcile"));
 });

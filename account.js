@@ -472,66 +472,7 @@ async function loadOffer() {
   }
 }
 
-async function openBillingPortal() {
-  hideMsg("billingMsg");
-  setBusy(el("billingManageBtn"), true, "Opening billing...");
-  try {
-    const { data, error } = await supa.functions.invoke("create-billing-portal", { body: {} });
-    if (error) {
-      let message = "Could not open billing management. Try again in a moment.";
-      try { message = (await error.context.json()).error || message; } catch {}
-      showMsg("billingMsg", message, "error");
-      return;
-    }
-    const target = new URL(data?.url);
-    if (target.protocol !== "https:" || target.hostname !== "billing.stripe.com" || target.username || target.password || target.port) {
-      throw new Error("Invalid billing URL");
-    }
-    window.location.href = target.href;
-  } catch {
-    showMsg("billingMsg", "Could not open billing management. Try again in a moment.", "error");
-  } finally {
-    setBusy(el("billingManageBtn"), false, "Payment method and invoices");
-  }
-}
-el("billingManageBtn").onclick = openBillingPortal;
 el("startNow").addEventListener("change", () => el("startNow").closest?.(".check-row")?.classList.remove("invalid"));
-
-// Paid plan: stop/restart renewal and the EU 14-day withdrawal, all through
-// manage-subscription (the server checks the account, the dates and the amount).
-let subscriptionState = null;
-async function subscriptionCall(action) {
-  const { data, error } = await supa.functions.invoke("manage-subscription", { body: { action } });
-  if (error) {
-    let message = "Billing is not reachable right now. Try again in a moment.";
-    try { message = (await error.context.json()).error || message; } catch {}
-    throw new Error(message);
-  }
-  return data;
-}
-const money = (cents, currency) => new Intl.NumberFormat(undefined, { style: "currency", currency: (currency || "eur").toUpperCase() }).format(cents / 100);
-const day = (iso) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
-
-function renderSubscription(s) {
-  subscriptionState = s;
-  el("renewalBtn").classList.toggle("hidden", Boolean(s.lifetime));
-  if (s.lifetime) {
-    el("dashExpires").textContent = "Paid once - yours for good.";
-    el("withdrawBtn").classList.toggle("hidden", !s.can_withdraw);
-    el("planManageNote").textContent = s.can_withdraw
-      ? `You can withdraw until ${day(s.withdraw_until)}. You would get back the whole payment (${money(s.refund_cents, s.currency)}) and lifetime ends at once.`
-      : s.withdraw_needs_support ? "To withdraw, email Jysonsupport@gmail.com." : "Lifetime has nothing to renew or cancel.";
-    return;
-  }
-  el("renewalBtn").textContent = s.cancel_at_period_end ? "Turn renewal back on" : "Stop renewal";
-  el("dashExpires").textContent = s.cancel_at_period_end
-    ? `Ends on ${day(s.current_period_end)}. It will not renew.`
-    : `Renews on ${day(s.current_period_end)}.`;
-  el("withdrawBtn").classList.toggle("hidden", !s.can_withdraw);
-  el("planManageNote").textContent = s.can_withdraw
-    ? `You can withdraw until ${day(s.withdraw_until)}. You would get back ${money(s.refund_cents, s.currency)} (the part you haven't used) and the plan ends at once.`
-    : "Stopping renewal keeps your plan until the end of the period you paid for.";
-}
 
 // The free trial on request (owner, 14 Nov): the database says whether this account may start one now.
 function longDay(t) { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }); }
@@ -555,40 +496,6 @@ el("startTrialBtn").addEventListener("click", async () => {
   showMsg("upgradeMsg", `Done - every feature until ${longDay(data.ends)}. In Jyson: Settings > Account > Refresh plan.`, "ok");
   await refreshSession();
 });
-
-async function loadSubscription() {
-  hideMsg("billingMsg");
-  try { renderSubscription(await subscriptionCall("status")); }
-  catch (e) { showMsg("billingMsg", e.message, "error"); }
-}
-
-el("renewalBtn").onclick = async () => {
-  if (!subscriptionState) return;
-  const stopping = !subscriptionState.cancel_at_period_end;
-  if (stopping && !window.confirm(`Stop renewal? You keep your plan until ${day(subscriptionState.current_period_end)}.`)) return;
-  setBusy(el("renewalBtn"), true);
-  try {
-    renderSubscription(await subscriptionCall(stopping ? "stop_renewal" : "resume"));
-    showMsg("billingMsg", stopping ? "Renewal stopped. Nothing more will be charged." : "Renewal is back on.", "ok");
-  } catch (e) { showMsg("billingMsg", e.message, "error"); }
-  finally { el("renewalBtn").disabled = false; }
-};
-
-el("withdrawBtn").onclick = async () => {
-  const s = subscriptionState;
-  if (!s?.can_withdraw) return;
-  if (!window.confirm(`Withdraw from your plan?\n\nYou get back ${money(s.refund_cents, s.currency)}, and your paid features stop right now.`)) return;
-  setBusy(el("withdrawBtn"), true, "Withdrawing...");
-  try {
-    const result = await subscriptionCall("withdraw");
-    showMsg("billingMsg", `Done. ${money(result.refund_cents, result.currency)} is on its way back to your card (banks take 5-10 days). Your plan has ended.`, "ok");
-    el("planManage").classList.add("hidden");
-    setTimeout(refreshSession, 2500);
-  } catch (e) {
-    showMsg("billingMsg", e.message, "error");
-    setBusy(el("withdrawBtn"), false, "Withdraw and get a refund");
-  }
-};
 
 el("settingsSave").onclick = async () => {
   hideMsg("settingsMsg");
@@ -771,9 +678,9 @@ async function refreshSession(){
   showWrap("dash");
   const displayTier = effectiveEntitlement.tiers?.display_name || effectiveEntitlement.tier_id;
   const source = effectiveEntitlement.tier_source;
-  const sourceLabel = source === "manual" ? "Given by the Jyson team" :
+  const givenPlan = source === "manual" && effectiveEntitlement.tier_id !== "free";   // a hand-set Free is just Free
+  const sourceLabel = givenPlan ? "Given by the Jyson team" :
                       source === "paysera" ? `Paid once - Lifetime${effectiveEntitlement.lifetime_number ? ` #${effectiveEntitlement.lifetime_number}` : ""}` :
-                      source === "stripe" ? (effectiveEntitlement.tier_id === "lifetime" ? "Paid once - Lifetime" : "Paid plan") :
                       source === "trial" ? (effectiveEntitlement.tier_id === "release" ? "Free release membership" : "Free trial") :
                       source === "expired" ? "Plan ended" : "Free";
   const allowedThemes = [...new Set((effectiveEntitlement.tiers?.allowed_themes || [DEFAULT_THEME]).map(themeName))]
@@ -799,31 +706,28 @@ async function refreshSession(){
   el("settingsName").value = profile.account_name;
   // Show only what fits this plan: choices when there is none, controls for a paid one, a note for a given one.
   const isPayseraOneTime = source === "paysera";
-  const paid = (source === "stripe" || isPayseraOneTime) && effectiveEntitlement.tier_id !== "free";
-  el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || source === "manual");
-  el("planManage").classList.toggle("hidden", source !== "stripe" || effectiveEntitlement.tier_id === "free");
-  const planNote = isPayseraOneTime ? "Paid once via Paysera — your Lifetime Pro access (#1–#50) is active permanently. There is nothing to renew or cancel."
-    : source === "manual" ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
+  const paid = isPayseraOneTime && effectiveEntitlement.tier_id !== "free";
+  el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || givenPlan);
+  const planNote = isPayseraOneTime ? `Paid once via Paysera — your Lifetime Pro access${effectiveEntitlement.lifetime_number ? ` (#${effectiveEntitlement.lifetime_number})` : ""} is active for good. There is nothing to renew or cancel.`
+    : givenPlan ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
     : source === "trial" && Number.isFinite(expiresAt) && expiresAt > Date.now()
       ? (effectiveEntitlement.tier_id === "release" ? "Everything is free for everyone until " : "Your free trial runs until ")
         + `${longDay(expiresAt)}. No card, nothing to pay, and it ends by itself.`
     : !SALES_OPEN && !paid ? "Paid plans aren't on sale yet while we finish the paperwork." : "";
   el("planManual").textContent = planNote;
   el("planManual").classList.toggle("hidden", !planNote);
-  if (source === "stripe" && effectiveEntitlement.tier_id !== "free") loadSubscription();
   loadTrial();
   if (SALES_OPEN && !paid) loadOffer().catch(() => {});
   if (window.location.hash === "#plan") openDashboardSection("plan");
 
   const checkoutState = params.get("checkout");
-  if (checkoutState === "success") {
-    showMsg("dashMsg", "Checkout completed. Paysera may take a moment to refresh your plan access.", "ok");
-  } else if (checkoutState === "cancelled") {
-    showMsg("dashMsg", "Checkout was cancelled. Your current plan was not changed.", "warn");
+  if (checkoutState) {
+    params.delete("checkout");                        // once: refreshSession runs this again after the re-check
+    history.replaceState(null, "", window.location.pathname + (params.toString() ? "?" + params : "") + window.location.hash);
   }
-  if (params.get("billing") === "return") {
-    showMsg("dashMsg", "Returned from Paysera. Your plan has been refreshed; billing changes can take a moment to sync.", "ok");
-  }
+  if (checkoutState === "success") confirmPayment(effectiveEntitlement.tier_id);
+  else if (checkoutState === "cancelled") showMsg("dashMsg", "Checkout was cancelled. Your current plan was not changed.", "warn");
+  if (await isAdmin()) el("auditTab").classList.remove("hidden");
 
   renderFeatures(effectiveEntitlement.tiers || {});
   renderThemeSwatches(allowedThemes.length ? allowedThemes : [DEFAULT_THEME], normalizedTheme);
@@ -1022,11 +926,11 @@ async function deleteOwnReview(){
 }
 el("exportDataBtn").onclick=exportAccountData;
 el("deleteReviewBtn").onclick=deleteOwnReview;
-// The whole account, for good (supabase function delete-account, 14 Nov 2026): asked twice, the server cancels a running
-// subscription first and deletes nothing if that fails.
+// The whole account, for good (supabase function delete-account, 14 Nov 2026): asked twice; payment records the law
+// requires stay in the tax journal without the account.
 async function deleteOwnAccount(){
   hideMsg("dataMsg");
-  if (!window.confirm("Delete your Jyson account for good? Your profile, plan, review and sign-in go, and a running subscription is cancelled. This can't be undone.")) return;
+  if (!window.confirm("Delete your Jyson account for good? Your profile, plan, review and sign-in go. A Lifetime purchase is not refunded by deleting. This can't be undone.")) return;
   const typed = window.prompt('Type DELETE MY ACCOUNT to delete it for good:') || "";
   if (typed.trim().toUpperCase() !== "DELETE MY ACCOUNT") { showMsg("dataMsg","Account not deleted.","ok"); return; }
   setBusy(el("deleteAccountBtn"),true,"Deleting...");
@@ -1055,3 +959,136 @@ refreshSession();
   document.body.prepend(banner);
   console.error("Jyson account.html fatal init error:", fatalError);
 }
+
+// ---- Back from Paysera: re-check this account's open order at Paysera (paysera-reconcile) until Lifetime shows, so a
+// slow or lost callback never leaves a buyer waiting (10 Dec 2026).
+async function confirmPayment(tierBefore) {
+  if (tierBefore === "lifetime") { showMsg("dashMsg", "Payment received - Lifetime is active. Thank you!", "ok"); return; }
+  showMsg("dashMsg", "Payment received by Paysera - turning on Lifetime...", "ok");
+  for (const wait of [0, 4000, 10000, 20000]) {
+    await new Promise((r) => setTimeout(r, wait));
+    const { data } = await supa.functions.invoke("paysera-reconcile", { body: {} });
+    if (data?.tier_id === "lifetime") {
+      showMsg("dashMsg", `Lifetime is active${data.lifetime_number ? ` - you are #${data.lifetime_number}` : ""}. Thank you! In Jyson: Settings > Account > Refresh plan.`, "ok");
+      await refreshSession();
+      return;
+    }
+  }
+  showMsg("dashMsg", "Paysera has not confirmed the payment yet. Lifetime turns on by itself once it does - or write to Jysonsupport@gmail.com with your payment date.", "warn");
+}
+
+// ---- The owner's sales audit (admins only; public.admin_sales_audit refuses everyone else) ----
+let adminChecked = null;
+async function isAdmin() {
+  if (adminChecked === null) {
+    const { data, error } = await supa.rpc("admin_is");
+    adminChecked = !error && data === true;
+  }
+  return adminChecked;
+}
+
+function h(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") node.className = v; else if (k === "style") node.style.cssText = v; else node.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined) node.append(kid instanceof Node ? kid : String(kid));
+  return node;
+}
+const eur = (v) => `€${Number(v || 0).toFixed(2)}`;
+const when = (iso) => iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+
+function bars(rows, label, value, fmt = String) {
+  const max = Math.max(1, ...rows.map((r) => Number(r[value]) || 0));
+  const total = rows.reduce((t, r) => t + (Number(r[value]) || 0), 0);
+  if (!rows.length) return h("p", { class: "panel-lede" }, "Nothing yet.");
+  return h("div", { class: "audit-bars" },
+    rows.map((r) => h("div", { class: "audit-bar" },
+      h("span", { class: "audit-bar-label" }, r[label]),
+      h("span", { class: "audit-bar-track" }, h("span", { class: "audit-bar-fill", style: `width:${(100 * (Number(r[value]) || 0) / max).toFixed(1)}%` })),
+      h("span", { class: "audit-bar-value" }, fmt(r[value])))),
+    h("div", { class: "audit-bar audit-bar-total" }, h("span", { class: "audit-bar-label" }, "Total"), h("span"), h("span", { class: "audit-bar-value" }, fmt(total))));
+}
+
+function table(cols, rows) {
+  if (!rows.length) return h("p", { class: "panel-lede" }, "Nothing yet.");
+  return h("div", { class: "audit-table-wrap" }, h("table", { class: "audit-table" },
+    h("thead", {}, h("tr", {}, cols.map(([title]) => h("th", {}, title)))),
+    h("tbody", {}, rows.map((r) => h("tr", {}, cols.map(([, get]) => h("td", {}, get(r))))))));
+}
+
+const CHECKS = [
+  ["stuck_pending", "Orders open at Paysera for over 20 minutes", "Press Re-check payments; if it stays, look at the order in Paysera."],
+  ["paysera_not_reached", "Checkouts where Paysera could not be reached (7 days)", "Paysera was down or rejected the request; the buyer saw an error and paid nothing."],
+  ["paid_without_journal", "Paid orders missing from the income journal", "Should always be 0 - tell Claude."],
+  ["lifetime_without_order", "Lifetime accounts with no paid order", "Should always be 0 - tell Claude."],
+  ["bad_signatures_7d", "Paysera messages with a wrong signature (7 days)", "Harmless (orders are checked at Paysera anyway), but tell Claude if it grows."],
+  ["errors_7d", "Payment errors (7 days)", "See the payment events below."],
+];
+
+let auditYear = null, auditData = null;
+async function loadAudit() {
+  const box = el("auditBody");
+  box.replaceChildren(h("p", { class: "panel-lede" }, "Loading..."));
+  const { data, error } = await supa.rpc("admin_sales_audit", { p_year: auditYear });
+  if (error || !data) { box.replaceChildren(h("p", { class: "panel-lede" }, "Could not load the audit: " + (error?.message || "no answer"))); return; }
+  auditData = data;
+  const c = data.checks || {}, slots = data.slots || {}, inc = data.income || {}, ord = data.orders || {}, dl = data.downloads || {};
+  const problems = CHECKS.filter(([k]) => Number(c[k]) > 0).length;
+  const price = data.price || {};
+  box.replaceChildren(
+    h("div", { class: "summary-grid" },
+      h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, "Lifetime sold"), h("div", { class: "summary-value" }, `${slots.claimed ?? 0} / ${slots.cap ?? 50}`), h("div", { class: "summary-note" }, `${slots.remaining ?? 0} numbered spots left`)),
+      h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, `Income ${inc.year}`), h("div", { class: "summary-value" }, eur(inc.year_eur)), h("div", { class: "summary-note" }, `${inc.year_count} payments · all time ${eur(inc.all_eur)}`)),
+      h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, "Price now"), h("div", { class: "summary-value" }, eur((price.cents || 0) / 100)), h("div", { class: "summary-note" }, data.checkout_open === true && price.open ? (price.numbered ? "on sale, with a #number" : "on sale, no number") : "not on sale")),
+      h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, "Health"), h("div", { class: "summary-value " + (problems ? "audit-bad" : "audit-good") }, problems ? `${problems} to look at` : "All good"), h("div", { class: "summary-note" }, `checked ${when(data.generated_at)}`))),
+    h("div", { class: "panel" }, h("h3", {}, "Health checks"),
+      h("ul", { class: "audit-checks" }, CHECKS.map(([k, title, help]) => h("li", { class: Number(c[k]) > 0 ? "audit-bad" : "audit-good" },
+        h("span", { class: "audit-dot", "aria-hidden": "true" }), h("strong", {}, `${title}: ${c[k] ?? 0}`), Number(c[k]) > 0 ? h("span", { class: "audit-help" }, help) : null))),
+      h("div", { class: "plan-actions" }, h("button", { class: "btn btn-secondary", id: "auditRecheck", type: "button" }, "Re-check payments at Paysera"),
+        h("button", { class: "btn btn-quiet", id: "auditRefresh", type: "button" }, "Refresh")),
+      h("div", { class: "msg", id: "auditMsg", role: "status", "aria-live": "polite" })),
+    h("div", { class: "panel" }, h("h3", {}, `Income ${inc.year} by month (the income journal for VMI)`),
+      bars(inc.months || [], "month", "eur", eur),
+      h("div", { class: "plan-actions" },
+        h("button", { class: "btn btn-secondary", id: "auditCsv", type: "button" }, `Download ${inc.year} income journal (CSV)`),
+        h("button", { class: "btn btn-quiet", id: "auditPrevYear", type: "button" }, `Show ${inc.year - 1}`),
+        auditYear ? h("button", { class: "btn btn-quiet", id: "auditThisYear", type: "button" }, "Back to this year") : null)),
+    h("div", { class: "panel" }, h("h3", {}, "Orders (latest 30)"),
+      h("p", { class: "panel-lede" }, Object.entries(ord.counts || {}).map(([k, n]) => `${k}: ${n}`).join(" · ") + (ord.test_paid ? ` · test payments: ${ord.test_paid}` : "") || "No orders yet."),
+      table([["Started", (o) => when(o.created_at)], ["Status", (o) => o.status + (o.is_test ? " (test)" : "")], ["Price", (o) => eur(o.amount_cents / 100)],
+             ["#", (o) => o.lifetime_number ? `#${o.lifetime_number}` : (o.numbered && o.status === "paid" ? "none left" : "")], ["Buyer", (o) => o.customer_email || ""],
+             ["Paid", (o) => when(o.paid_at)], ["Terms", (o) => o.legal_version]], ord.recent || [])),
+    h("div", { class: "panel" }, h("h3", {}, "Payment events (latest 30)"),
+      table([["When", (e) => when(e.created_at)], ["What", (e) => e.kind], ["Paysera order", (e) => (e.paysera_order_id || "").slice(0, 8)],
+             ["Details", (e) => JSON.stringify(e.detail || {}).slice(0, 140)]], data.events || [])),
+    h("div", { class: "panel" }, h("h3", {}, `Downloads - last 30 days: ${dl.last_30d ?? 0} (all time ${dl.total ?? 0})`),
+      h("p", { class: "panel-lede" }, "Where they came from (the ?src= word of the link, e.g. get-jyson.netlify.app/?src=tiktok):"),
+      bars(dl.sources_30d || [], "source", "count"),
+      h("p", { class: "panel-lede", style: "margin-top:14px" }, "Platform:"),
+      bars(dl.platforms_30d || [], "platform", "count")));
+  el("auditRefresh").onclick = loadAudit;
+  el("auditPrevYear").onclick = () => { auditYear = (inc.year || new Date().getFullYear()) - 1; loadAudit(); };
+  if (el("auditThisYear")) el("auditThisYear").onclick = () => { auditYear = null; loadAudit(); };
+  el("auditCsv").onclick = () => downloadJournal(inc);
+  el("auditRecheck").onclick = async () => {
+    setBusy(el("auditRecheck"), true, "Checking...");
+    const { data: r, error: e } = await supa.functions.invoke("paysera-reconcile", { body: {} });
+    if (e) { showMsg("auditMsg", "Re-check failed: " + e.message, "error"); setBusy(el("auditRecheck"), false, "Re-check payments at Paysera"); return; }
+    await loadAudit();
+    showMsg("auditMsg", `Paysera login: ${r.paysera_login} · checked ${r.checked} open orders: ${r.paid} paid, ${r.canceled} canceled, ${r.still_open} still open, ${r.errors} errors` + (r.marked_failed ? ` · ${r.marked_failed} dead checkouts closed` : ""), r.errors || r.paysera_login !== "ok" ? "error" : "ok");
+  };
+}
+
+function downloadJournal(inc) {
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [["Date", "Order", "Paysera payment", "Buyer e-mail", "Description", "Amount", "Currency"].map(cell).join(",")]
+    .concat((inc.journal || []).map((r) => [r.date, r.order, r.paysera, r.email, r.description, Number(r.eur).toFixed(2), r.currency].map(cell).join(",")));
+  lines.push(["", "", "", "", "Total", Number(inc.year_eur || 0).toFixed(2), "EUR"].map(cell).join(","));
+  const url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  const a = h("a", { href: url, download: `jyson-income-journal-${inc.year}.csv` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.querySelector('.dash-nav-item[data-section="audit"]')?.addEventListener("click", () => loadAudit());
