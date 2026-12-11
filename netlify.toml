@@ -9,3 +9,9 @@
   from = "/refund"
   to = "/refunds.html"
   status = 301
+
+# The Android app (1.3.0): short enough for the PC's pairing-size QR code; every release carries Jyson-Mobile.apk
+[[redirects]]
+  from = "/android"
+  to = "https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-Mobile.apk"
+  status = 302
