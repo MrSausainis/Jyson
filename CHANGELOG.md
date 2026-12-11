@@ -3,6 +3,32 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.2.1
+
+Jyson 1.2.1 fixes the memory leak, Mochi getting stuck on "Thinking…" and push-to-talk mishearing or dropping what you said.
+
+**Everything is still free until New Year**, with or without an account.
+
+### Memory
+
+- Jyson no longer grows over the day. Before, the main process gained about 1,800 Windows handles and tens of MB every hour. After a full day that came to 25,000 handles and over 1 GB. It now stays flat.
+
+### Jyson Mochi
+
+- Fixed: Ask in Mochi could stay on "Thinking…" after a command was already done (for example "add the dentist to my calendar on Friday at 3 pm"), and nothing more could be asked. It now shows the result. A request that ends without an answer no longer leaves the box waiting.
+- Fixed: after an answer, typing into "Ask a follow-up…" did nothing. A click on it now takes the keys. If you are still in the box when the answer comes, you can type the next question straight away.
+
+### Push-to-talk and voice
+
+- Fixed: with a headset whose microphone has two channels (many wireless and USB headsets), Jyson heard only half of every word, so commands came out as words in another language. It now opens such a microphone with both channels.
+- Fixed: a short press (1–3 seconds) could do nothing, most often in games. The key now records everything from the press to the release, plus a moment before and after, so quiet or quick words aren't lost. Only an accidental tap or a press with no sound at all is skipped, and Jyson's voice log says why.
+- If your microphone sends pure silence while you hold the key, Mochi shows "MIC SILENT" and asks whether the headset mic is muted.
+- Jyson now knows the names of your installed Steam games and the artists you play most, so "launch Counter-Strike" or "play Måneskin" come out right.
+
+### Account
+
+- Lifetime owners see their number in Settings > Account ("Lifetime #7"). Lifetime includes every Pro feature.
+
 ## 1.2.0
 
 Jyson 1.2.0 brings new taskbar themes, a more useful Mochi and a Jyson that knows itself.
