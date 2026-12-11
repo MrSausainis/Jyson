@@ -3,6 +3,34 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.0
+
+Jyson 1.3.0 links your PC and your Android phone: files both ways, alerts, music and your PC's state in your pocket.
+
+**Everything is still free until New Year**, with or without an account.
+
+### Jyson for Android
+
+- Get the app from [get-jyson.netlify.app/android](https://get-jyson.netlify.app/android), or scan the QR code in Settings > Phone link when no phone is paired yet.
+- Pair by scanning the code on your PC. You don't need a Jyson account for this. The link is end-to-end encrypted and the PC opens no port for it.
+- The app tells you when a newer version is out.
+
+### Files between PC and phone
+
+- Drop files on Mochi's **Phone** to send them. On the same Wi-Fi they go at full speed. Elsewhere, files up to 25 MB go through the encrypted relay. Bigger ones wait up to 15 minutes for your phone to be on the same Wi-Fi, then start by themselves.
+- A transfer that breaks off goes on from where it stopped.
+- A small shape next to Mochi shows the file and how far it is. Click it to stop. Your phone shows a progress notification.
+- A new portal at the edge of the screen where your phone lies: the file pushes through a film that bulges, snaps and ripples, with sparks. It never plays over a game.
+
+### Jyson Mochi
+
+- The clipboard's **Pictures & files** tab now shows files you copy in Explorer too, with their preview or icon. Click one to copy it again, or drag it out.
+
+### Fixes
+
+- Fixed: an AI answer that used a tool could take up to two minutes to finish.
+- An alert sent to your phone while it sleeps arrives when it wakes up.
+
 ## 1.2.1
 
 Jyson 1.2.1 fixes the memory leak, Mochi getting stuck on "Thinking…" and push-to-talk mishearing or dropping what you said.
