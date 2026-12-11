@@ -10,8 +10,9 @@
   to = "/refunds.html"
   status = 301
 
-# The Android app (1.3.0): short enough for the PC's pairing-size QR code; every release carries Jyson-Mobile.apk
+# The Android app (1.3.0): short enough for the PC's pairing-size QR code. Pinned to the release that carries the
+# current APK (Gemini, 11 Dec): a PC-only release without it must not break this link. Bump it with each new APK.
 [[redirects]]
   from = "/android"
-  to = "https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-Mobile.apk"
+  to = "https://github.com/MrSausainis/Jyson/releases/download/1.3.0/Jyson-Mobile.apk"
   status = 302
