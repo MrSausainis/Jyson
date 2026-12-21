@@ -26,6 +26,14 @@ Jyson 1.3.0 links your PC and your Android phone: files both ways, alerts, music
 
 - The clipboard's **Pictures & files** tab now shows files you copy in Explorer too, with their preview or icon. Click one to copy it again, or drag it out.
 
+### Also new
+
+- Say **"Hey Jyson"** to your phone: timers, weather and questions, with Jyson's own wake word model (a bare "Jyson" or music rarely wakes it).
+- The main window and Settings are drawn natively now: they open faster and use far less memory.
+- **Stats**: your top songs and artists with covers, and the apps you used most, for today, 7 days, 4 weeks, 6 months or the year.
+- Start: icons show at once, Steam games have their own icon, and games you uninstalled are left out.
+- Background apps (the ^ on the bar) lists every app's tray icon, and an app's menu stays open.
+
 ### Fixes
 
 - Fixed: an AI answer that used a tool could take up to two minutes to finish.
