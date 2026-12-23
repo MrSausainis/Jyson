@@ -572,4 +572,4 @@ kbd{font-family:var(--mono);font-size:.72rem;padding:1px 6px;border:1px solid va
 .audit-table{width:100%;border-collapse:collapse;font-size:.86rem}
 .audit-table th,.audit-table td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
 .audit-table th{font-weight:600;opacity:.75}
-#section-audit .panel{margin-top:16px}
+#section-audit .panel,#section-live .panel{margin-top:16px}

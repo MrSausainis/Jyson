@@ -727,7 +727,7 @@ async function refreshSession(){
   }
   if (checkoutState === "success") confirmPayment(effectiveEntitlement.tier_id);
   else if (checkoutState === "cancelled") showMsg("dashMsg", "Checkout was cancelled. Your current plan was not changed.", "warn");
-  if (await isAdmin()) el("auditTab").classList.remove("hidden");
+  if (await isAdmin()) for (const id of ["liveTab", "auditTab"]) el(id).classList.remove("hidden");
 
   renderFeatures(effectiveEntitlement.tiers || {});
   renderThemeSwatches(allowedThemes.length ? allowedThemes : [DEFAULT_THEME], normalizedTheme);
@@ -987,7 +987,7 @@ function h(tag, props = {}, ...kids) {
 const eur = (v) => `€${Number(v || 0).toFixed(2)}`;
 const when = (iso) => iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
 
-function bars(rows, label, value, fmt = String) {
+function bars(rows, label, value, fmt = String, sum = true) {
   const max = Math.max(1, ...rows.map((r) => Number(r[value]) || 0));
   const total = rows.reduce((t, r) => t + (Number(r[value]) || 0), 0);
   if (!rows.length) return h("p", { class: "panel-lede" }, "Nothing yet.");
@@ -996,7 +996,7 @@ function bars(rows, label, value, fmt = String) {
       h("span", { class: "audit-bar-label" }, r[label]),
       h("span", { class: "audit-bar-track" }, h("span", { class: "audit-bar-fill", style: `width:${(100 * (Number(r[value]) || 0) / max).toFixed(1)}%` })),
       h("span", { class: "audit-bar-value" }, fmt(r[value])))),
-    h("div", { class: "audit-bar audit-bar-total" }, h("span", { class: "audit-bar-label" }, "Total"), h("span"), h("span", { class: "audit-bar-value" }, fmt(total))));
+    sum ? h("div", { class: "audit-bar audit-bar-total" }, h("span", { class: "audit-bar-label" }, "Total"), h("span"), h("span", { class: "audit-bar-value" }, fmt(total))) : null);
 }
 
 function table(cols, rows) {
@@ -1079,6 +1079,41 @@ function downloadJournal(inc) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+// ---- Live: how many Jysons run now, and the downloads (admins only; owner, 23 Dec). Only sums, nobody is recognised. ----
+let liveTimer = 0;
+async function loadLive() {
+  const box = el("liveBody");
+  if (!box.childNodes.length) box.append(h("p", { class: "panel-lede" }, "Loading..."));
+  const { data, error } = await supa.rpc("admin_live");
+  if (error || !data) { box.replaceChildren(h("p", { class: "panel-lede" }, "Could not load: " + (error?.message || "no answer"))); return; }
+  const days = data.days || [], today = days[0] || {}, week = days.slice(0, 7);
+  const sum = (rows, key) => rows.reduce((t, r) => t + (Number(r[key]) || 0), 0);
+  const card = (label, value, note) => h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, label), h("div", { class: "summary-value" }, value), h("div", { class: "summary-note" }, note));
+  const day = (d) => new Date(d + "T12:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  const hours = (data.hours || []).map((r) => ({ ...r, at: new Date(r.at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) })).reverse();
+  box.replaceChildren(
+    h("div", { class: "summary-grid" },
+      card("PCs running now", `~${data.now ?? 0}`, `most today: ${today.most ?? 0} at once · ${when(data.generated_at)}`),
+      card("Downloads today", today.downloads ?? 0, `7 days: ${sum(week, "downloads")} · all time: ${data.downloads}`),
+      card("Last download", when(data.last_download), "refreshes every minute"),
+      card("Accounts", data.accounts, `new in 7 days: ${sum(week, "accounts")}`)),
+    h("div", { class: "panel" }, h("h3", {}, "PCs running, last 24 hours"),
+      h("p", { class: "panel-lede" }, "An estimate: each running Jyson asks the server every 2 minutes, and only the number of questions is counted. Your own PC is in it."),
+      bars(hours, "at", "pcs", String, false)),
+    h("div", { class: "panel" }, h("h3", {}, "Last 14 days"),
+      table([["Day", (r) => day(r.day)], ["Most PCs at once", (r) => r.most], ["Hours used, all PCs", (r) => r.pc_hours],
+             ["Downloads", (r) => r.downloads], ["New accounts", (r) => r.accounts]], days)),
+    h("div", { class: "panel" }, h("h3", {}, "Downloads by version, 30 days"), bars(data.versions || [], "version", "count")),
+    h("div", { class: "panel" }, h("h3", {}, "Where they came from, 30 days"),
+      h("p", { class: "panel-lede" }, "Links with a word at the end are counted apart: get-jyson.netlify.app/?src=tiktok, ?src=youtube, ?src=discord."),
+      bars(data.sources || [], "source", "count")));
+}
+document.querySelector('.dash-nav-item[data-section="live"]')?.addEventListener("click", () => {
+  loadLive();
+  clearInterval(liveTimer);
+  liveTimer = setInterval(() => { if (!document.hidden && el("section-live").classList.contains("active")) loadLive(); }, 60000);
+});
 
 document.querySelector('.dash-nav-item[data-section="audit"]')?.addEventListener("click", () => loadAudit());
 
