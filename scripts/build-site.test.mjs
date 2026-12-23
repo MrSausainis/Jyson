@@ -27,6 +27,7 @@ test("public build preserves assets/headers and excludes backend and unexpected 
     assert.deepEqual(readFileSync(join(output, file)), readFileSync(join(root, file)), `Asset altered: ${file}`);
   }
   // Check every local HTML asset/link against the output, including clean URLs.
+  const toml = readFileSync(new URL("../netlify.toml", import.meta.url), "utf8");
   for (const file of published.filter((file) => file.endsWith(".html"))) {
     for (const [tag, src] of readFileSync(join(output, file), "utf8").matchAll(/<script\b[^>]*\bsrc="(https:\/\/[^\"]+)"[^>]*>/g)) {
       assert.equal(src, "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js", `${file}: external script must have a reviewed version and exact file path`);
@@ -37,6 +38,7 @@ test("public build preserves assets/headers and excludes backend and unexpected 
       const url = new URL(link, `https://site.invalid/${file}`);
       if (url.origin !== "https://site.invalid") continue;
       const target = decodeURIComponent(url.pathname.slice(1)) || "index.html";
+      if (toml.includes(`from = "${url.pathname}"`)) continue;      // a redirect, such as /android
       assert.ok(published.includes(target) || published.includes(`${target}.html`), `${file}: unpublished local link ${link}`);
     }
   }
