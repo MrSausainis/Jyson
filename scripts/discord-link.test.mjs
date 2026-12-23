@@ -91,6 +91,9 @@ test("one Discord belongs to one Jyson account", async () => {
   assert.equal(status, 409);
   assert.match(error, /already linked/);
   assert.equal(f.given.size, 0);
+  const moving = await load({ roles: [...ROLES], member: ["L"], links: [{ ...LINK, user_id: "user-2" }, { ...LINK, discord_id: "1111111111" }] });
+  assert.equal((await moving.post("link", "good"))[0], 409);
+  assert.deepEqual([...moving.given], ["L"], "a refused move keeps the old one's roles");
 });
 
 test("roles follow the plan, and others are never touched", async () => {
@@ -109,6 +112,9 @@ test("a role with moderator powers is never given", async () => {
   const f = await load({ roles: [{ id: "L", name: "Jyson Linked", permissions: "8" }], links: [LINK] });
   assert.equal((await f.post("sync"))[0], 502);
   assert.equal(f.given.size, 0);
+  f.given.add("L");
+  assert.equal((await f.post("unlink"))[0], 200);
+  assert.equal(f.given.size, 0, "but it is always taken away");
 });
 
 test("the server's rules come first", async () => {

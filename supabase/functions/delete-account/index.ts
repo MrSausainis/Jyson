@@ -49,11 +49,12 @@ Deno.serve(async (req: Request) => {
 
   // A linked Discord loses its Jyson roles first: the link itself goes with the account. Discord being away is no
   // reason to keep someone's account, so it is only logged.
-  const unlinked = await fetch(`${url}/functions/v1/discord-link`, {
+  const { data: discord } = await admin.from("discord_links").select("discord_id").eq("user_id", userId).maybeSingle();
+  const unlinked = !discord || await fetch(`${url}/functions/v1/discord-link`, {
     method: "POST", signal: AbortSignal.timeout(15_000), body: JSON.stringify({ action: "unlink" }),
     headers: { "Content-Type": "application/json", apikey: Deno.env.get("SUPABASE_ANON_KEY")!, Authorization: `Bearer ${jwt}` },
   }).catch(() => null);
-  if (!unlinked?.ok) console.error("discord roles stay for", userId, unlinked?.status);
+  if (unlinked !== true && !unlinked?.ok) console.error("take the Jyson roles by hand from Discord user", discord.discord_id);
 
   const { error: forgetError } = await admin.rpc("forget_account", { target: userId });
   if (forgetError) return json(req, { error: "Could not delete your data - nothing more was changed. Try again later." }, 503);

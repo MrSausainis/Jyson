@@ -42,17 +42,17 @@ function rolesFor(ent: Entitlement): string[] {
   return running && PRO_TIERS.includes(ent!.tier_id ?? "") ? [LINKED, PRO] : [LINKED];
 }
 
-// Our three roles by name; one that is missing is made by the bot (so it always stands under the bot's own role).
-async function roleIds(): Promise<Record<string, string[]>> {
+// Our three roles by name. Only what is about to be given is checked or made; taking away always works. One that is missing is made by the bot (so it always stands under the bot's own role).
+async function roleIds(want: string[]): Promise<Record<string, string[]>> {
   const res = await bot("GET", `/guilds/${GUILD}/roles`);
   if (!res.ok) throw new Error(`roles ${res.status}`);
   const ids: Record<string, string[]> = { [LINKED]: [], [PRO]: [], [LIFETIME]: [] };
   for (const role of await res.json()) {
     if (!(role.name in ids)) continue;
-    if (BigInt(role.permissions ?? "0") & POWERS) throw new Error(`role ${role.name} has moderator powers`);
+    if (want.includes(role.name) && BigInt(role.permissions ?? "0") & POWERS) throw new Error(`role ${role.name} has moderator powers`);
     ids[role.name].push(role.id);
   }
-  for (const name of Object.keys(ids)) {
+  for (const name of want) {
     if (ids[name].length) continue;
     const made = await bot("POST", `/guilds/${GUILD}/roles`, { name, color: COLOURS[name], permissions: "0", mentionable: false });
     if (!made.ok) throw new Error(`role ${name} ${made.status}`);
@@ -71,7 +71,7 @@ async function giveRoles(discordId: string, want: string[]): Promise<Given> {
   const who = await member.json();
   if (who.pending && want.length) return "waiting";
   const has: string[] = who.roles ?? [];
-  for (const [name, ids] of Object.entries(await roleIds())) {
+  for (const [name, ids] of Object.entries(await roleIds(want))) {
     const held = ids.filter((id) => has.includes(id));
     const change = !want.includes(name) ? held.map((id) => ["DELETE", id]) : held.length ? [] : [["PUT", ids[0]]];
     for (const [method, id] of change) {
@@ -99,7 +99,7 @@ async function sync(admin: any, userId: string, discordId: string): Promise<Give
 }
 
 // deno-lint-ignore no-explicit-any
-async function link(admin: any, userId: string, before: string | null, code: string): Promise<Response> {
+async function link(admin: any, userId: string, code: string): Promise<Response> {
   const failed = () => json({ error: "That didn't work. Try again later." }, 502);
   const post = (path: string, more: Record<string, string>) => fetch(API + path, {
     method: "POST",
@@ -115,13 +115,17 @@ async function link(admin: any, userId: string, before: string | null, code: str
     const who = await me.json();
     const id = String(who.id ?? ""), name = String(who.global_name || who.username || "").slice(0, 64);
     if (!/^\d{5,25}$/.test(id)) return failed();
+    const taken = () => json({ error: "This Discord is already linked to another Jyson account. Unlink it there first." }, 409);
+    const { data: owner, error: ownerError } = await admin.from("discord_links").select("user_id").eq("discord_id", id).maybeSingle();
+    const { data: row, error: rowError } = await admin.from("discord_links").select("discord_id").eq("user_id", userId).maybeSingle();
+    if (ownerError || rowError) return failed();
+    if (owner && owner.user_id !== userId) return taken();             // one Discord, one Jyson account
+    const before = row?.discord_id;
     if (before && before !== id) await giveRoles(before, []);          // the old one's roles go first, or nothing changes
     const { error } = await admin.from("discord_links").upsert({
       user_id: userId, discord_id: id, discord_name: name, linked_at: new Date().toISOString(),
     });
-    if (error?.code === "23505") {                                     // one Discord, one Jyson account
-      return json({ error: "This Discord is already linked to another Jyson account. Unlink it there first." }, 409);
-    }
+    if (error?.code === "23505") return taken();
     if (error) return failed();
     // onto the server first (201: added, 204: was there), then the roles. Linked stays linked when either fails:
     // the app's next sync tries the roles again.
@@ -161,14 +165,17 @@ Deno.serve(async (req: Request) => {
     return json({ url: `https://discord.com/oauth2/authorize?${ask}` });
   }
   try {
-    if (action === "link" && code) return await link(admin, userId, now?.discord_id ?? null, code);
+    if (action === "link" && code) return await link(admin, userId, code);
     if (action === "sync") {
       return json({ linked: true, name: now!.discord_name, given: await sync(admin, userId, now!.discord_id) });
     }
     if (action === "unlink") {
       await giveRoles(now!.discord_id, []);                            // the link stays when this fails, to try again
       const { error } = await admin.from("discord_links").delete().eq("user_id", userId);
-      return error ? json({ error: "Couldn't unlink - try again later." }, 503) : json({ linked: false, name: "" });
+      if (error) return json({ error: "Couldn't unlink - try again later." }, 503);
+      // once more: a sync that ran at the same moment may have given them back
+      await giveRoles(now!.discord_id, []).catch((e) => console.error("discord unlink", String(e)));
+      return json({ linked: false, name: "" });
     }
   } catch (e) {
     console.error("discord", String(action), String(e));
