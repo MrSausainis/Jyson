@@ -47,6 +47,14 @@ Deno.serve(async (req: Request) => {
   if (adminError) return json(req, { error: "Could not check the account - nothing was deleted. Try again later." }, 503);
   if (isAdmin) return json(req, { error: "This account is an admin account and is removed by hand." }, 409);
 
+  // A linked Discord loses its Jyson roles first: the link itself goes with the account. Discord being away is no
+  // reason to keep someone's account, so it is only logged.
+  const unlinked = await fetch(`${url}/functions/v1/discord-link`, {
+    method: "POST", signal: AbortSignal.timeout(15_000), body: JSON.stringify({ action: "unlink" }),
+    headers: { "Content-Type": "application/json", apikey: Deno.env.get("SUPABASE_ANON_KEY")!, Authorization: `Bearer ${jwt}` },
+  }).catch(() => null);
+  if (!unlinked?.ok) console.error("discord roles stay for", userId, unlinked?.status);
+
   const { error: forgetError } = await admin.rpc("forget_account", { target: userId });
   if (forgetError) return json(req, { error: "Could not delete your data - nothing more was changed. Try again later." }, 503);
 
