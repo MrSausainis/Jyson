@@ -3,6 +3,54 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.1
+
+Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
+
+**Everything is still free until New Year**, with or without an account.
+
+### Languages
+
+- Jyson on the PC is now also in Lithuanian, Russian, Ukrainian, Polish, Latvian, German and Spanish: the window, Settings, the taskbar, Start, Mochi and the widgets.
+- It follows Windows' language. Change it in Settings > General > Language, or say "speak German".
+
+### Desktop cat
+
+- A 3D cat that comes out of Mochi and knows where your windows are. It jumps onto them, climbs up the side of those it can't reach, rides along when you move a window and lands on its feet when you close it.
+- Pet it, pick it up, or wiggle the pointer near it. It hides in full-screen games and films.
+- Off until you turn it on: Settings > Jyson Mochi > Desktop pet. It uses about 90 MB of memory while it is out, and nothing while it is home.
+
+### Jyson for Android 0.37.1
+
+- The whole app in the same eight languages, English included.
+- Home-screen widgets: reminders, shopping list and today. Recipes you can save.
+- The portal follows your finger, and a file waits at the edge until you confirm.
+- "Set the timer for 10 minutes" sets a timer again.
+
+### Looks and motion
+
+- Every look has its own colours and its own opening light for the taskbar, Start and the quick panel.
+- Pull a widget off the taskbar: the bar's edge swells around it until it snaps off into its card.
+- The phone portal is a real turning one now. It keeps up with your finger, and a file waits half through it until you confirm.
+
+### Files, sound and calls
+
+- After a download or a screenshot, Mochi offers **Copy**, **Open**, **Shelf**, **Folder** and **Phone**.
+- Scroll over an app's icon on the taskbar to change only that app's volume.
+- Jyson sees which app uses your microphone and when you are in a voice call, and can turn your music down during it.
+- Every clip with sound can be muted in the clip editor.
+
+### Also new
+
+- Counter-Strike 2 match statistics, if you turn them on in Settings > Gaming.
+- Statistics are in one place, and related Settings pages are next to each other.
+
+### Fixes
+
+- Fixed: "Voice paused" could show every couple of minutes.
+- Fixed: Roblox appeared twice in Start, and Counter-Strike 2 had the wrong icon.
+- The Wi-Fi list shows at once.
+
 ## 1.3.0
 
 Jyson 1.3.0 links your PC and your Android phone: files both ways, alerts, music and your PC's state in your pocket.
