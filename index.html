@@ -3,79 +3,218 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://upiadmvxzphegivqszvp.supabase.co; frame-src https://discord.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://upiadmvxzphegivqszvp.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<meta name="description" content="Jyson is an AI assistant for Windows. Talk or type, and it opens apps, plays music, keeps your notes and files, and stays out of the way when you don't need it." />
-<meta name="theme-color" content="#0f1012" />
-<meta property="og:title" content="Jyson: an AI assistant that lives on your Windows PC" />
-<meta property="og:description" content="Talk or type. Jyson does the task on your PC, then gives your screen back." />
+<meta name="description" content="Jyson gives Windows 11 a new taskbar, an island at the top, desktop widgets, a small cat and an assistant you can talk to. Free to start." />
+<meta name="theme-color" content="#0b0a12" />
+<meta property="og:title" content="Jyson: Windows, but yours" />
+<meta property="og:description" content="A new taskbar, an island at the top, desktop widgets, a small cat and an assistant you can talk to." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://get-jyson.netlify.app/" />
-<meta property="og:image" content="https://get-jyson.netlify.app/img/app-chat.png" />
+<meta property="og:image" content="https://get-jyson.netlify.app/img/site/share.jpg" />
 <link rel="canonical" href="https://get-jyson.netlify.app/" />
-<title>Jyson: an AI assistant for your Windows PC</title>
+<title>Jyson: Windows, but yours</title>
 <link rel="stylesheet" href="site.css" />
-<link rel="stylesheet" href="live.css" />
+<link rel="stylesheet" href="home.css" />
 <meta name="paysera-verify" content="paysera-verify-a6791dc59903c485ab19666a86ea8aac" />
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header">
-  <div class="shell">
-    <a class="brand" href="index.html" aria-label="Jyson home">
-      <span class="brand-mark">J</span>
-      <span class="brand-word">Jyson</span>
-    </a>
-    <nav class="header-nav" aria-label="Primary navigation">
-      <a href="#pricing">Plans</a>
-      <a href="#tour">Tour</a>
-      <a href="#features">Features</a>
-      <a href="#try-section">Preview</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#before-download">Before you install</a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn btn-secondary" href="account.html">Account</a>
-      <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-AI-Setup.exe">Download</a>
-    </div>
-  </div>
+<div class="backdrop" id="backdrop" aria-hidden="true"><i class="on"></i><i></i></div>
+
+<header class="notch">
+  <a class="brand" href="index.html" aria-label="Jyson home"><span class="brand-mark">J</span><span class="brand-word">Jyson</span></a>
+  <nav aria-label="Primary navigation">
+    <a href="#looks">Looks</a>
+    <a href="#mochi">Mochi</a>
+    <a href="#phone">Phone</a>
+    <a href="#pricing">Plans</a>
+    <a href="#safe">Is it safe?</a>
+  </nav>
+  <a class="notch-account" href="account.html">Account</a>
+  <a class="btn btn-primary btn-small dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.1/Jyson-AI-Setup.exe">Download</a>
 </header>
 
-<div class="scroll-rail" aria-hidden="true"><span id="scrollFill"></span></div>
-
 <main id="main-content">
-  <section class="hero2">
+  <section class="top">
     <div class="shell">
-      <div class="hero2-top">
-      <div class="hero2-copy">
-        <p class="pill">AI assistant for Windows</p>
-        <h1>Your PC, with a little life at the top.</h1>
-        <p class="hero-copy">An assistant you can talk to, a notch called Mochi, a taskbar that's yours and clips of your games.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-AI-Setup.exe">Download for Windows</a>
-          <button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button>
-          <a class="btn btn-secondary" href="#try-section">Try Mochi preview</a>
-        </div>
-        <p class="dl-phone-note">Jyson is a Windows PC app. Open this page on your PC to download it. Already have it on your PC? <a href="/android">Get the Android app</a>.</p>
-        <p class="hero-meta2" data-free="Free to start · No account needed · Windows 11">Everything is free until New Year · No account needed · Windows 11</p>
-        <details class="first-launch dl" id="firstLaunch">
-          <summary>First launch? Windows may stop it once</summary>
-          <ol>
-            <li>Open <strong>Jyson-AI-Setup.exe</strong> from this page.</li>
-            <li>"Windows protected your PC" appears: click <strong>More info</strong>.</li>
-            <li>Click <strong>Run anyway</strong>.</li>
-          </ol>
-          <p>Windows shows this for new apps without a paid code-signing certificate. Jyson doesn't have one yet.</p>
-        </details>
+      <h1>Windows, but yours.</h1>
+      <p class="lede">A new taskbar, an island at the top, widgets on the desktop, an assistant you can talk to. And a cat.</p>
+      <div class="top-actions">
+        <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.1/Jyson-AI-Setup.exe">Download for Windows</a>
+        <button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button>
+        <a class="btn btn-secondary" href="#looks">See what it does</a>
       </div>
-      <figure class="hero-film">
-        <video id="heroFilm" src="img/mochi.mp4" poster="img/mochi-poster.webp" width="560" height="350" autoplay muted loop playsinline aria-label="Jyson Mochi at the top of the screen: the song with its controls, then a question and its answer."></video>
-        <button type="button" id="heroFilmPause" aria-pressed="false">Pause</button>
-        <figcaption>Mochi, filmed on a real PC</figcaption>
+      <p class="top-note" data-free="Free to start · No account needed · Windows 11">Everything is free until New Year · No account needed · Windows 11</p>
+      <p class="warn-line dl">Windows will probably ask if you're sure, because Jyson is a new app. <button type="button" class="link-btn" data-open-steps>See what to click</button></p>
+      <p class="dl-phone-note">Jyson is a Windows app. Open this page on your PC to download it. Already have it there? <a href="/android">Get the Android app</a>.</p>
+    </div>
+    <div class="monitor">
+      <video id="heroFilm" class="film" src="img/site/hero.mp4" poster="img/site/hero.webp" width="1600" height="900" autoplay muted loop playsinline aria-label="A Windows desktop with Jyson: widgets, a clear taskbar at the bottom, and Mochi at the top changing from the song to quick settings to a picture from the phone."></video>
+      <img class="puss puss-wave" style="--x:9%" src="img/site/puss-wave.webp" width="237" height="341" alt="" />
+      <button type="button" class="still" id="heroFilmPause">Pause motion</button>
+    </div>
+  </section>
+
+  <section class="band" id="looks">
+    <div class="shell">
+      <div class="head">
+        <h2>Eight looks to start from.</h2>
+        <p>Pick one and this page changes with it. In Jyson, the Start menu and quick settings can match. All are free until New Year; after that Carbon matte, Alabaster and Paper stay free.</p>
+      </div>
+      <fieldset class="looks"><legend class="sr">Taskbar look</legend>
+        <label class="look" style="--c:#9669ff"><input type="radio" name="look" value="obsidian" checked /><span>Clear with blur</span></label>
+        <label class="look" style="--c:#5abeff"><input type="radio" name="look" value="nordic" /><span>Nordic mist</span></label>
+        <label class="look" style="--c:#788cff"><input type="radio" name="look" value="alabaster" /><span>Alabaster</span></label>
+        <label class="look" style="--c:#ff3ea5"><input type="radio" name="look" value="overclock" /><span>Overclock</span></label>
+        <label class="look" style="--c:#ff9632"><input type="radio" name="look" value="carbon" /><span>Carbon matte</span></label>
+        <label class="look" style="--c:#6edceb"><input type="radio" name="look" value="lens" /><span>Pure lens</span></label>
+        <label class="look" style="--c:#e15f3c"><input type="radio" name="look" value="paper" /><span>Paper</span></label>
+        <label class="look" style="--c:#46e1aa"><input type="radio" name="look" value="chroma" /><span>Chroma</span></label>
+      </fieldset>
+      <figure class="screen">
+        <img id="lookPic" src="img/site/look-obsidian.webp" width="1600" height="900" loading="lazy" alt="The desktop in the Clear with blur look." />
+        <img id="lookNext" alt="" aria-hidden="true" width="1600" height="900" hidden />
+        <img class="puss puss-loaf flip" style="--x:82%" src="img/site/puss-loaf.webp" width="262" height="244" alt="" loading="lazy" />
       </figure>
+    </div>
+  </section>
+
+  <section class="band" id="mochi">
+    <div class="shell mochi">
+      <div class="mochi-copy">
+        <h2>Mochi keeps it at the top.</h2>
+        <p>A small island at the top of your screen, or of every screen if you want. It grows when there is something to show and gets out of the way after.</p>
+        <div class="tabs" role="tablist" aria-label="What Mochi shows" aria-orientation="vertical">
+          <button role="tab" id="t-song" aria-controls="mochiShot" aria-selected="true" data-film="m-song"><b>The song</b><span>Skip, like, shuffle or change the volume in Spotify.</span></button>
+          <button role="tab" id="t-menu" aria-controls="mochiShot" aria-selected="false" tabindex="-1" data-film="m-menu"><b>Quick settings</b><span>Microphone, sound, night light, game mode.</span></button>
+          <button role="tab" id="t-clip" aria-controls="mochiShot" aria-selected="false" tabindex="-1" data-film="m-clip"><b>What you copied</b><span>The last texts, pictures and files. Click to copy again.</span></button>
+          <button role="tab" id="t-drop" aria-controls="mochiShot" aria-selected="false" tabindex="-1" data-film="m-drop"><b>Drop a file</b><span>Ask about it, keep it, or send it to your phone.</span></button>
+        </div>
       </div>
+      <div class="mochi-film screen" id="mochiShot" role="tabpanel" aria-labelledby="t-song"><video class="film" src="img/site/m-song.mp4" poster="img/site/m-song.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mochi on screen"></video><img class="puss puss-down flip" style="--x:84%" src="img/site/puss-down.webp" width="187" height="435" alt="" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="band" id="more">
+    <div class="shell">
+      <div class="head">
+        <h2>Move it, search it, say it.</h2>
+      </div>
+      <div class="bento">
+        <figure class="tile wide"><video class="film" src="img/site/pull.mp4" poster="img/site/pull.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A music widget pulled off the taskbar and dropped on the desktop"></video><figcaption><b>Pull a widget off the bar</b> and leave it on your desktop.</figcaption><img class="puss puss-stand" style="--x:80%" src="img/site/puss-stand.webp" width="364" height="300" alt="" loading="lazy" /></figure>
+        <figure class="tile"><video class="film" src="img/site/start.mp4" poster="img/site/start.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="The Start menu and quick settings in two looks"></video><figcaption><b>A Start menu that can match</b>, with search that also asks Jyson.</figcaption></figure>
+        <figure class="tile"><video class="film" src="img/site/voice.mp4" poster="img/site/voice.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Saying: Hey Jyson, volume to 20"></video><figcaption><b>&ldquo;Hey Jyson, volume to 20.&rdquo;</b> Risky things ask you first.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="phone">
+    <div class="shell">
+      <div class="head">
+        <h2>Your phone joins in.</h2>
+        <p>Pair it once, then throw a photo and it comes out on your PC. Open the Deck and the phone is a set of buttons for your PC. <a class="text-link" href="/android">Get the Android app</a>.</p>
+      </div>
+      <div class="phone-grid">
+        <figure class="tile"><video class="film" src="img/site/portal.mp4" poster="img/site/portal.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A photo thrown from a phone through a portal onto the PC's desktop"></video><figcaption><b>Throw files across.</b> From the phone to the PC and back.</figcaption><img class="puss puss-up" style="--x:76%" src="img/site/puss-up.webp" width="179" height="440" alt="" loading="lazy" /></figure>
+        <figure class="tile"><img src="img/site/deck.webp" width="1280" height="720" loading="lazy" alt="Two pages of the phone deck: a clock, music, volume and app buttons, and a gaming page with per-app volume." /><figcaption><b>A deck for your desk.</b> Volume for each app, music, screenshots, your apps.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pointers">
+    <div class="shell">
+      <div class="head">
+        <h2>Twenty mouse pointers.</h2>
+        <p>Click one to try it on this page.</p>
+      </div>
+      <div class="ptrs">
+        <img class="puss puss-bow flip" style="--x:78%" src="img/site/puss-bow.webp" width="320" height="447" alt="" loading="lazy" />
+        <button type="button" class="ptr" data-cur="jyson" aria-pressed="false" aria-label="Jyson pointer"><img src="img/site/cur-jyson.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="glass" aria-pressed="false" aria-label="Glass pointer"><img src="img/site/cur-glass.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="neon" aria-pressed="false" aria-label="Neon pointer"><img src="img/site/cur-neon.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="candy" aria-pressed="false" aria-label="Candy pointer"><img src="img/site/cur-candy.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="classic" aria-pressed="false" aria-label="Classic pointer"><img src="img/site/cur-classic.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="ring" aria-pressed="false" aria-label="Ring pointer"><img src="img/site/cur-ring.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="ice" aria-pressed="false" aria-label="Ice pointer"><img src="img/site/cur-ice.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="fire" aria-pressed="false" aria-label="Fire pointer"><img src="img/site/cur-fire.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="santa" aria-pressed="false" aria-label="Santa pointer"><img src="img/site/cur-santa.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="pixel" aria-pressed="false" aria-label="Pixel pointer"><img src="img/site/cur-pixel.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="sword" aria-pressed="false" aria-label="Sword pointer"><img src="img/site/cur-sword.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="aim" aria-pressed="false" aria-label="Aim pointer"><img src="img/site/cur-aim.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="wand" aria-pressed="false" aria-label="Wand pointer"><img src="img/site/cur-wand.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="rocket" aria-pressed="false" aria-label="Rocket pointer"><img src="img/site/cur-rocket.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="paw" aria-pressed="false" aria-label="Paw pointer"><img src="img/site/cur-paw.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="banana" aria-pressed="false" aria-label="Banana pointer"><img src="img/site/cur-banana.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="duck" aria-pressed="false" aria-label="Duck pointer"><img src="img/site/cur-duck.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="pizza" aria-pressed="false" aria-label="Pizza pointer"><img src="img/site/cur-pizza.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="foam" aria-pressed="false" aria-label="Foam pointer"><img src="img/site/cur-foam.png" width="48" height="48" alt="" loading="lazy" /></button>
+        <button type="button" class="ptr" data-cur="fish" aria-pressed="false" aria-label="Fish pointer"><img src="img/site/cur-fish.png" width="48" height="48" alt="" loading="lazy" /></button>
+      </div>
+      <button type="button" class="link-btn" id="curReset" hidden>Give me my pointer back</button>
+    </div>
+  </section>
+
+  <section class="band" id="cat">
+    <div class="shell cat-row">
+      <div>
+        <h2>And there is a cat.</h2>
+        <p>A 3D cat that lives on your desktop. It walks on your windows, naps on the taskbar and looks at your mouse. It is off until you turn it on.</p>
+      </div>
+      <div class="ledges">
+        <div><img src="img/site/w-media.webp" width="744" height="360" alt="" loading="lazy" /><img class="puss puss-groom" style="--x:16%" src="img/site/puss-groom.webp" width="209" height="394" alt="The cat washing its paw on top of the music widget." loading="lazy" /></div>
+        <div><img src="img/site/w-cpu.webp" width="360" height="360" alt="" loading="lazy" /><img class="puss puss-sit flip" style="--x:50%" src="img/site/puss-sit.webp" width="201" height="401" alt="The cat sitting on top of the processor widget." loading="lazy" /></div>
+        <div><img src="img/site/w-weather.webp" width="744" height="360" alt="" loading="lazy" /><img class="puss puss-flop" style="--x:12%" src="img/site/puss-flop.webp" width="322" height="164" alt="The cat lying on its back on top of the weather widget." loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rest">
+    <div class="shell">
+      <div class="head"><h2>Also in there.</h2></div>
+      <dl class="rest">
+        <div><dt>Clips for games</dt><dd>Turn it on once, then F8 saves the last 30 seconds with the game sound, and your voice if you want.</dd></div>
+        <div><dt>Pick your AI</dt><dd>A cloud provider with your own key, or a model that runs on your PC.</dd></div>
+        <div><dt>It does things</dt><dd>Opens and closes apps, sets timers, controls Spotify, finds your files.</dd></div>
+        <div><dt>Desktop widgets</dt><dd>Clock, weather, music, calendar, notes, processor and graphics.</dd></div>
+        <div><dt>Every monitor</dt><dd>The bar is on all of them. Mochi can be too.</dd></div>
+        <div><dt>8 languages</dt><dd lang="mul">English, Lietuvių, Deutsch, Español, Polski, Latviešu, Українська, Русский.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="safe">
+    <div class="shell">
+      <div class="head">
+        <h2>Is it safe?</h2>
+        <p>Fair question for an app you've never heard of. Here is what you can check yourself.</p>
+      </div>
+      <div class="safe">
+        <div class="vt">
+          <img class="puss puss-sleep" style="--x:68%" src="img/site/puss-sleep.webp" width="291" height="190" alt="" loading="lazy" />
+          <p class="vt-num"><b>63</b> of 64</p>
+          <p>antivirus engines on VirusTotal found nothing in the installer. Microsoft, BitDefender, ESET, Malwarebytes and Sophos are among them.</p>
+          <div class="vt-bar" role="img" aria-label="63 engines found nothing, 1 flagged it"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i></div>
+          <p class="vt-one"><span aria-hidden="true"></span>One flagged it: NANO-Antivirus, with the generic name Trojan.Win32.Generik. We think it is a false alarm, because the other 63 found nothing. Read the whole report and decide.</p>
+          <a class="btn btn-secondary" href="https://www.virustotal.com/gui/file/f5a1679892f08640c825fdb853d8f81b7f328cbdba57a00d4e76e6646402443d" target="_blank" rel="noopener">Open the VirusTotal report</a>
+          <p class="fine">Jyson 1.3.1, scanned 24 December 2026. Avast, AVG, Kaspersky and Rising ran out of time and gave no answer.</p>
+        </div>
+        <ul class="facts">
+          <li><b>Why Windows warns you</b>Jyson is new and the installer has no paid code-signing certificate yet. Windows usually warns about apps like that.</li>
+          <li><b>No administrator rights</b>It installs only for your Windows account.</li>
+          <li><b>Updates are checked</b>Jyson refuses an update that isn't signed with our key.</li>
+          <li><b>Your chats are saved on your PC</b>Not on our servers. When you use cloud AI, cloud voice or web search, that request goes to the service that answers it. Local-only mode blocks those. This website has no ad trackers. <a class="text-link" href="privacy.html">Privacy policy</a></li>
+          <li><b>Leaving is easy</b>Close Jyson and uninstall it from Windows Settings. Your chats and files stay in <code>%LOCALAPPDATA%\Jyson</code> until you delete that folder.</li>
+        </ul>
+      </div>
+      <details class="sha">
+        <summary>Check that your file is the real one</summary>
+        <p>Right-click an empty place in your Downloads folder, choose Open in Terminal and run <code>Get-FileHash Jyson-AI-Setup.exe</code>. For Jyson 1.3.1 it must show:</p>
+        <p class="sha-line"><code id="sha">F5A1679892F08640C825FDB853D8F81B7F328CBDBA57A00D4E76E6646402443D</code><button type="button" class="link-btn" id="shaCopy">Copy</button></p>
+        <p>If it is different, delete the file and download it again from this page.</p>
+      </details>
     </div>
   </section>
 
@@ -127,208 +266,6 @@
     </div>
   </section>
 
-  <section class="section reveal" id="tour">
-    <div class="shell">
-      <div class="section-head">
-        <div class="section-kicker">Tour</div>
-        <h2>Everything it did, in one place.</h2>
-        <p>Chats stay chats. Quick commands like "open Discord" go to the activity list instead, so your chat history doesn't fill up with one-liners.</p>
-      </div>
-      <div class="tour" role="tablist" aria-label="App screens">
-        <button class="tour-tab active" role="tab" aria-selected="true" aria-controls="tour-shot" data-shot="chat">Chat</button>
-        <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-shot" data-shot="activity">Activity</button>
-        <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-shot" data-shot="files">Files</button>
-        <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-shot" data-shot="notes">Notes</button>
-      </div>
-      <figure class="tour-frame" id="tour-shot" role="tabpanel">
-        <a id="tourLink" href="img/app-chat.png" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img id="tourImg" src="img/app-chat.png" width="2560" height="1600" alt="A chat with Jyson planning a 250 euro weekend in Riga." loading="lazy" /></a>
-        <figcaption id="tourCap">Ask anything. Answers are formatted, and you can copy, rename, export or delete a chat.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section reveal" id="features">
-    <div class="shell">
-      <div class="section-head">
-        <div class="section-kicker">What it does</div>
-        <h2>Useful when it can act, quiet when it can't.</h2>
-      </div>
-      <div class="feature-grid">
-        <article class="fcard">
-          <h3>Voice and chat</h3>
-          <p>Say the wake word and give a command, or open the window for a longer conversation. Past chats and long-term memory are kept apart, and you can clear either.</p>
-        </article>
-        <article class="fcard">
-          <h3>Controls your PC</h3>
-          <p>Opens and closes apps, changes volume, sets timers, controls Spotify, and works with your windows and files. Risky actions ask first.</p>
-        </article>
-        <article class="fcard">
-          <h3>Jyson Mochi</h3>
-          <p>A small island at the top of the screen: the song with its controls, a timer, the answer to a command. Hover it for more, scroll it for quick settings. Works on every monitor.</p>
-        </article>
-        <article class="fcard">
-          <h3>Its own taskbar</h3>
-          <p>At the bottom or at the top around Mochi. Liquid glass, Frosted, Neon or clear looks, and dozens of widgets you drag onto it. Switch back to the Windows one any time.</p>
-        </article>
-        <article class="fcard">
-          <h3>Desktop widgets</h3>
-          <p>A big clock in thin capitals, today's plan, a calendar with your own photo. Drag them where you want them.</p>
-        </article>
-        <article class="fcard">
-          <h3>Clips for games</h3>
-          <p>One key saves the last 30 seconds of your game, with your voice and the game sound. Long recordings too. All on your PC.</p>
-        </article>
-        <article class="fcard">
-          <h3>Pick your AI</h3>
-          <p>Use a cloud provider with your own key, or run a model on your own PC. Local models download only if you choose them.</p>
-        </article>
-        <article class="fcard">
-          <h3>Phone link</h3>
-          <p>An Android app that sends files to your PC and back, shows your PC's alerts and music, and answers "Hey Jyson". <a href="/android">Get the APK</a>.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="try-section">
-    <div class="shell">
-      <div class="section-head">
-        <div class="section-kicker">Interactive preview</div>
-        <h2>Try Mochi in your browser.</h2>
-        <p>Hover the notch at the top and scroll your mouse wheel to switch between the music player, the last answer and the Command Center.</p>
-      </div>
-      <div class="live" id="try">
-        <div class="stage-box">
-          <div class="screen-frame"><div class="viewport" id="viewport">
-            <div class="screen" id="screen" aria-label="A simulated Windows desktop with Jyson">
-              <canvas id="wall" aria-hidden="true"></canvas>
-              <div class="icons" aria-hidden="true">
-                <div class="icon"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="25" rx="3" fill="#2b6fd6"/><rect x="8" y="12" width="32" height="19" rx="1.5" fill="#7cc4ff"/><path d="M18 40h12M24 34v6" stroke="#cfd6de" stroke-width="3" stroke-linecap="round"/></svg>This PC</div>
-                <div class="icon"><svg viewBox="0 0 48 48"><path d="M12 14h24l-2.5 27a3 3 0 0 1-3 2.7h-13a3 3 0 0 1-3-2.7z" fill="#dfe8f3"/><path d="M9 11h30" stroke="#b8c6d6" stroke-width="3" stroke-linecap="round"/><path d="M19 8h10" stroke="#b8c6d6" stroke-width="3" stroke-linecap="round"/><path d="M19 20l1 17M24 20v17M29 20l-1 17" stroke="#9fb1c5" stroke-width="2" stroke-linecap="round"/></svg>Recycle Bin</div>
-                <div class="icon"><svg viewBox="0 0 48 48"><path d="M5 13a3 3 0 0 1 3-3h11l4 4h17a3 3 0 0 1 3 3v3H5z" fill="#e3a72f"/><rect x="5" y="17" width="38" height="23" rx="3" fill="#f6c443"/></svg>Projects</div>
-                <div class="icon"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="30" rx="4" fill="#2a3442"/><path d="M20 18l10 6-10 6z" fill="#7fa8ff"/></svg>Clips</div>
-              </div>
-
-              <div class="win" id="win">
-                <div class="win-bar"><svg viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><rect x="8.64" y="8.64" width="238.72" height="238.72" rx="55.2" fill="#17191c" stroke="#3a3f46" stroke-width="6"/><g transform="translate(21.354 14.361) scale(3.4966)"><polygon points="18,12 48,12 43,21 13,21" fill="#7f95ad"/><path d="M37 21 V39 A10 10 0 0 1 17 39" fill="none" stroke="#f1f3f5" stroke-width="8" stroke-linecap="round"/></g></svg><b>Jyson</b> · <span id="winTitle">New chat</span>
-                  <div class="win-ctl" aria-hidden="true"><span>&#8212;</span><span>&#9744;</span><span>&#10005;</span></div></div>
-                <div class="win-body" id="chat">
-                  <div class="msg you">Remind me in 20 minutes to take a break</div>
-                  <div class="msg ai">Done. A 20-minute timer is on Mochi.<small>Groq · answered in 0.4 s</small></div>
-                </div>
-                <div class="composer">Message Jyson...<i>&#10148;</i></div>
-              </div>
-
-              <div class="mochi" id="mochi" role="group" aria-label="Jyson Mochi">
-                <div class="clip">
-                  <div class="strip" id="strip"><div class="grp l" id="gl"></div><div class="mid" id="gm"></div><div class="grp r" id="gr"></div></div>
-                  <div class="panel" id="pMedia">
-                    <div class="p-art st" id="pArt"></div>
-                    <div class="p-title st" id="pTitle"></div>
-                    <div class="p-artist st" id="pArtist"></div>
-                    <div class="p-time st"><span id="pNow">0:00</span><div class="p-track" id="pTrack"><canvas id="pWave"></canvas></div><span id="pLeft">-0:00</span></div>
-                    <div class="p-ctl st" id="pCtl">
-                      <button class="p-btn" id="pShuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c4 0 6 10 10 10h4M17 14l3 3-3 3M3 17h3c1.6 0 2.8-1.6 4-3.5M14 9.5C15 8 16 7 17 7h3M17 4l3 3-3 3"/></svg></button>
-                      <button class="p-btn" id="pPrev" aria-label="Previous song"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6zM20 5v14L9 12z"/></svg></button>
-                      <button class="p-btn big" id="pPlay" aria-label="Play or pause"></button>
-                      <button class="p-btn" id="pNext" aria-label="Next song"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5zM4 5l11 7-11 7z"/></svg></button>
-                      <button class="p-btn" id="pVolBtn" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-                      <div class="p-vol" id="pVol"><i id="pVolI"></i><b id="pVolB"></b></div>
-                    </div>
-                    <button class="p-like st" id="pLike" aria-label="Save to your library"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-                  </div>
-                  <div class="panel" id="pAnswer">
-                    <div class="a-q st" id="aQ"></div><div class="a-t st" id="aT"></div><div class="a-meta st" id="aM"></div>
-                  </div>
-                  <div class="panel" id="pMenu">
-                    <div class="tiles st" id="tiles"></div>
-                    <div class="slide st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="sVol" min="0" max="100" aria-label="Volume"><span id="sVolV"></span></div>
-                    <div class="slide st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><input type="range" id="sBright" min="20" max="100" aria-label="Brightness"><span id="sBrightV"></span></div>
-                    <div class="quick st" id="quick"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="tip" id="tip">Turn the mouse wheel here</div>
-              <div class="card" id="card" role="status"></div>
-
-              <div class="start" id="start">
-                <div class="s-search">Ask Jyson or search your apps</div>
-                <div class="s-grid" id="sGrid"></div>
-              </div>
-              <div class="qs" id="qs">
-                <h4>Quick settings</h4>
-                <div class="slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="qVol" min="0" max="100" aria-label="Volume"><span id="qVolV"></span></div>
-                <div class="slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><input type="range" id="qBright" min="20" max="100" aria-label="Brightness"><span id="qBrightV"></span></div>
-                <div class="quick" id="quick2"></div>
-              </div>
-              <div class="bar" id="bar"></div>
-              <div class="shade" id="dim"></div><div class="shade" id="night"></div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="try rise d4" aria-label="Things to try">
-          <button class="chip" id="tryVoice">Say "Hey Jyson"</button>
-          <button class="chip" id="tryTimer">Start a 1-minute timer</button>
-          <button class="chip" id="tryClip">Save a clip<kbd>F8</kbd></button>
-          <button class="chip" id="tryShot">Take a screenshot</button>
-          <button class="chip" id="tryNext">Next song</button>
-          <button class="chip" id="tryNight">Night light</button>
-        </div>
-        <div class="try touch-only" aria-label="Mochi on a touch screen">
-          <button class="chip" id="tPeek">Peek</button><button class="chip" id="tUp">Wheel up</button><button class="chip" id="tDown">Wheel down</button>
-        </div>
-        <p class="hint mouse-only">Point at the notch, then turn the wheel over it: the player, the last answer, the Command Center. Move away and it closes.</p>
-        <p class="hint touch-only">Tap the notch to peek, tap again for the player. "Wheel down" goes to the next layer. Tap anywhere else to close it.</p>
-        <p class="hint">This is a simplified Mochi preview in your browser. Jyson itself runs natively on Windows 11.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="privacy">
-    <div class="shell privacy-split">
-      <div>
-        <div class="section-kicker">Privacy in plain words</div>
-        <h2 class="privacy-title">Your chats live on your PC.</h2>
-      </div>
-      <div class="plain-list">
-        <div><strong>On your PC:</strong> chats, notes, files, activity and settings. API keys are encrypted with Windows' own protection.</div>
-        <div><strong>Sent out only when needed:</strong> your message goes to the AI provider you picked, and only to that one. With a local model and Local-only mode on, the AI, voice and web search requests stay on your PC.</div>
-        <div><strong>This website:</strong> no analytics, no ad trackers, no tracking cookies. Signing in keeps a login in your browser, nothing else.</div>
-        <a class="text-link" href="privacy.html">Read the full privacy policy</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="before-download">
-    <div class="shell">
-      <div class="section-head">
-        <div class="section-kicker">Before you install</div>
-        <h2>Worth knowing first.</h2>
-      </div>
-      <div class="preflight">
-        <div class="preflight-panel">
-          <h3>Setup</h3>
-          <div class="fact-list">
-            <div class="fact"><div><strong>Windows 11.</strong> Jyson is a Windows desktop app. Windows 10 has not been tested yet.</div></div>
-            <div class="fact"><div><strong>Cloud AI uses your own API key.</strong> You add it inside Jyson, never on this website. What you use with that provider is between you and them.</div></div>
-            <div class="fact"><div><strong>Local AI is optional.</strong> It runs better with a good graphics card and downloads only when you turn it on.</div></div>
-            <div class="fact"><div><strong>Jyson is an AI.</strong> It can be wrong. Check answers that matter before you rely on them.</div></div>
-          </div>
-        </div>
-        <div class="preflight-panel">
-          <h3>Accounts</h3>
-          <div class="fact-list">
-            <div class="fact"><div><strong>No account needed.</strong> An account keeps your theme on every PC and lets you leave a review.</div></div>
-            <div class="fact"><div id="membershipFact"><strong>Free until New Year.</strong> Every feature, no card. Nothing is charged afterwards.</div></div>
-            <div class="fact"><div><strong>The installer is not code-signed yet.</strong> Windows SmartScreen may warn the first time: click <strong class="inline">More info</strong>, then <strong class="inline">Run anyway</strong>. Updates are checked with a signature before they install.</div></div>
-          </div>
-          <div class="notice">Download only from the official GitHub release linked on this page. See <a href="security.html#downloads">download security</a>.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section reveal" id="reviews">
     <div class="shell">
       <div class="section-head">
@@ -342,31 +279,37 @@
     </div>
   </section>
 
+  <section class="band" id="faq">
+    <div class="shell faq">
+      <h2>Before you install.</h2>
+      <div>
+        <details><summary>Which Windows does it need?</summary><p>Windows 11. Windows 10 has not been tested yet.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. An account keeps your theme on every PC and lets you leave a review.</p></details>
+        <details><summary>What does it cost?</summary><p id="membershipFact"><strong>Free until New Year.</strong> Every feature, no card. After that the basics stay free and the extras need a plan. You are never charged unless you buy one.</p></details>
+        <details><summary>Does the AI cost extra?</summary><p>Cloud AI uses your own API key. You add it inside Jyson, never on this website. What you use there is between you and that provider. Or run a model on your own PC: it works better with a good graphics card and downloads only when you turn it on. To talk to Jyson, add a Groq or OpenAI key, or use Local-only mode, which understands English.</p></details>
+        <details><summary>Can the AI be wrong?</summary><p>Yes. Check answers that matter before you rely on them.</p></details>
+        <details><summary>Can I go back to the normal taskbar?</summary><p>Any time, in Jyson's settings.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="section reveal" id="community">
     <div class="shell">
       <div class="section-head">
         <div class="section-kicker">Community</div>
         <h2>Talk to the people who use it.</h2>
-        <p>Questions, ideas and bug reports go to Jyson's Discord server. The window below is Discord's own and loads only when you ask for it.</p>
+        <p>Questions, ideas and bug reports all go to our Discord server.</p>
       </div>
-      <div class="discord-box" id="discordBox">
-        <button class="btn btn-primary" type="button" id="discordLoad">Show the Discord server</button>
-        <p class="discord-note">Loads discord.com: Discord's own terms and cookies apply.</p>
-      </div>
+      <a class="btn btn-primary" href="https://discord.gg/QWsvgDEDYp" target="_blank" rel="noopener">Join the Discord</a>
     </div>
   </section>
 
-  <section class="final-cta reveal">
+  <section class="band last">
     <div class="shell">
-      <div class="final-panel">
-        <div>
-          <h2>Try it. Keep it if it earns its place.</h2>
-          <p data-free="Free to start. Uninstall from Windows Settings like any other app.">Everything is free until New Year. Uninstall from Windows Settings like any other app.</p>
-        </div>
-        <div class="final-actions">
-          <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-AI-Setup.exe">Download Jyson</a><button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button>
-        </div>
-      </div>
+      <h2>Make it yours.</h2>
+      <p data-free="Free to start.">Everything is free until New Year.</p>
+      <div class="top-actions"><a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.1/Jyson-AI-Setup.exe">Download for Windows</a><button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button></div>
+      <div class="lastbar" aria-hidden="true"><img class="puss puss-loaf" style="--x:71%" src="img/site/puss-loaf.webp" width="262" height="244" alt="" loading="lazy" /><img src="img/site/lastbar.webp" width="1600" height="69" alt="" loading="lazy" /></div>
     </div>
   </section>
 </main>
@@ -390,8 +333,37 @@
   </div>
 <div class="shell footer-seller"><p><strong>Seller:</strong> Nojus Bačiulis, individual activity certificate No. 1666981 · Activity code (EVRK) 582900, other software publishing · Ramioji g. 3, Biržai, Lithuania · <a href="mailto:jysonsupport@gmail.com">jysonsupport@gmail.com</a> · +370 650 78779 (SMS, WhatsApp or email only, no calls)</p></div></footer>
 
+<dialog class="steps" id="steps" aria-labelledby="stepsTitle">
+  <form method="dialog"><button class="steps-x" aria-label="Close">&#10005;</button></form>
+  <h2 id="stepsTitle">Windows will probably stop it first</h2>
+  <p class="steps-sub" id="stepsSub">Jyson is new and has no paid certificate yet, so Windows asks if you're sure. After two clicks the setup opens.</p>
+  <div class="steps-grid">
+    <ol>
+      <li><button type="button" data-step="1"><b>Open Jyson-AI-Setup.exe</b><span>It's in your Downloads. If the browser holds it back, open its downloads list, click the dots or the arrow next to the file and choose Keep.</span></button></li>
+      <li><button type="button" data-step="2"><b>Click &ldquo;More info&rdquo;</b><span>It's the small underlined text.</span></button></li>
+      <li><button type="button" data-step="3"><b>Click &ldquo;Run anyway&rdquo;</b><span>The button shows up at the bottom.</span></button></li>
+    </ol>
+    <div class="demo" id="demo" data-step="1" role="img" aria-label="A drawing of the Windows message: first More info, then Run anyway.">
+      <div class="demo-file"><img src="favicon.svg" width="40" height="40" alt="" /><div><b>Jyson-AI-Setup.exe</b><span>86.6 MB · Open file</span></div></div>
+      <div class="demo-win">
+        <b>Windows protected your PC</b>
+        <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+        <u>More info</u>
+        <p class="demo-more">App: Jyson-AI-Setup.exe<br />Publisher: Unknown publisher</p>
+        <div class="demo-btns"><span class="run">Run anyway</span><span>Don't run</span></div>
+      </div>
+      <svg class="demo-hand" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 2.5v16.2l4.3-4 2.7 6.3 2.9-1.2-2.7-6.2h5.9z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="steps-foot">
+    <p>Jyson 1.3.1 · 86.6 MB · <a class="text-link" href="https://www.virustotal.com/gui/file/f5a1679892f08640c825fdb853d8f81b7f328cbdba57a00d4e76e6646402443d" target="_blank" rel="noopener">63 of 64 antivirus engines found nothing, 1 flagged it</a></p>
+    <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.1/Jyson-AI-Setup.exe">Download</a>
+  </div>
+  <p class="fine">Click Run anyway only for the file from this page. No &ldquo;Run anyway&rdquo; button? Then Smart App Control, or a rule set by your work or school, is probably blocking it, and Jyson may not run on that PC yet.</p>
+</dialog>
+
 <script src="site.js" defer></script>
-<script src="live.js" defer></script>
+<script src="home.js" defer></script>
 <script src="track.js" defer></script>
 </body>
 </html>

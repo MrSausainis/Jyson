@@ -48,12 +48,7 @@ body::before{
   inset:0;
   pointer-events:none;
   z-index:0;
-  background-image:
-    linear-gradient(rgba(169,188,207,.065) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(169,188,207,.065) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 25%, rgba(0,0,0,.9), transparent 88%);
-  mask-image:radial-gradient(ellipse 90% 75% at 50% 25%, rgba(0,0,0,.9), transparent 88%);
+  background:linear-gradient(180deg,rgba(11,12,14,.80),rgba(11,12,14,.93)),url(img/site/bg-obsidian.webp) center/cover no-repeat;
 }
 body::after{
   content:"";
@@ -66,7 +61,7 @@ body::after{
   pointer-events:none;
   z-index:0;
 }
-main,.site-footer{position:relative;z-index:1}
+main,.site-footer,.account-loader,.auth-layout,.broken-wrap,.acct{position:relative;z-index:1}
 
 /* Minimal 4px left-edge scroll track */
 .scroll-rail{
@@ -305,9 +300,6 @@ img{max-width:100%}
 .plans-hold strong{font-size:1.1rem;font-weight:650}
 .plans-hold span{color:var(--muted);font-size:.92rem}
 
-.discord-box{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--surface);display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:420px}
-.discord-box iframe{width:100%;max-width:350px;height:500px;border:0;border-radius:12px;background:var(--surface-2)}
-.discord-note{color:var(--faint);font-size:.78rem;margin:0}
 @media (max-width:860px){
   .plans{grid-template-columns:1fr;gap:24px}
   .plan-featured{transform:none}

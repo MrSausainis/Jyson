@@ -1,25 +1,6 @@
 const REVIEWS_URL = "https://upiadmvxzphegivqszvp.supabase.co/rest/v1/reviews?select=rating,body,account_name&order=created_at.desc&limit=6";
 const SUPABASE_ANON_KEY = "sb_publishable_iS9do7OPQuY-zEeAFfSrWQ_zA_IAObI";
 
-const SHOTS = {
-  chat: ["A chat with Jyson planning a 250 euro weekend in Riga.", "Ask anything. Answers are formatted, and you can copy, rename, export or delete a chat."],
-  activity: ["The Activity page with recent commands.", "Commands you gave by voice or typing, with what happened. Run one again with one click."],
-  files: ["The Files page with photos and documents.", "Photos, videos, clips and documents in one place. Search, filter and open them."],
-  notes: ["The Notes page with a pinned note, open notes and a finished one.", "Notes you or Jyson saved. Pin, tick off, copy or delete them."],
-};
-document.querySelectorAll(".tour-tab").forEach((tab) => tab.addEventListener("click", () => {
-  document.querySelectorAll(".tour-tab").forEach((t) => {
-    t.classList.toggle("active", t === tab);
-    t.setAttribute("aria-selected", String(t === tab));
-  });
-  const [alt, cap] = SHOTS[tab.dataset.shot];
-  const img = document.getElementById("tourImg");
-  img.src = `img/app-${tab.dataset.shot}.png`;
-  document.getElementById("tourLink").href = img.src;
-  img.alt = alt;
-  document.getElementById("tourCap").textContent = cap;
-}));
-
 fetch(REVIEWS_URL, { headers: { apikey: SUPABASE_ANON_KEY } })
   .then((r) => r.ok ? r.json() : [])
   .then((reviews) => {
@@ -121,7 +102,7 @@ Promise.all([
   const fact = document.getElementById("membershipFact");
   const line = document.getElementById("trialLine");
   if (release) {
-    if (fact) fact.innerHTML = `<strong>Free until ${longDate(release)}.</strong> Every feature, no card. Nothing is charged afterwards.`;
+    if (fact) fact.innerHTML = `<strong>Free until ${longDate(release)}.</strong> Every feature, no card. After that the basics stay free and the extras need a plan. You are never charged unless you buy one.`;
     if (line) line.textContent = "After New Year the basics stay free: chat, voice, music on Mochi and the taskbar. The extras come with a plan.";
   } else if (trialOpen && p.trial_on_signup) {
     if (fact) fact.innerHTML = `<strong>Free trial.</strong> Every new account gets every feature for ${days} days. No card, nothing to pay, and it ends by itself.`;
@@ -142,28 +123,6 @@ Promise.all([
     : trialOpen ? "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until prices are announced, the free trial gives you everything the paid version has: every feature, no card, and it ends by itself."
     : "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until then Jyson works on Free.";
 }).catch(() => { /* the written texts stay */ });
-
-// The film at the top: it can be paused. A download opens the three steps of Windows' first-launch warning.
-document.getElementById("heroFilmPause").addEventListener("click", (event) => {
-  const film = document.getElementById("heroFilm");
-  film.paused ? film.play() : film.pause();
-  event.target.textContent = film.paused ? "Play" : "Pause";
-  event.target.setAttribute("aria-pressed", String(film.paused));
-});
-document.querySelectorAll("a.dl").forEach((link) => link.addEventListener("click", () => {
-  document.getElementById("firstLaunch").open = true;
-}));
-
-// The Discord server window, only after a click (it is Discord's page and sets Discord's cookies).
-document.getElementById("discordLoad")?.addEventListener("click", () => {
-  const frame = document.createElement("iframe");
-  frame.src = "https://discord.com/widget?id=1569725304253972499&theme=dark";
-  frame.title = "Jyson's Discord server";
-  frame.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts");
-  frame.setAttribute("loading", "lazy");
-  const box = document.getElementById("discordBox");
-  box.replaceChildren(frame);
-});
 
 // On a phone the download is a Windows installer it cannot run: the button sends this page on instead
 // (the share sheet: e-mail, a chat, or "send to PC"), or copies the link where there is no share sheet.

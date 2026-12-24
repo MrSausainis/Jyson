@@ -17,10 +17,14 @@ const publicFiles = [
   "terms-2026-12-08.1.html", "privacy-2026-12-08.1.html",
   "terms-2026-12-10.1.html", "privacy-2026-12-10.1.html",
   "security.html", "accessibility.html",
-  "site.css", "site.js", "live.css", "live.js", "account.js", "track.js", "favicon.svg", "logo.svg",
+  "site.css", "site.js", "home.css", "home.js", "account.js", "track.js", "favicon.svg", "logo.svg",
   "vendor/supabase-2.117.2.min.js",
-  "img/app-chat.png", "img/app-activity.png", "img/app-activity-phone.webp", "img/app-files.png", "img/app-notes.png",
-  "img/mochi.mp4", "img/mochi-poster.webp",
+  ...["hero", "m-song", "m-menu", "m-clip", "m-drop", "pull", "start", "voice", "portal"].flatMap((n) => [`img/site/${n}.mp4`, `img/site/${n}.webp`]),
+  ...["obsidian", "nordic", "alabaster", "overclock", "carbon", "lens", "paper", "chroma"].flatMap((n) => [`img/site/look-${n}.webp`, `img/site/bg-${n}.webp`]),
+  ...["jyson", "glass", "neon", "candy", "classic", "ring", "ice", "fire", "santa", "pixel", "sword", "aim", "wand", "rocket", "paw", "banana", "duck", "pizza", "foam", "fish"]
+    .flatMap((n) => [`img/site/cur-${n}.png`, `img/site/cur-${n}-s.png`]),
+  ...["wave", "loaf", "down", "up", "stand", "sit", "groom", "bow", "sleep", "flop"].map((n) => `img/site/puss-${n}.webp`),
+  "img/site/deck.webp", "img/site/lastbar.webp", "img/site/w-media.webp", "img/site/w-cpu.webp", "img/site/w-weather.webp", "img/site/share.jpg",
   "robots.txt", "sitemap.xml", "extensions_manifest.json",
   "_headers", ".well-known/security.txt",
 ];

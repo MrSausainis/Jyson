@@ -62,7 +62,7 @@ Paid plans come later: see the [website](https://get-jyson.netlify.app/#pricing)
 
 ## Privacy
 
-Chats, files and settings stay on your PC. Your messages go only to the AI provider you picked. Keys are encrypted
+Chats, files and settings are saved on your PC. Cloud AI, cloud voice and web search requests go to the service that answers them. Keys are encrypted
 with Windows' own protection. [Privacy policy](https://get-jyson.netlify.app/privacy)
 
 ## License
