@@ -173,7 +173,10 @@ function authHeading(title, starred) {
   el("authSubtitle").classList.toggle("hidden", !title || !(starred || DESKTOP_LOGIN_MODE));
 }
 
+let recovering = false;          // came from a password-reset letter: the new password first, the account after it
 function selectAuthTab(name, focusTab = false) {
+  recovering = false;
+  el("recoveryForm").classList.add("hidden");
   authHeading(name === "login" ? "Log in" : "Create your account", name !== "login");
   authTabs.forEach(({ name: tabName, tab, panel }) => {
     const selected = tabName === name;
@@ -257,6 +260,7 @@ el("recovery_submit").onclick = async () => {
 
 supa.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
+    recovering = true;
     showWrap("auth");
     el("loginForm").classList.add("hidden");
     el("signupForm").classList.add("hidden");
@@ -294,8 +298,6 @@ el("su_resend").onclick = async () => {
     const msg = (error.message || "").toLowerCase();
     if (msg.includes("rate") || msg.includes("limit")) {
       showMsg("authMsg", "Too many emails in a short time. Wait an hour, then try again.", "error");
-      setBusy(el("su_resend"), true, "Resend confirmation email");
-      return;
     } else {
       showMsg("authMsg", error.message, "error");
     }
@@ -492,8 +494,7 @@ async function loadOffer() {
 el("startNow").addEventListener("change", () => el("startNow").closest?.(".check-row")?.classList.remove("invalid"));
 
 // The free trial on request (owner, 14 Nov): the database says whether this account may start one now.
-// Plans end at midnight in Lithuania, so the day is that one everywhere.
-function longDay(t) { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Vilnius" }); }
+function longDay(t, timeZone) { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone }); }
 async function loadTrial() {
   const { data, error } = await supa.rpc("my_trial");
   const box = el("planTrial");
@@ -670,6 +671,7 @@ async function refreshSession(){
   }
 
   const hasLegalAcceptance = await refreshLegalState(uid);
+  if (recovering) return;
   const params = PAGE_PARAMS;
   const desktopCallback = params.get("desktop_callback");
   if (desktopCallback && hasLegalAcceptance) {
@@ -718,25 +720,27 @@ async function refreshSession(){
   el("overviewPlan").textContent = displayTier;
   el("overviewTheme").textContent = normalizedTheme.split(" / ")[1];
   wearTheme(normalizedTheme, Boolean(effectiveEntitlement.preferred_theme));
-  el("dashExpires").textContent = Number.isFinite(expiresAt)
-    ? (expiresAt <= Date.now() ? "Ended " : "Until ") + longDay(expiresAt)
-    : "";
   el("settingsName").value = profile.account_name;
+  // The free time ends at midnight in Lithuania, so that day is the same everywhere.
+  const endDay = Number.isFinite(expiresAt) ? longDay(expiresAt, effectiveEntitlement.tier_id === "release" ? "Europe/Vilnius" : undefined) : "";
+  el("dashExpires").textContent = Number.isFinite(expiresAt)
+    ? (expiresAt <= Date.now() ? "Ended " : "Until ") + endDay
+    : "";
   // Show only what fits this plan: choices when there is none, controls for a paid one, a note for a given one.
   const isPayseraOneTime = source === "paysera";
   const paid = isPayseraOneTime && effectiveEntitlement.tier_id !== "free";
   el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || givenPlan);
-  const planNote = isPayseraOneTime ? `Paid once via Paysera — your Lifetime Pro access${effectiveEntitlement.lifetime_number ? ` (#${effectiveEntitlement.lifetime_number})` : ""} is active for good. There is nothing to renew or cancel.`
-    : effectiveEntitlement.tier_id === "suspended" ? "This account is suspended. Write to Jysonsupport@gmail.com."
+  const planNote = effectiveEntitlement.tier_id === "suspended" ? "This account is suspended. Write to Jysonsupport@gmail.com."
+    : paid ? `Paid once via Paysera — your Lifetime Pro access${effectiveEntitlement.lifetime_number ? ` (#${effectiveEntitlement.lifetime_number})` : ""} is active for good. There is nothing to renew or cancel.`
     : givenPlan ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
     : source === "trial" && Number.isFinite(expiresAt) && expiresAt > Date.now()
       ? (effectiveEntitlement.tier_id === "release" ? "Everything is free for everyone until " : "Your free trial runs until ")
-        + `${longDay(expiresAt)}. No card, nothing to pay, and it ends by itself.`
+        + `${endDay}. No card, nothing to pay, and it ends by itself.`
     : !SALES_OPEN && !paid ? "Paid plans aren't on sale yet while we finish the paperwork." : "";
   el("overviewPlanNote").textContent = planNote
     || (source === "expired" ? "Your plan ended. You are back on Free."
-    : effectiveEntitlement.tier_id !== "free" ? (Number.isFinite(expiresAt) ? `Active until ${longDay(expiresAt)}.` : "")
-    : Date.now() < Date.parse("2027-01-01T00:00:00+02:00") ? "Every feature is free until 31 December 2026. After that the basics stay free."
+    : effectiveEntitlement.tier_id !== "free" ? (endDay ? `Active until ${endDay}.` : "This plan has no end date.")
+    : Date.now() < FREE_UNTIL ? "Every feature is free until 31 December 2026. After that the basics stay free."
     : "The basics, free for good.");
   el("planManual").textContent = planNote;
   el("planManual").classList.toggle("hidden", !planNote);
@@ -840,11 +844,12 @@ async function confirmCurrentLegal() {
 el("legalConfirmBtn").onclick = confirmCurrentLegal;
 el("legalRetryBtn").onclick = refreshSession;
 
+const FREE_UNTIL = Date.parse("2027-01-01T00:00:00+02:00");
 function renderFeatures(tier){
   const rows = [
     ["Cloud AI requests", tier.cloud_enabled],
     ["Overlay widgets", tier.widgets_enabled],
-    ["Music player", tier.music_player_enabled],
+    ["Music bars, Spotify search and queue on Mochi", tier.music_player_enabled],
     ["Office Automation (Excel/CSV, folder tidy, screenshots)", tier.office_tools_enabled],
     ["Streamer tools extension (OBS control)", tier.streamer_tools_enabled],
   ];
@@ -854,7 +859,7 @@ function renderFeatures(tier){
       <span class="feature-name">${name}</span>
     </div>`).join("");
 
-  const noteText = {
+  const noteText = rows.some(([, on]) => !on) && Date.now() < FREE_UNTIL ? "Until 31 December 2026 every feature is on for everyone, whatever the plan." : {
     all: "Every paid feature added later is included too, for good.",
     subscription: "Every paid feature added later is included too, while this plan is active.",
     none: "Paid features added later are not part of this plan.",

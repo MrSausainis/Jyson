@@ -1,5 +1,5 @@
 Contact: https://github.com/MrSausainis/Jyson/security/advisories/new
-Contact: mailto:jysenai.support@gmail.com
+Contact: mailto:Jysonsupport@gmail.com
 Expires: 2027-09-29T00:00:00Z
 Preferred-Languages: en, lt
 Canonical: https://get-jyson.netlify.app/.well-known/security.txt
