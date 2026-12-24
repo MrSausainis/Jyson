@@ -17,10 +17,27 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 ### Desktop cat
 
 - A 3D cat that comes out of Mochi and knows where your windows are. It jumps onto them, climbs up the side of those it can't reach, rides along when you move a window and lands on its feet when you close it.
-- Pet it, pick it up, or wiggle the pointer near it. It hides in full-screen games and films.
+- It has a tree with a ball on a cord to bat at and a bowl. Now and then something comes by for it to chase: a butterfly, a firefly in the evening, a feather or soap bubbles. You can only wait and watch.
+- It stretches, sharpens its claws on the tree, naps curled up and washes itself.
+- Pet it, pick it up, or wiggle the pointer near it. It purrs very softly; you can turn that off. It hides in full-screen games and films, and is silent in calls.
 - Off until you turn it on: Settings > Jyson Mochi > Desktop pet. It uses about 90 MB of memory while it is out, and nothing while it is home.
 
-### Jyson for Android 0.37.1
+### Mouse pointer
+
+- Twenty new pointers, from calm (Glass, Neon, Classic) to silly (Banana, Rubber duck, Pizza), or your own picture.
+- Any colour and size, a trail behind it and an effect where you click. The effects stay out of games.
+- Settings > Looks > Mouse pointer. Close Jyson and your own pointer is back.
+
+### Settings
+
+- Every look is on one new page: colours, taskbar, Start, Mochi, desktop, pointer and pet.
+- Search understands other words, endings and typing slips in all eight languages. It takes you to the setting and lights it up.
+- **Reset page** puts a page back to what a new install has, and you can undo it.
+- What needs Pro has a badge.
+
+### Jyson for Android 0.38.0
+
+- **Deck**: the phone as a stream deck for your PC. Six ready pages (Gaming, Music, Work, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. It stays as you left it when the app is closed, and fits folding phones.
 
 - The whole app in the same eight languages, English included.
 - Home-screen widgets: reminders, shopping list and today. Recipes you can save.
@@ -33,6 +50,11 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 - Pull a widget off the taskbar: the bar's edge swells around it until it snaps off into its card.
 - The phone portal is a real turning one now. It keeps up with your finger, and a file waits half through it until you confirm.
 
+### Clean mic
+
+- One switch now sets everything up: Jyson gets VB-CABLE from VB-Audio (donationware; support them if you like it), installs it and starts.
+- From New Year, Clean mic is part of Jyson Pro. Until then everybody has it. If you stop having Pro, your voice still reaches Discord, only without the cleaning.
+
 ### Files, sound and calls
 
 - After a download or a screenshot, Mochi offers **Copy**, **Open**, **Shelf**, **Folder** and **Phone**.
@@ -44,9 +66,16 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 - Counter-Strike 2 match statistics, if you turn them on in Settings > Gaming.
 - Statistics are in one place, and related Settings pages are next to each other.
+- The free trial of Pro now starts from a free account.
+- The invite to Jyson's Discord is in Settings > Account.
 
 ### Fixes
 
+- Fixed: Mochi and the pet hid when a browser or another app was maximised.
+- Fixed: the window could stay invisible when it was minimised while maximised.
+- Fixed: the screen went dark when another program switched the power plan.
+- Fixed: a game's own vibrance level was never applied.
+- Backups now include your Counter-Strike 2 matches and the year's music.
 - Fixed: "Voice paused" could show every couple of minutes.
 - Fixed: Roblox appeared twice in Start, and Counter-Strike 2 had the wrong icon.
 - The Wi-Fi list shows at once.
