@@ -11,10 +11,14 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 ### Languages
 
+![The Start menu of Jyson in all eight languages](img/changelog/1.3.1/languages.jpg)
+
 - Jyson on the PC is now also in Lithuanian, Russian, Ukrainian, Polish, Latvian, German and Spanish: the window, Settings, the taskbar, Start, Mochi and the widgets.
 - Its texts follow Windows' language. To talk to it hands-free in your language too, pick that language in Settings > General > Language, or say "speak German". It answers out loud in it when the voice you chose can.
 
 ### Desktop cat
+
+![The 3D cat standing on the taskbar, its tail lit blue](img/changelog/1.3.1/cat.jpg)
 
 - A 3D cat that comes out of Mochi and knows where your windows are. It jumps onto them, climbs up the side of those it can't reach, rides along when you move a window and lands on its feet when you close it. It comes out now and then for a few minutes; choose **Always out** to keep it.
 - Leave the PC alone for a moment and a tree grows at the edge of the screen, with a bowl and a ball on a cord to bat at (or right-click the cat > **Go to your tree**). Now and then something comes by for it to chase: a butterfly, a firefly in the evening, a feather or soap bubbles.
@@ -23,6 +27,8 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 - Off until you turn it on: Settings > Jyson Mochi > Desktop pet. It uses about 130 MB of memory while it is out, up to 240 MB with its tree, and nothing while it is home.
 
 ### Mouse pointer
+
+![The twenty new mouse pointers](img/changelog/1.3.1/pointers.jpg)
 
 - Twenty new pointers, from calm (Glass, Neon, Classic) to silly (Banana, Rubber duck, Pizza), or your own picture.
 - Any size, and any colour for the plain ones (Banana, Pizza and other pictures keep their own). Add a trail behind it and an effect where you click. The effects stay out of games.
@@ -37,8 +43,9 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 ### Jyson for Android 0.38.1
 
-- **Deck**: the phone as a stream deck for your PC. It needs a paired PC with Jyson 1.3.1. Eleven ready pages (Everyday, Gaming, Music, Work, Calls, Films, Windows and tabs, Coding, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. A page fills the whole screen, upright or turned, on phones and folding ones. It stays as you left it when the app is closed.
+![Two Deck pages on a phone: Everyday and Gaming](img/changelog/1.3.1/deck.jpg)
 
+- **Deck**: the phone as a stream deck for your PC. It needs a paired PC with Jyson 1.3.1. Eleven ready pages (Everyday, Gaming, Music, Work, Calls, Films, Windows and tabs, Coding, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. A page fills the whole screen, upright or turned, on phones and folding ones. It stays as you left it when the app is closed.
 - The whole app in the same eight languages, English included.
 - Home-screen widgets: reminders, shopping list and today. Recipes you can save.
 - The portal follows your finger, and a file waits at the edge until you confirm.
@@ -46,9 +53,16 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 ### Looks and motion
 
+![Eight taskbar looks under each other](img/changelog/1.3.1/looks.jpg)
+
 - Every look has its own colours and its own opening light for the taskbar, Start and the quick panel.
 - Pull a widget off the taskbar: the bar's edge swells around it until it snaps off into its card.
+
+  ![The music player pulled off the taskbar, now a card on the desktop](img/changelog/1.3.1/pull.jpg)
+
 - The phone portal is a real turning one now. It keeps up with your finger, and a file waits half through it until you confirm.
+
+  ![A photo coming out of the portal from the phone onto the PC](img/changelog/1.3.1/portal.jpg)
 
 ### Clean mic
 
