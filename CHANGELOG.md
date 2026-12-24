@@ -30,7 +30,7 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 ### Settings
 
-- Every look is on one new page: colours, taskbar, Start, Mochi, desktop, pointer and pet.
+- Every look is on one new page: colours, taskbar, Start, Mochi, desktop and pointer.
 - Search understands other words, endings and typing slips in all eight languages. It takes you to the setting and lights it up.
 - **Reset page** puts a page back to what a new install has, and you can undo it.
 - What needs Pro has a badge.
