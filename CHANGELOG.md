@@ -35,9 +35,9 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 - **Reset page** puts a page back to what a new install has, and you can undo it.
 - What needs Pro has a badge.
 
-### Jyson for Android 0.38.0
+### Jyson for Android 0.38.1
 
-- **Deck**: the phone as a stream deck for your PC. Six ready pages (Gaming, Music, Work, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. It stays as you left it when the app is closed, and fits folding phones.
+- **Deck**: the phone as a stream deck for your PC. Eleven ready pages (Everyday, Gaming, Music, Work, Calls, Films, Windows and tabs, Coding, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. A page fills the whole screen, upright or turned, on phones and folding ones. It stays as you left it when the app is closed.
 
 - The whole app in the same eight languages, English included.
 - Home-screen widgets: reminders, shopping list and today. Recipes you can save.
@@ -59,6 +59,7 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 - After a download or a screenshot, Mochi offers **Copy**, **Open**, **Shelf**, **Folder** and **Phone**.
 - Scroll over an app's icon on the taskbar to change only that app's volume.
+- The volume slider changes the whole PC's sound, also when an app plays on another output, such as a headset's chat channel.
 - Jyson sees which app uses your microphone and when you are in a voice call, and can turn your music down during it.
 - Every clip with sound can be muted in the clip editor.
 
