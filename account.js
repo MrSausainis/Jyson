@@ -727,7 +727,10 @@ async function refreshSession(){
   }
   if (checkoutState === "success") confirmPayment(effectiveEntitlement.tier_id);
   else if (checkoutState === "cancelled") showMsg("dashMsg", "Checkout was cancelled. Your current plan was not changed.", "warn");
-  if (await isAdmin()) for (const id of ["liveTab", "auditTab"]) el(id).classList.remove("hidden");
+  if (await isAdmin()) {
+    el("auditTab").classList.remove("hidden");
+    supa.rpc("admin_live").then(({ error }) => { if (!error) el("liveTab").classList.remove("hidden"); });      // only once the database has it (20261223a)
+  }
 
   renderFeatures(effectiveEntitlement.tiers || {});
   renderThemeSwatches(allowedThemes.length ? allowedThemes : [DEFAULT_THEME], normalizedTheme);

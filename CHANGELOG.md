@@ -12,32 +12,32 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 ### Languages
 
 - Jyson on the PC is now also in Lithuanian, Russian, Ukrainian, Polish, Latvian, German and Spanish: the window, Settings, the taskbar, Start, Mochi and the widgets.
-- It follows Windows' language. Change it in Settings > General > Language, or say "speak German".
+- Its texts follow Windows' language. To talk to it hands-free in your language too, pick that language in Settings > General > Language, or say "speak German". It answers out loud in it when the voice you chose can.
 
 ### Desktop cat
 
-- A 3D cat that comes out of Mochi and knows where your windows are. It jumps onto them, climbs up the side of those it can't reach, rides along when you move a window and lands on its feet when you close it.
-- It has a tree with a ball on a cord to bat at and a bowl. Now and then something comes by for it to chase: a butterfly, a firefly in the evening, a feather or soap bubbles. You can only wait and watch.
+- A 3D cat that comes out of Mochi and knows where your windows are. It jumps onto them, climbs up the side of those it can't reach, rides along when you move a window and lands on its feet when you close it. It comes out now and then for a few minutes; choose **Always out** to keep it.
+- Leave the PC alone for a moment and a tree grows at the edge of the screen, with a bowl and a ball on a cord to bat at (or right-click the cat > **Go to your tree**). Now and then something comes by for it to chase: a butterfly, a firefly in the evening, a feather or soap bubbles.
 - It stretches, sharpens its claws on the tree, naps curled up and washes itself.
 - Pet it, pick it up, or wiggle the pointer near it. It purrs very softly; you can turn that off. It hides in full-screen games and films, and is silent in calls.
-- Off until you turn it on: Settings > Jyson Mochi > Desktop pet. It uses about 90 MB of memory while it is out, and nothing while it is home.
+- Off until you turn it on: Settings > Jyson Mochi > Desktop pet. It uses about 130 MB of memory while it is out, up to 240 MB with its tree, and nothing while it is home.
 
 ### Mouse pointer
 
 - Twenty new pointers, from calm (Glass, Neon, Classic) to silly (Banana, Rubber duck, Pizza), or your own picture.
-- Any colour and size, a trail behind it and an effect where you click. The effects stay out of games.
+- Any size, and any colour for the plain ones (Banana, Pizza and other pictures keep their own). Add a trail behind it and an effect where you click. The effects stay out of games.
 - Settings > Looks > Mouse pointer. Close Jyson and your own pointer is back.
 
 ### Settings
 
 - Every look is on one new page: colours, taskbar, Start, Mochi, desktop and pointer.
 - Search understands other words, endings and typing slips in all eight languages. It takes you to the setting and lights it up.
-- **Reset page** puts a page back to what a new install has, and you can undo it.
+- **Reset this page** puts most pages back to what a new install has, and you can undo it right after.
 - What needs Pro has a badge.
 
 ### Jyson for Android 0.38.1
 
-- **Deck**: the phone as a stream deck for your PC. Eleven ready pages (Everyday, Gaming, Music, Work, Calls, Films, Windows and tabs, Coding, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. A page fills the whole screen, upright or turned, on phones and folding ones. It stays as you left it when the app is closed.
+- **Deck**: the phone as a stream deck for your PC. It needs a paired PC with Jyson 1.3.1. Eleven ready pages (Everyday, Gaming, Music, Work, Calls, Films, Windows and tabs, Coding, Streaming, Creating, Computer) or your own: move, resize, colour and rename every tile. A page fills the whole screen, upright or turned, on phones and folding ones. It stays as you left it when the app is closed.
 
 - The whole app in the same eight languages, English included.
 - Home-screen widgets: reminders, shopping list and today. Recipes you can save.
@@ -52,22 +52,22 @@ Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
 
 ### Clean mic
 
-- One switch now sets everything up: Jyson gets VB-CABLE from VB-Audio (donationware; support them if you like it), installs it and starts.
+- One switch now sets everything up: Jyson gets VB-CABLE from VB-Audio (donationware; support them if you like it), installs it and starts. Windows asks for permission once, and some PCs need a restart. Then pick **CABLE Output** as the microphone in Discord or your game.
 - From New Year, Clean mic is part of Jyson Pro. Until then everybody has it. If you stop having Pro, your voice still reaches Discord, only without the cleaning.
 
 ### Files, sound and calls
 
-- After a download or a screenshot, Mochi offers **Copy**, **Open**, **Shelf**, **Folder** and **Phone**.
+- After a download or a screenshot, Mochi offers **Copy**, **Open**, **Shelf** and **Folder**, and **Phone** when one is paired. It does not see folders moved to OneDrive yet.
 - Scroll over an app's icon on the taskbar to change only that app's volume.
 - The volume slider changes the whole PC's sound, also when an app plays on another output, such as a headset's chat channel.
-- Jyson sees which app uses your microphone and when you are in a voice call, and can turn your music down during it.
+- Jyson sees which app uses your microphone and when you are in a call in Discord, Teams, Zoom and similar apps. It can turn Spotify down during it: Settings > Music > Quieter music in a call.
 - Every clip with sound can be muted in the clip editor.
 
 ### Also new
 
-- Counter-Strike 2 match statistics, if you turn them on in Settings > Gaming.
-- Statistics are in one place, and related Settings pages are next to each other.
-- The free trial of Pro now starts from a free account.
+- Counter-Strike 2 match statistics, kept only on your PC. New installs have them on; if you are updating, turn them on in Settings > Gaming.
+- PC and music statistics are on one page, and related Settings pages are next to each other.
+- After New Year, a free Jyson account can start a free trial of Pro: no card, and it ends by itself.
 - The invite to Jyson's Discord is in Settings > Account.
 
 ### Fixes
