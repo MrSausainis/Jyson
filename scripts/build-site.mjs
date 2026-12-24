@@ -17,7 +17,7 @@ const publicFiles = [
   "terms-2026-12-08.1.html", "privacy-2026-12-08.1.html",
   "terms-2026-12-10.1.html", "privacy-2026-12-10.1.html",
   "security.html", "accessibility.html",
-  "site.css", "site.js", "home.css", "home.js", "account.js", "track.js", "favicon.svg", "logo.svg",
+  "site.css", "site.js", "home.css", "home.js", "account.css", "account.js", "track.js", "favicon.svg", "logo.svg",
   "vendor/supabase-2.117.2.min.js",
   ...["hero", "m-song", "m-menu", "m-clip", "m-drop", "pull", "start", "voice", "portal"].flatMap((n) => [`img/site/${n}.mp4`, `img/site/${n}.webp`]),
   ...["obsidian", "nordic", "alabaster", "overclock", "carbon", "lens", "paper", "chroma"].flatMap((n) => [`img/site/look-${n}.webp`, `img/site/bg-${n}.webp`]),

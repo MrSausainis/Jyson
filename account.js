@@ -146,6 +146,7 @@ document.querySelectorAll(".dash-nav-item").forEach((item) => {
     document.querySelectorAll(".dash-nav-item").forEach((i) => i.classList.remove("active"));
     document.querySelectorAll(".dash-section").forEach((s) => s.classList.remove("active"));
     item.classList.add("active");
+    document.querySelectorAll(".dash-nav-item").forEach((i) => i.setAttribute("aria-current", String(i === item)));
     const section = el("section-" + item.dataset.section);
     section.classList.add("active");
     fadeIn(section);
@@ -165,7 +166,15 @@ const authTabs = [
   { name: "login", tab: el("tabLogin"), panel: el("loginForm") },
 ];
 
+// The card's own heading; the forgot and recovery forms bring theirs.
+function authHeading(title, starred) {
+  if (!DESKTOP_LOGIN_MODE && title) el("authTitle").textContent = title;
+  el("authTitle").classList.toggle("hidden", !title);
+  el("authSubtitle").classList.toggle("hidden", !title || !(starred || DESKTOP_LOGIN_MODE));
+}
+
 function selectAuthTab(name, focusTab = false) {
+  authHeading(name === "login" ? "Log in" : "Create your account", name !== "login");
   authTabs.forEach(({ name: tabName, tab, panel }) => {
     const selected = tabName === name;
     tab.classList.toggle("active", selected);
@@ -200,6 +209,7 @@ el("forgotLink").onclick = (e) => {
   el("loginForm").classList.add("hidden");
   el("loginForm").setAttribute("aria-hidden", "true");
   el("forgotForm").classList.remove("hidden");
+  authHeading("");
   el("forgot_email").value = el("li_email").value;
 };
 el("backToLoginLink").onclick = (e) => {
@@ -252,6 +262,7 @@ supa.auth.onAuthStateChange((event) => {
     el("signupForm").classList.add("hidden");
     el("forgotForm").classList.add("hidden");
     el("recoveryForm").classList.remove("hidden");
+    authHeading("");
   }
 });
 
@@ -282,8 +293,9 @@ el("su_resend").onclick = async () => {
   if (error) {
     const msg = (error.message || "").toLowerCase();
     if (msg.includes("rate") || msg.includes("limit")) {
-      showMsg("authMsg", "Too many attempts - Supabase's own test mailer only allows " +
-        "a couple of emails per hour. Wait a bit before trying again.", "error");
+      showMsg("authMsg", "Too many emails in a short time. Wait an hour, then try again.", "error");
+      setBusy(el("su_resend"), true, "Resend confirmation email");
+      return;
     } else {
       showMsg("authMsg", error.message, "error");
     }
@@ -353,7 +365,7 @@ el("su_submit").onclick = async () => {
     if (msg.includes("duplicate") || msg.includes("unique")) {
       showMsg("authMsg", "That account name is already taken - try another.", "error");
     } else if (msg.includes("rate") || msg.includes("limit")) {
-      showMsg("authMsg", "Too many signup attempts in a short time - wait a few minutes and try again.", "error");
+      showMsg("authMsg", "Too many sign-ups in a short time. Wait an hour, then try again.", "error");
     } else {
       showMsg("authMsg", error.message, "error");
     }
@@ -367,7 +379,7 @@ el("su_submit").onclick = async () => {
     setBusy(el("su_submit"), true, "Check your email");
     showMsg("authMsg",
       "Account created. Check " + email + " for a confirmation link, " +
-      "then log in above. Didn't get it? Check spam, or use resend below.", "ok");
+      "then log in here. Didn't get it? Check spam, or send it again with the button above.", "ok");
     startResendCooldown();
   }
 };
@@ -392,12 +404,17 @@ el("li_submit").onclick = async () => {
     }
     return;
   }
-  await refreshSession();
+  try { await refreshSession(); } finally { setBusy(el("li_submit"), false, "Log in"); }
 };
+
+// Enter in a field presses that form's button.
+for (const [form, button] of [["signupForm", "su_submit"], ["loginForm", "li_submit"], ["forgotForm", "forgot_submit"], ["recoveryForm", "recovery_submit"]]) {
+  el(form).addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input:not([type=checkbox])") && !el(button).disabled) el(button).click(); });
+}
 
 async function doLogout(){
   await supa.auth.signOut({ scope: "local" });
-  showWrap("auth");
+  location.replace(location.pathname + location.search);          // a fresh page: nothing of this person stays for the next
 }
 el("logoutBtn").onclick = doLogout;
 el("brokenLogoutBtn").onclick = doLogout;
@@ -475,7 +492,8 @@ async function loadOffer() {
 el("startNow").addEventListener("change", () => el("startNow").closest?.(".check-row")?.classList.remove("invalid"));
 
 // The free trial on request (owner, 14 Nov): the database says whether this account may start one now.
-function longDay(t) { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }); }
+// Plans end at midnight in Lithuania, so the day is that one everywhere.
+function longDay(t) { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Vilnius" }); }
 async function loadTrial() {
   const { data, error } = await supa.rpc("my_trial");
   const box = el("planTrial");
@@ -561,6 +579,7 @@ let selectedRating = 0;
 function paintStars(rating){
   document.querySelectorAll("#starPicker [data-star]").forEach((s) => {
     s.classList.toggle("filled", parseInt(s.dataset.star) <= rating);
+    s.setAttribute("aria-pressed", String(parseInt(s.dataset.star) === rating));
   });
 }
 document.querySelectorAll("#starPicker [data-star]").forEach((s) => {
@@ -695,25 +714,30 @@ async function refreshSession(){
   el("sidebarTier").textContent = displayTier;
   el("headerName").textContent = profile.account_name;
   el("headerAvatar").textContent = profile.account_name.charAt(0).toUpperCase();
-  el("overviewName").textContent = profile.account_name;
   el("overviewEmail").textContent = session.user.email || "Signed in";
   el("overviewPlan").textContent = displayTier;
-  el("overviewPlanNote").textContent = sourceLabel;
-  el("overviewTheme").textContent = normalizedTheme;
+  el("overviewTheme").textContent = normalizedTheme.split(" / ")[1];
+  wearTheme(normalizedTheme, Boolean(effectiveEntitlement.preferred_theme));
   el("dashExpires").textContent = Number.isFinite(expiresAt)
-    ? (expiresAt <= Date.now() ? "Ended " : "Until ") + new Date(expiresAt).toLocaleDateString()
-    : source === "manual" ? sourceLabel : "";
+    ? (expiresAt <= Date.now() ? "Ended " : "Until ") + longDay(expiresAt)
+    : "";
   el("settingsName").value = profile.account_name;
   // Show only what fits this plan: choices when there is none, controls for a paid one, a note for a given one.
   const isPayseraOneTime = source === "paysera";
   const paid = isPayseraOneTime && effectiveEntitlement.tier_id !== "free";
   el("planChoose").classList.toggle("hidden", !SALES_OPEN || paid || givenPlan);
   const planNote = isPayseraOneTime ? `Paid once via Paysera — your Lifetime Pro access${effectiveEntitlement.lifetime_number ? ` (#${effectiveEntitlement.lifetime_number})` : ""} is active for good. There is nothing to renew or cancel.`
+    : effectiveEntitlement.tier_id === "suspended" ? "This account is suspended. Write to Jysonsupport@gmail.com."
     : givenPlan ? "This plan was given to you by the Jyson team. There is nothing to pay or cancel."
     : source === "trial" && Number.isFinite(expiresAt) && expiresAt > Date.now()
       ? (effectiveEntitlement.tier_id === "release" ? "Everything is free for everyone until " : "Your free trial runs until ")
         + `${longDay(expiresAt)}. No card, nothing to pay, and it ends by itself.`
     : !SALES_OPEN && !paid ? "Paid plans aren't on sale yet while we finish the paperwork." : "";
+  el("overviewPlanNote").textContent = planNote
+    || (source === "expired" ? "Your plan ended. You are back on Free."
+    : effectiveEntitlement.tier_id !== "free" ? (Number.isFinite(expiresAt) ? `Active until ${longDay(expiresAt)}.` : "")
+    : Date.now() < Date.parse("2027-01-01T00:00:00+02:00") ? "Every feature is free until 31 December 2026. After that the basics stay free."
+    : "The basics, free for good.");
   el("planManual").textContent = planNote;
   el("planManual").classList.toggle("hidden", !planNote);
   loadTrial();
@@ -831,13 +855,20 @@ function renderFeatures(tier){
     </div>`).join("");
 
   const noteText = {
-    all: "Every future paid feature is included permanently on this tier - no re-upgrade needed as Jyson AI grows.",
-    subscription: "Every current and future paid feature is included for as long as your subscription stays active.",
-    none: "New paid features added later aren't automatically included on this tier.",
+    all: "Every paid feature added later is included too, for good.",
+    subscription: "Every paid feature added later is included too, while this plan is active.",
+    none: "Paid features added later are not part of this plan.",
   }[tier.future_updates] || "";
   const note = el("futureUpdatesNote");
   if (noteText) { note.textContent = noteText; note.style.display = "block"; }
   else { note.style.display = "none"; }
+}
+
+// The page wears the theme picked for the app; before anything is picked it keeps the site's own violet.
+function wearTheme(name, picked){
+  const c = THEME_COLORS[name];
+  for (const [key, value] of [["bg", c.bg], ["surface", c.surface], ["accent", c.accent]]) el("overviewThemeArt").style.setProperty("--dot-" + key, value);
+  document.body.style.setProperty("--tint", picked ? c.accent : "");
 }
 
 function renderThemeSwatches(allowedThemes, preferred){
@@ -847,7 +878,7 @@ function renderThemeSwatches(allowedThemes, preferred){
     const active = !locked && name === preferred;
     return `
       <button type="button" class="theme-swatch ${active ? "active" : ""} ${locked ? "locked" : ""}"
-              data-theme="${name}" ${locked ? "disabled" : ""}
+              data-theme="${name}" aria-pressed="${active}" ${locked ? "disabled" : ""}
               style="--dot-bg:${c.bg}; --dot-surface:${c.surface}; --dot-accent:${c.accent};">
         <span class="theme-swatch-dot"></span>
         <span class="theme-swatch-label">${name.split(" / ")[1]}<small>${name.split(" / ")[0]}</small></span>
@@ -859,15 +890,17 @@ function renderThemeSwatches(allowedThemes, preferred){
     btn.onclick = async () => {
       hideMsg("themeMsg");
       const theme = btn.dataset.theme;
-      document.querySelectorAll(".theme-swatch").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       const { data: { session } } = await supa.auth.getSession();
+      if (!session?.user) { showMsg("themeMsg", "Your session expired. Log in again.", "error"); return; }
       const { error } = await supa.from("profiles").update({ preferred_theme: theme }).eq("id", session.user.id);
       if (error) {
         showMsg("themeMsg", error.message, "error");
         return;
       }
-      showMsg("themeMsg", "Saved. Jyson uses it next time you sign in.", "ok");
+      document.querySelectorAll(".theme-swatch").forEach((b) => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
+      el("overviewTheme").textContent = theme.split(" / ")[1];
+      wearTheme(theme, true);
+      showMsg("themeMsg", "Saved.", "ok");
     };
   });
 }
@@ -914,7 +947,7 @@ async function exportAccountData(){
     const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="jyson-account-data.json"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     showMsg("dataMsg","Export created locally in your browser.","ok");
   } catch (_) { showMsg("dataMsg","Could not create the export. Try again.","error"); }
-  finally { setBusy(el("exportDataBtn"),false,"Export account data"); }
+  finally { setBusy(el("exportDataBtn"),false,"Download my data"); }
 }
 async function deleteOwnReview(){
   hideMsg("dataMsg");
@@ -945,8 +978,7 @@ async function deleteOwnAccount(){
     showMsg("dataMsg", message, "error");
     return;
   }
-  await supa.auth.signOut({ scope: "local" });
-  showWrap("auth");
+  await doLogout();
 }
 el("deleteAccountBtn").onclick=deleteOwnAccount;
 
@@ -1034,27 +1066,27 @@ async function loadAudit() {
       h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, `Income ${inc.year}`), h("div", { class: "summary-value" }, eur(inc.year_eur)), h("div", { class: "summary-note" }, `${inc.year_count} payments · all time ${eur(inc.all_eur)}`)),
       h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, "Price now"), h("div", { class: "summary-value" }, eur((price.cents || 0) / 100)), h("div", { class: "summary-note" }, data.checkout_open === true && price.open ? (price.numbered ? "on sale, with a #number" : "on sale, no number") : "not on sale")),
       h("div", { class: "summary-card" }, h("div", { class: "summary-label" }, "Health"), h("div", { class: "summary-value " + (problems ? "audit-bad" : "audit-good") }, problems ? `${problems} to look at` : "All good"), h("div", { class: "summary-note" }, `checked ${when(data.generated_at)}`))),
-    h("div", { class: "panel" }, h("h3", {}, "Health checks"),
+    h("div", { class: "panel" }, h("h2", {}, "Health checks"),
       h("ul", { class: "audit-checks" }, CHECKS.map(([k, title, help]) => h("li", { class: Number(c[k]) > 0 ? "audit-bad" : "audit-good" },
         h("span", { class: "audit-dot", "aria-hidden": "true" }), h("strong", {}, `${title}: ${c[k] ?? 0}`), Number(c[k]) > 0 ? h("span", { class: "audit-help" }, help) : null))),
       h("div", { class: "plan-actions" }, h("button", { class: "btn btn-secondary", id: "auditRecheck", type: "button" }, "Re-check payments at Paysera"),
         h("button", { class: "btn btn-quiet", id: "auditRefresh", type: "button" }, "Refresh")),
       h("div", { class: "msg", id: "auditMsg", role: "status", "aria-live": "polite" })),
-    h("div", { class: "panel" }, h("h3", {}, `Income ${inc.year} by month (the income journal for VMI)`),
+    h("div", { class: "panel" }, h("h2", {}, `Income ${inc.year} by month (the income journal for VMI)`),
       bars(inc.months || [], "month", "eur", eur),
       h("div", { class: "plan-actions" },
         h("button", { class: "btn btn-secondary", id: "auditCsv", type: "button" }, `Download ${inc.year} income journal (CSV)`),
         h("button", { class: "btn btn-quiet", id: "auditPrevYear", type: "button" }, `Show ${inc.year - 1}`),
         auditYear ? h("button", { class: "btn btn-quiet", id: "auditThisYear", type: "button" }, "Back to this year") : null)),
-    h("div", { class: "panel" }, h("h3", {}, "Orders (latest 30)"),
+    h("div", { class: "panel" }, h("h2", {}, "Orders (latest 30)"),
       h("p", { class: "panel-lede" }, Object.entries(ord.counts || {}).map(([k, n]) => `${k}: ${n}`).join(" · ") + (ord.test_paid ? ` · test payments: ${ord.test_paid}` : "") || "No orders yet."),
       table([["Started", (o) => when(o.created_at)], ["Status", (o) => o.status + (o.is_test ? " (test)" : "")], ["Price", (o) => eur(o.amount_cents / 100)],
              ["#", (o) => o.lifetime_number ? `#${o.lifetime_number}` : (o.numbered && o.status === "paid" ? "none left" : "")], ["Buyer", (o) => o.customer_email || ""],
              ["Paid", (o) => when(o.paid_at)], ["Terms", (o) => o.legal_version]], ord.recent || [])),
-    h("div", { class: "panel" }, h("h3", {}, "Payment events (latest 30)"),
+    h("div", { class: "panel" }, h("h2", {}, "Payment events (latest 30)"),
       table([["When", (e) => when(e.created_at)], ["What", (e) => e.kind], ["Paysera order", (e) => (e.paysera_order_id || "").slice(0, 8)],
              ["Details", (e) => JSON.stringify(e.detail || {}).slice(0, 140)]], data.events || [])),
-    h("div", { class: "panel" }, h("h3", {}, `Downloads - last 30 days: ${dl.last_30d ?? 0} (all time ${dl.total ?? 0})`),
+    h("div", { class: "panel" }, h("h2", {}, `Downloads - last 30 days: ${dl.last_30d ?? 0} (all time ${dl.total ?? 0})`),
       h("p", { class: "panel-lede" }, "Where they came from (the ?src= word of the link, e.g. get-jyson.netlify.app/?src=tiktok):"),
       bars(dl.sources_30d || [], "source", "count"),
       h("p", { class: "panel-lede", style: "margin-top:14px" }, "Platform:"),
@@ -1101,14 +1133,14 @@ async function loadLive() {
       card("Downloads today", today.downloads ?? 0, `7 days: ${sum(week, "downloads")} · all time: ${data.downloads}`),
       card("Last download", when(data.last_download), "refreshes every minute"),
       card("Accounts", data.accounts, `new in 7 days: ${sum(week, "accounts")}`)),
-    h("div", { class: "panel" }, h("h3", {}, "PCs running, last 24 hours"),
+    h("div", { class: "panel" }, h("h2", {}, "PCs running, last 24 hours"),
       h("p", { class: "panel-lede" }, "An estimate: each running Jyson asks the server every 2 minutes, and only the number of questions is counted. Your own PC is in it."),
       bars(hours, "at", "pcs", String, false)),
-    h("div", { class: "panel" }, h("h3", {}, "Last 14 days"),
+    h("div", { class: "panel" }, h("h2", {}, "Last 14 days"),
       table([["Day", (r) => day(r.day)], ["Most PCs at once", (r) => r.most], ["Hours used, all PCs", (r) => r.pc_hours],
              ["Downloads", (r) => r.downloads], ["New accounts", (r) => r.accounts]], days)),
-    h("div", { class: "panel" }, h("h3", {}, "Downloads by version, 30 days"), bars(data.versions || [], "version", "count")),
-    h("div", { class: "panel" }, h("h3", {}, "Where they came from, 30 days"),
+    h("div", { class: "panel" }, h("h2", {}, "Downloads by version, 30 days"), bars(data.versions || [], "version", "count")),
+    h("div", { class: "panel" }, h("h2", {}, "Where they came from, 30 days"),
       h("p", { class: "panel-lede" }, "Links with a word at the end are counted apart: get-jyson.netlify.app/?src=tiktok, ?src=youtube, ?src=discord."),
       bars(data.sources || [], "source", "count")));
 }

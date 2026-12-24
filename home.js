@@ -102,3 +102,4 @@ document.querySelectorAll("[data-open-steps]").forEach((b) => b.addEventListener
 $("shaCopy").addEventListener("click", async (e) => {
   try { await navigator.clipboard.writeText($("sha").textContent); e.target.textContent = "Copied"; } catch { getSelection().selectAllChildren($("sha")); }
 });
+if (location.hash === "#steps") openSteps(false);                     // from the account page

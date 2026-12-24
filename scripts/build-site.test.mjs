@@ -5,6 +5,7 @@ import { dirname, join, relative } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const build = (directory) => spawnSync(process.execPath, [join(directory, "scripts/build-site.mjs")], { encoding: "utf8" });
@@ -60,5 +61,14 @@ test("public build preserves assets/headers and excludes backend and unexpected 
     assert.deepEqual(readFileSync(join(fixture, "dist/account.js")), readFileSync(join(root, "account.js")), "Failed validation replaced safe output");
   } finally {
     rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+test("the published Terms and Privacy are the ones whose hashes account.js records", () => {
+  const js = readFileSync(join(root, "account.js"), "utf8");
+  const [, version] = js.match(/version: "([^"]+)"/);
+  for (const doc of ["terms", "privacy"]) {
+    const [, hash] = js.match(new RegExp(`${doc}_sha256: "([0-9a-f]{64})"`));
+    assert.equal(createHash("sha256").update(readFileSync(join(root, `${doc}-${version}.html`))).digest("hex"), hash, `${doc}-${version}.html was changed`);
   }
 });

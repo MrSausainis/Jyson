@@ -8,12 +8,13 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <meta name="description" content="Your Jyson account: plan, appearance and sign-in settings." />
-<meta name="theme-color" content="#0f1012" />
+<meta name="theme-color" content="#0b0a12" />
 <meta name="robots" content="noindex,nofollow" />
 <meta property="og:title" content="Your Jyson account" />
 <meta property="og:description" content="Plan, appearance and sign-in settings for the Jyson Windows assistant." />
 <title>Your Jyson account</title>
 <link rel="stylesheet" href="site.css" />
+<link rel="stylesheet" href="account.css" />
 </head>
 <body class="account-page">
 <a class="skip-link" href="#account-main">Skip to account content</a>
@@ -45,15 +46,16 @@
 <div class="auth-layout hidden" id="authWrap">
   <section class="auth-context">
     <h1>Your Jyson account.</h1>
-    <p>You don't need an account to use Jyson. Make one to keep your theme on every PC or leave a review.</p>
+    <p>You don't need an account to use Jyson. Make one to look after your plan or to leave a review.</p>
     <div class="auth-benefits">
-      <div class="auth-benefit"><span>Plan</span><span>See what your plan includes, and stop or cancel it here any time.</span></div>
+      <div class="auth-benefit"><span>Plan</span><span>See what your plan includes and how long it lasts.</span></div>
       <div class="auth-benefit"><span>Desktop</span><span>Sign in to Jyson through this page. Your API keys never come here.</span></div>
-      <div class="auth-benefit"><span>Theme</span><span>The theme you pick here follows you to the app.</span></div>
+      <div class="auth-benefit"><span>Theme</span><span>A new Jyson install starts with the theme you pick here.</span></div>
     </div>
   </section>
 
   <section class="auth-card" id="authView">
+    <img class="puss puss-wave" src="img/site/puss-wave.webp" width="237" height="396" alt="" />
     <h2 id="authTitle">Create your account</h2>
     <p class="sub" id="authSubtitle">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
 
@@ -73,7 +75,7 @@
       <label for="su_pass">Password<span class="req" aria-hidden="true">*</span></label>
       <input id="su_pass" type="password" autocomplete="new-password" minlength="12" required aria-describedby="su_pass_err" placeholder="At least 12 characters" />
       <span class="field-error" id="su_pass_err" aria-live="polite"></span>
-      <label class="check-row" for="su_legal" id="su_legal_row"><input id="su_legal" type="checkbox" required aria-describedby="su_legal_err" /><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.<span class="req" aria-hidden="true">*</span></span></label>
+      <label class="check-row" for="su_legal" id="su_legal_row"><input id="su_legal" type="checkbox" required aria-describedby="su_legal_err" /><span>I agree to the <a href="terms-2026-12-10.1.html" target="_blank" rel="noopener">Terms</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.<span class="req" aria-hidden="true">*</span></span></label>
       <span class="field-error" id="su_legal_err" aria-live="polite"></span>
       <button class="btn btn-primary block" id="su_submit" aria-disabled="true" style="margin-top:18px;">Create account</button>
       <button class="btn btn-secondary block hidden" id="su_resend" style="margin-top:9px;">Resend confirmation email</button>
@@ -130,7 +132,7 @@
   <div class="acct-head">
     <div class="avatar" id="dashAvatar" aria-hidden="true">?</div>
     <div>
-      <div class="acct-name"><span id="dashName">Account</span><span class="plan-badge" id="sidebarTier">…</span></div>
+      <div class="acct-title"><h1 class="acct-name" id="dashName">Account</h1><span class="plan-badge" id="sidebarTier">…</span></div>
       <div class="acct-sub" id="overviewEmail">—</div>
     </div>
   </div>
@@ -145,8 +147,9 @@
     <div class="msg" id="legalMsg" role="status" aria-live="polite"></div>
   </section>
 
+  <div class="msg" id="dashMsg" role="status"></div>
   <nav class="acct-tabs" aria-label="Account sections">
-    <button type="button" class="dash-nav-item active" data-section="overview">Overview</button>
+    <button type="button" class="dash-nav-item active" aria-current="true" data-section="overview">Overview</button>
     <button type="button" class="dash-nav-item" data-section="plan">Plan</button>
     <button type="button" class="dash-nav-item" data-section="appearance">Theme</button>
     <button type="button" class="dash-nav-item" data-section="account">Account</button>
@@ -154,53 +157,59 @@
     <button type="button" class="dash-nav-item hidden" data-section="live" id="liveTab">Live</button>
     <button type="button" class="dash-nav-item hidden" data-section="audit" id="auditTab">Sales</button>
   </nav>
-  <div class="msg" id="dashMsg"></div>
 
   <main id="account-main">
     <section class="dash-section active" id="section-overview">
-      <div class="summary-grid">
-        <div class="summary-card"><div class="summary-label">Plan</div><div class="summary-value" id="overviewPlan">—</div><div class="summary-note" id="overviewPlanNote">Checking…</div></div>
-        <div class="summary-card"><div class="summary-label">Theme</div><div class="summary-value" id="overviewTheme">—</div><div class="summary-note">Used next time you sign in to Jyson</div></div>
-        <div class="summary-card"><div class="summary-label">Account name</div><div class="summary-value" id="overviewName">—</div><div class="summary-note">Shown with your review</div></div>
-      </div>
-      <div class="action-band">
-        <div><h3>Get the latest Jyson</h3><p>The official installer, straight from the GitHub release.</p></div>
-        <div class="actions">
-          <button class="btn btn-secondary" data-open-section="plan">See my plan</button>
+      <div class="over">
+        <img class="puss puss-loaf" src="img/site/puss-loaf.webp" width="262" height="244" alt="" />
+        <div class="panel over-plan">
+          <h2 class="over-label">Your plan</h2>
+          <div class="over-value" id="overviewPlan">—</div>
+          <p id="overviewPlanNote">Checking…</p>
+          <button class="btn btn-secondary" type="button" data-open-section="plan">See what's in it</button>
+        </div>
+        <div class="panel over-theme">
+          <span class="theme-swatch-dot" id="overviewThemeArt" aria-hidden="true"></span>
+          <h2 class="over-label">Theme</h2>
+          <div class="over-theme-row"><strong id="overviewTheme">—</strong><button class="link-btn" type="button" data-open-section="appearance">Change</button></div>
+        </div>
+        <div class="panel">
+          <h2>Get Jyson for Windows</h2>
+          <p>Straight from our GitHub release. Windows will probably stop it first: <a href="index.html#steps">see what to click</a>.</p>
           <a class="btn btn-primary dl" id="downloadBtn" href="https://github.com/MrSausainis/Jyson/releases/latest/download/Jyson-AI-Setup.exe">Download</a>
         </div>
+        <div class="panel">
+          <h2>Use this account in Jyson</h2>
+          <ol class="over-steps"><li>In Jyson, open Settings, then Account.</li><li>Press <b>Sign in via browser</b>.</li><li>Changed your plan here? Press <b>Refresh plan</b> there.</li></ol>
+        </div>
       </div>
-      <div class="panel">
-        <h3>What the account is for</h3>
-        <p class="panel-lede">Your plan and your theme. Your chats, notes, files and API keys stay in the app on your PC and never come to this website.</p>
-      </div>
+      <p class="acct-note">The account holds your name, email, plan, theme and review, and the payment record if you buy Lifetime. Your chats, notes, files and API keys stay in the app on your PC and never come to this website.</p>
     </section>
 
     <section class="dash-section" id="section-plan">
       <div class="panel">
-        <div class="summary-label">Your plan</div>
+        <h2 class="over-label">Your plan</h2>
         <div class="plan-now" id="dashTier">—</div>
         <div class="summary-note" id="dashExpires">—</div>
         <div class="summary-note" id="dashSource" hidden>—</div>
 
-        <div id="planChoose" class="hidden">
-          <label class="check-row" for="startNow"><input type="checkbox" id="startNow" /><span>I agree that Pro access starts immediately upon payment confirmation, and I acknowledge that I lose my 14-day EU right of withdrawal once Pro access is activated.</span></label>
-          <div class="plan-cards">
-            <div class="plan-card hidden"><h3>Monthly</h3><div class="plan-price">€<span data-plan-price="monthly">2.49</span> <small>/ month</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeMonthlyBtn" disabled>Coming soon</button></div>
-            <div class="plan-card hidden"><h3>Annual</h3><div class="plan-price">€<span data-plan-price="annual">19.99</span> <small>/ year</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeAnnualBtn" disabled>Coming soon</button></div>
-            <div class="plan-card" id="lifetimeCard"><h3>Lifetime</h3><div class="plan-price">€<span data-plan-price="lifetime">17</span> <small>once</small></div><p id="lifetimeOffer">One-time payment for permanent Pro access + collectible #1–#50 badge. No recurring subscription.</p><button class="btn btn-primary block" id="upgradeLifetimeBtn">Buy Lifetime — €17</button></div>
-          </div>
-          <p class="panel-lede" style="margin-top:12px;">Payment is processed securely by Paysera LT, UAB. Your bank or card details never reach this website.</p>
-        </div>
-        <p class="panel-lede hidden" id="planManual" style="margin-top:10px;">This plan was given to you by the Jyson team. There is nothing to pay or cancel.</p>
-        <div class="hidden" id="planTrial" style="margin-top:14px;">
+        <div class="hidden" id="planTrial" style="margin:14px 0 26px;">
           <p class="panel-lede" id="planTrialNote"></p>
           <button class="btn btn-primary" id="startTrialBtn" style="margin-top:10px;">Start free trial</button>
         </div>
+        <div id="planChoose" class="hidden">
+          <div class="plan-cards">
+            <div class="plan-card hidden"><h3>Monthly</h3><div class="plan-price">€<span data-plan-price="monthly">2.49</span> <small>/ month</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeMonthlyBtn" disabled>Coming soon</button></div>
+            <div class="plan-card hidden"><h3>Annual</h3><div class="plan-price">€<span data-plan-price="annual">19.99</span> <small>/ year</small></div><p>Planned after New Year.</p><button class="btn btn-secondary block" id="upgradeAnnualBtn" disabled>Coming soon</button></div>
+            <div class="plan-card" id="lifetimeCard"><h3>Lifetime</h3><div class="plan-price">€<span data-plan-price="lifetime">17</span> <small>once</small></div><p id="lifetimeOffer">One-time payment for permanent Pro access + collectible #1–#50 badge. No recurring subscription.</p><label class="check-row" for="startNow"><input type="checkbox" id="startNow" /><span>I agree that Pro access starts immediately upon payment confirmation, and I acknowledge that I lose my 14-day EU right of withdrawal once Pro access is activated.</span></label><button class="btn btn-primary block" id="upgradeLifetimeBtn">Buy Lifetime — €<span data-plan-price="lifetime">17</span></button></div>
+          </div>
+          <p class="panel-lede" style="margin-top:12px;">Payment is processed securely by Paysera LT, UAB. Your bank or card details never reach this website. Who sells it and how refunds work: <a href="terms.html">Terms</a>, <a href="refunds.html">Refunds</a>.</p>
+        </div>
+        <p class="panel-lede hidden" id="planManual" style="margin-top:10px;">This plan was given to you by the Jyson team. There is nothing to pay or cancel.</p>
         <div class="msg" id="upgradeMsg"></div>
       </div>
       <div class="panel">
-        <h3>What your plan includes</h3>
+        <h2>What your plan includes</h2>
         <div class="feature-list" id="featuresList" style="margin-top:12px;"><div class="feature-row off"><span class="feature-mark">—</span><span class="feature-name">Loading…</span></div></div>
         <div class="feature-note" id="futureUpdatesNote"></div>
       </div>
@@ -208,8 +217,8 @@
 
     <section class="dash-section" id="section-appearance">
       <div class="panel">
-        <h3>App theme</h3>
-        <p class="panel-lede">Pick a theme from your plan. Jyson uses it next time you sign in.</p>
+        <h2>App theme</h2>
+        <p class="panel-lede">A new Jyson install starts with this theme once you sign in. On a PC that already has Jyson, change it in Jyson's own Settings.</p>
         <div class="theme-swatches" id="themeSwatches"></div>
         <div class="msg" id="themeMsg"></div>
       </div>
@@ -217,15 +226,16 @@
 
     <section class="dash-section" id="section-account">
       <div class="panel">
-        <h3>Account name</h3>
+        <h2>Account name</h2>
         <div class="inline-row">
-          <div><label for="settingsName">Shown with your review</label><input id="settingsName" type="text" maxlength="64" aria-describedby="settingsNameHint" /><small id="settingsNameHint">Up to 32 characters: letters, numbers, spaces and <kbd>.</kbd> <kbd>_</kbd> <kbd>-</kbd></small></div>
+          <div><label for="settingsName">Shown with your review</label><input id="settingsName" type="text" maxlength="64" aria-describedby="settingsNameHint" /></div>
           <button class="btn btn-primary" id="settingsSave">Save</button>
         </div>
+        <small id="settingsNameHint">Up to 32 characters: letters, numbers, spaces and <kbd>.</kbd> <kbd>_</kbd> <kbd>-</kbd></small>
         <div class="msg" id="settingsMsg"></div>
       </div>
       <div class="panel">
-        <h3>Password</h3>
+        <h2>Password</h2>
         <div class="stack">
           <div><label for="settingsNewPass">New password</label><input id="settingsNewPass" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters" /></div>
           <div><label for="settingsNewPass2">Type it again</label><input id="settingsNewPass2" type="password" autocomplete="new-password" placeholder="Same password" /></div>
@@ -234,7 +244,7 @@
         <div class="msg" id="settingsPassMsg"></div>
       </div>
       <div class="panel">
-        <h3>Your data</h3>
+        <h2>Your data</h2>
         <p class="panel-lede">Payment records stay with Paysera and in our tax records as required by Lithuanian law. Deleting the account removes your profile and Pro access permanently.</p>
         <div class="data-actions"><button class="btn btn-secondary" id="exportDataBtn">Download my data</button><button class="btn btn-quiet danger-action" id="deleteReviewBtn">Delete my review</button><button class="btn btn-quiet danger-action" id="deleteAccountBtn">Delete my account</button></div>
         <div class="msg" id="dataMsg" aria-live="polite"></div>
@@ -244,15 +254,15 @@
 
     <section class="dash-section" id="section-feedback">
       <div class="panel">
-        <h3>Your review</h3>
+        <h2>Your review</h2>
         <p class="panel-lede">Shown on the home page with your account name. Saving again changes the same review.</p>
-        <div class="star-picker" id="starPicker" aria-label="Review rating"><button type="button" data-star="1" aria-label="1 star">★</button><button type="button" data-star="2" aria-label="2 stars">★</button><button type="button" data-star="3" aria-label="3 stars">★</button><button type="button" data-star="4" aria-label="4 stars">★</button><button type="button" data-star="5" aria-label="5 stars">★</button></div>
+        <div class="star-picker" id="starPicker" aria-label="Review rating"><button type="button" data-star="1" aria-pressed="false" aria-label="1 star">★</button><button type="button" data-star="2" aria-pressed="false" aria-label="2 stars">★</button><button type="button" data-star="3" aria-pressed="false" aria-label="3 stars">★</button><button type="button" data-star="4" aria-pressed="false" aria-label="4 stars">★</button><button type="button" data-star="5" aria-pressed="false" aria-label="5 stars">★</button></div>
         <textarea id="reviewBody" maxlength="500" rows="4" placeholder="How has Jyson worked for you?"></textarea>
         <button class="btn btn-primary" id="reviewSave" style="margin-top:10px;">Save review</button>
         <div class="msg" id="reviewMsg"></div>
       </div>
       <div class="panel">
-        <h3>Need help instead?</h3>
+        <h2>Need help instead?</h2>
         <p class="panel-lede">Email <a href="mailto:Jysonsupport@gmail.com">Jysonsupport@gmail.com</a>. Never send passwords, API keys or card numbers.</p>
       </div>
     </section>
