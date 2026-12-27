@@ -1,16 +1,24 @@
 -- The owner's Live tab on the account page (owner, 23 Dec 2026: "see live how many PCs run without asking"). Nothing new
 -- is collected: my_features() still only counts how often it was asked (one running Jyson asks every 2 minutes), now in
 -- 10-minute steps instead of hours, so "now" is really now. No address, ID or account.
-create or replace function public.my_features()
+-- counted => false (27 Dec): that PC asked not to be in the sum (Settings, or the box in the installer). Versions up to
+-- 1.3.1 ask without it and are counted, as before. The grants of the old function go with it, so they are given again.
+drop function if exists public.my_features();
+create or replace function public.my_features(counted boolean default true)
 returns jsonb language plpgsql volatile security definer set search_path to '' as $$
 begin
   begin
+    if counted is not false then
     insert into jyson_private.use_hours as u (hour, asked) values (date_bin('10 minutes', now(), timestamptz '2026-01-01 00:00+00'), 1)
     on conflict (hour) do update set asked = u.asked + 1;
+    end if;
   exception when others then null;           -- counting never keeps Jyson from its answer
   end;
   return jyson_private.my_features();
 end $$;
+revoke all on function public.my_features(boolean) from public;
+grant execute on function public.my_features(boolean) to anon, authenticated, service_role;
+notify pgrst, 'reload schema';
 
 create or replace function jyson_private.admin_live()
 returns jsonb language plpgsql stable security definer set search_path to '' as $$
