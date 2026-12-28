@@ -14,5 +14,12 @@
 # current APK (Gemini, 11 Dec): a PC-only release without it must not break this link. Bump it with each new APK.
 [[redirects]]
   from = "/android"
+  to = "https://github.com/MrSausainis/Jyson/releases/download/1.3.2/Jyson-Mobile-Light.apk"
+  status = 302
+
+# The full version: with notification access (music control, messages, calls on the PC). Play Protect blocks it on some
+# phones, so the app itself links here (Settings > Permissions), not the front page.
+[[redirects]]
+  from = "/android-full"
   to = "https://github.com/MrSausainis/Jyson/releases/download/1.3.2/Jyson-Mobile.apk"
   status = 302
