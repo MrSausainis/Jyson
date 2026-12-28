@@ -37,6 +37,17 @@ export function paymentIdFrom(snapshot: any, event: any = null): string | null {
   return null;
 }
 
+// What the buyer tried on an unpaid order ("Payment: rejected"), newest first. For the owner's audit only.
+async function paymentTrail(payseraOrderId: string): Promise<string[]> {
+  try {
+    const res = await fetch(`https://api.paysera.com/checkout-event-collection/integration/v1/order/${encodeURIComponent(payseraOrderId)}/activity`,
+                            { headers: { Authorization: `Bearer ${await payseraToken()}`, "Accept-Language": "en" } });
+    if (!res.ok) return [`activity not read: ${res.status}`];
+    const items = (await res.json())?.items;
+    return (Array.isArray(items) ? items : []).filter((i: any) => i?.entity_type === "payment").slice(0, 6).map((i: any) => String(i.label).slice(0, 80));
+  } catch { return ["activity not read"]; }
+}
+
 // Read the order from Paysera and act on it: paid -> fulfil once, canceled -> mark ours canceled, else nothing.
 // Throws when Paysera can't be read (the caller decides whether that is a retry).
 export async function settleOrder(admin: any, payseraOrderId: string, hint: { event?: any; snapshot?: any; source: string }) {
@@ -49,7 +60,13 @@ export async function settleOrder(admin: any, payseraOrderId: string, hint: { ev
     await logEvent(admin, "canceled", payseraOrderId, { source: hint.source });
     return { status };
   }
-  if (status !== "paid") return { status };
+  if (status !== "paid") {
+    if (hint.source === "reconcile_admin") {
+      const payments = await paymentTrail(payseraOrderId);
+      if (payments.length) await logEvent(admin, "unpaid", payseraOrderId, { order: status, payments });
+    }
+    return { status };
+  }
   const e = hint.event, s = hint.snapshot;
   const isTest = Boolean(e?.is_test ?? s?.is_test ?? e?.payment?.is_test ?? order?.is_test ?? false);
   const { data: result, error } = await admin.rpc("fulfil_paysera_order", {

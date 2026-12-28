@@ -442,6 +442,9 @@ async function startCheckout(tierKey) {
     el("legalPanel").scrollIntoView({ block: "start", behavior: "auto" });
     return;
   }
+  const buy = el("upgradeLifetimeBtn");
+  if (buy.disabled) return;                      // every click made one more Paysera order
+  setBusy(buy, true);
   showMsg("upgradeMsg", "Opening Paysera checkout...", "ok");
   const { data, error } = await supa.functions.invoke("create-checkout", {
     body: {
@@ -453,12 +456,14 @@ async function startCheckout(tierKey) {
   if (error) {
     let msg = error.message;
     try { msg = (await error.context.json()).error || msg; } catch {}
+    setBusy(buy, false);
     showMsg("upgradeMsg", "Couldn't start checkout: " + msg, "error");
     return;
   }
   if (data && data.url) {
     window.location.href = data.url;
   } else {
+    setBusy(buy, false);
     showMsg("upgradeMsg", "Paysera didn't return a checkout URL - try again in a moment.", "error");
   }
 }
@@ -466,6 +471,7 @@ async function startCheckout(tierKey) {
 el("upgradeMonthlyBtn").onclick = () => startCheckout("monthly");
 el("upgradeAnnualBtn").onclick = () => startCheckout("annual");
 el("upgradeLifetimeBtn").onclick = () => startCheckout("lifetime");
+window.addEventListener("pageshow", (e) => { if (e.persisted) { setBusy(el("upgradeLifetimeBtn"), false); hideMsg("upgradeMsg"); } });   // Back from Paysera
 
 // The plans' prices from the admin panel, and the lifetime card only while its launch offer is open (places left).
 async function loadOffer() {

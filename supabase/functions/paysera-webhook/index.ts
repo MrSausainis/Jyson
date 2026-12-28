@@ -43,7 +43,8 @@ Deno.serve(async (req: Request) => {
     const { data: mine } = await admin.from("payment_orders").select("status").eq("paysera_order_id", payseraOrderId).maybeSingle();
     if (!mine) return ok({ ignored: "unknown_order" });           // not one of ours: nothing logged, nothing read
     if (!signed) await logEvent(admin, "bad_signature", payseraOrderId, { request_id: req.headers.get("X-Paysera-Request-Id") });
-    await logEvent(admin, "callback", payseraOrderId, { event: event?.event?.name ?? null, type: event?.event?.type ?? null, signed });
+    await logEvent(admin, "callback", payseraOrderId, { event: event?.event?.name ?? null, type: event?.event?.type ?? null, signed,
+      payment: signed ? event?.payment?.status ?? null : null, method: signed ? event?.payment?.method ?? null : null });
     if (mine.status === "paid") return ok({ already: true });
 
     // an unsigned body contributes nothing but the order id (not even its test flag)

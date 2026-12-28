@@ -60,6 +60,7 @@ function fakePaysera(orderState = { status: "paid", amount_paid: 1700, currency:
     if (String(url).endsWith("/orders")) return reply({ order_id: "po-1" }, 201);
     if (String(url).includes("/payment-links")) return reply({ payment_URL: "https://pay.example/l/1" }, 201);
     if (String(url).includes("/orders/")) return reply(orderState);
+    if (String(url).endsWith("/activity")) return reply({ items: [{ entity_type: "payment", label: "Payment: rejected" }, { entity_type: "order", label: "Order: active" }] });
     return reply({}, 404);
   };
   fn.sent = sent;
@@ -128,6 +129,22 @@ test("webhook: unknown orders, unpaid orders and repeats grant nothing", async (
     assert.equal(res.status, 200);
     assert.ok(!db.log.rpc.some(([n]) => n === "fulfil_paysera_order"));
   }
+});
+
+test("webhook: a failed payment grants nothing and its status is kept for the audit", async () => {
+  const db = fakeDb({ order: { status: "pending" } });
+  const failed = { event: { type: "payment", name: "status_updated" }, order: { paysera_order_id: "po-12345678" }, payment: { id: "p-1", status: "rejected", method: "card" } };
+  const res = await (await load("paysera-webhook", db, fakePaysera({ status: "pending_payment", amount_paid: 0 })))(callback(failed));
+  assert.equal(res.status, 200);
+  assert.ok(!db.log.rpc.some(([n]) => n === "fulfil_paysera_order"));
+  assert.equal(db.log.inserts.find(([, r]) => r.kind === "callback")[1].detail.payment, "rejected");
+});
+
+test("reconcile: an admin sees what was tried on an unpaid order", async () => {
+  const db = fakeDb({ isAdmin: true, open: [{ paysera_order_id: "po-1" }] });
+  const body = await (await (await load("paysera-reconcile", db, fakePaysera({ status: "pending_payment" })))(buy({}))).json();
+  assert.equal(body.still_open, 1);
+  assert.deepEqual(db.log.inserts.find(([, r]) => r.kind === "unpaid")[1].detail, { order: "pending_payment", payments: ["Payment: rejected"] });
 });
 
 test("webhook: Paysera unreachable is a 500 (Paysera retries) and an error event", async () => {
