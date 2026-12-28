@@ -709,6 +709,7 @@ async function refreshSession(){
   const sourceLabel = givenPlan ? "Given by the Jyson team" :
                       source === "paysera" ? `Paid once - Lifetime${effectiveEntitlement.lifetime_number ? ` #${effectiveEntitlement.lifetime_number}` : ""}` :
                       source === "trial" ? (effectiveEntitlement.tier_id === "release" ? "Free release membership" : "Free trial") :
+                      source === "code" && effectiveEntitlement.tier_id !== "free" ? "From a code" :
                       source === "expired" ? "Plan ended" : "Free";
   const allowedThemes = [...new Set((effectiveEntitlement.tiers?.allowed_themes || [DEFAULT_THEME]).map(themeName))]
     .filter((name) => THEME_COLORS[name]);
