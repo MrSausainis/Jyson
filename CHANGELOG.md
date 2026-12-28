@@ -3,6 +3,77 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.2
+
+The taskbar people asked for: each monitor gets its own. Plus signs for what goes wrong while you play, a memory you can read and a lot more done without AI.
+
+**Everything is still free until New Year**, with or without an account. From 1 January 2027 the basics stay free (chat, music on Mochi, the taskbar, Start, notes, clipboard, clips) and the extra looks and tools belong to Pro. Nobody is charged by itself, and what you chose is kept.
+
+### Taskbar
+
+![Three monitors, each with its own taskbar: height, look and widgets](img/changelog/1.3.2/monitors.jpg)
+
+- **Each monitor its own way**: height, look, widgets, place and hiding. Settings > Taskbar > Each monitor (you see it with two or more monitors).
+- As low as 24 px or as tall as 72 px.
+- Show only the apps that are on that monitor.
+- Start on the left with the apps in the middle.
+- Every menu slides out of the bar, and lists glide when you scroll.
+- The Windows key opens Jyson's Start in full-screen games too, on the monitor your pointer is on. Windows' own Start can show for a blink before it, because Jyson does not listen to your keyboard while a game runs.
+- The bar's menus leave when the game is back in front.
+
+### Mochi
+
+![Jyson Mochi with small signs beside it: slow internet, no internet, a battery at 18 % and three new messages](img/changelog/1.3.2/signs.jpg)
+
+- **Signs beside it while you play**: slow, unstable or no internet, a headset, mouse or gamepad at 20, 10 and 5 %, and how many messages came. Only a number, never who or what. Each one can be switched off.
+- The battery is shown only for devices that tell it to Windows. Many wireless headsets with their own USB receiver do not.
+- **Muted in a call**: it shows that you are muted, and tells you when you talk anyway.
+- Put it anywhere along the top edge.
+- Pictures and files can be dragged out of it, or copied with a right click.
+- On glass it has no line round it any more.
+
+### Memory
+
+- A new **Memory** page: notes with links between them, tags, search and a map of how everything is connected. The notes are plain Markdown files on your PC, and it can use an Obsidian folder.
+- Jyson writes what it remembers in its own words instead of copying your sentence.
+- It keeps the whole open chat in mind, in any language.
+
+### More without AI
+
+- Find, rename and move files, snap windows, change Windows settings, calendar, timers and sums by plain words, in eight languages, with a preview and undo where it matters.
+- Teach it a phrase that runs several steps, and share it as one `.jyson` file.
+- Excel, Word, PowerPoint and PDF: sort, total, chart, convert, merge and split. It asks before it changes your original.
+
+### Several PCs (off until you want it)
+
+- One mouse and keyboard for the PCs on your network. Push the pointer over the edge of the screen, copy on one and paste on the other, or drag a file across.
+- Everything between them is encrypted. It stops by itself in games.
+- Settings > Several PCs. Dragging files needs Pro on one of the PCs after New Year.
+
+### The cat
+
+![The cat on the taskbar](img/changelog/1.3.2/cat.jpg)
+
+- Give it a name and tell it what to do: come, follow me, stay, sit, sleep, roll over, wave, go home.
+- It brings your reminders and timers.
+- A double click opens Ask Jyson. One click is just for the cat.
+- Told to go home, it stays there for a while.
+
+### Also new
+
+- Live wallpaper, an experiment: a video of your own that moves behind your desktop icons. Off until you turn it on in Settings > Looks.
+- Closing the window keeps Jyson running for new installs, so its taskbar stays.
+- Every running Jyson tells our server only that one more PC is on: no name, no address, no account. You can turn that off in the installer or in Settings.
+
+### Fixes
+
+- More than 200 small faults found in an audit of the whole app.
+- Fixed: Start could open on the wrong monitor and flicker.
+- Fixed: clear glass was black over the desktop.
+- Fixed: a song without a picture from Spotify had no cover.
+- Fixed: the office tools and the CS2 timer were locked for a signed-in free account.
+- Fixed: Lifetime needs no internet any more.
+
 ## 1.3.1
 
 Jyson 1.3.1 speaks your language, and a small 3D cat moves onto your desktop.
