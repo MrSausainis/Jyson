@@ -55,10 +55,10 @@ Say the wake word or hold a key. Chats stay in their own window; quick commands 
 
 **Needs:** Windows 11. Cloud AI needs your own provider key; local AI is optional.
 
-## Free until New Year
+## Price
 
-**Everything is free until New Year**, with or without an account. Nothing is charged afterwards.
-Paid plans come later: see the [website](https://get-jyson.netlify.app/#pricing).
+**Everything is free until 31 December 2026**, with or without an account. After that the basics stay free (chat, voice, Mochi, the taskbar, clips)
+and the extras are part of Pro, with a free 14-day trial. Nobody is charged unless they buy a plan: see the [website](https://get-jyson.netlify.app/#pricing).
 
 ## Privacy
 
