@@ -3,6 +3,30 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.3
+
+A small update: Jyson for Android is easier to get, and the cat looks and moves more like a cat.
+
+**Everything is still free until New Year**, with or without an account.
+
+### Jyson on your phone
+
+![Settings > Phone link with the QR code and the steps for a USB cable](img/changelog/1.3.3/phone.jpg)
+
+- **A QR code** in Settings > Phone link: scan it, open the file, press Install. This light version can't see your notifications, so there are no phone messages or calls on the PC and less music control.
+- **A USB cable** for the full version, which many phones block without one. Jyson shows each step and installs it. You turn on USB debugging on the phone for it, and turn it off again afterwards.
+- For the cable it gets Google's own tool (8 MB) after you agree, checks that Google signed it, and deletes it when it is done.
+- Mochi offers it once when you plug a phone in. You can tell it not to ask again.
+- Tried on a Redmi so far. If your phone does something else, tell us.
+
+### The cat
+
+![The cat waving, sitting and lying down on the taskbar](img/changelog/1.3.3/cat.jpg)
+
+- Softer fur, and paws with toes and pads.
+- It waves and lies down the way cats do, and falls asleep slowly.
+- The cat is off until you turn it on in Settings > Jyson Mochi.
+
 ## 1.3.2
 
 The taskbar people asked for: each monitor gets its own. Plus signs for what goes wrong while you play, a memory you can read and a lot more done without AI.
