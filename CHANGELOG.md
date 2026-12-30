@@ -3,6 +3,54 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.4
+
+The cause of most sudden exits is gone, and Jyson does hundreds of everyday things without an AI, in your own words.
+
+**Everything is still free until New Year**, with or without an account. From 1 January 2027 the basics stay free and the extra looks and tools belong to Pro. Nobody is charged by itself, and what you chose is kept.
+
+### It stays on
+
+- The crash behind most of Jyson's sudden exits is fixed.
+- Once a day a small copy of your settings, chats, notes and keys is kept on your PC. A file damaged by a power cut comes back by itself.
+- If Jyson falls three times in a row at the start, it starts without the part that fails and tells you.
+- Buttons at the bottom edge of the screen take clicks again. An invisible window of Jyson's was in the way.
+- On a bad connection your voice gets a second try, and big downloads wait on metered networks.
+
+### Without an AI
+
+![A chat where Jyson answers with your top songs of the month and your CS2 win rate](img/changelog/1.3.4/numbers.jpg)
+
+- **Say it your own way**, in English, Lithuanian, Russian, Ukrainian, Polish, Latvian, German or Spanish: "stop the music in 20 minutes", "why did my PC restart", "remind me every weekday at 7", "Discord is frozen".
+- **Your own numbers**: top songs and artists, CS2 matches, time in each app, clips, reminders. They are counted on your PC. An AI gets them only when you ask it about them.
+- **Better memory**: Jyson finds what you told it before, also when you ask in another language, and can look into earlier chats.
+- Put a link in your message and the AI reads that page.
+
+### Windows
+
+- **After a restart** say "open what I had before": your apps, folders and files come back in their places. Save your own sets too: "save my windows as work".
+- "Put my desktop icons back" when Windows mixes them up.
+- **Repairs**: "fix my internet", "no sound", "fix the printer". They are also in Settings > Windows tweaks.
+- Mochi can unzip a download and copy the words out of a screenshot.
+
+### Looks
+
+![Four of the new themes: Ocean, Matcha, Sunset and Sakura](img/changelog/1.3.4/themes.jpg)
+
+- **Nine new themes** that colour the whole window: Midnight, Ocean, Aurora, Matcha, Coffee, Sunset, Sakura, Neon and Gold.
+- Text size with Ctrl + and Ctrl -.
+- The hotkey page draws your real keyboard: six sizes and the letters of your language.
+- Bigger clipboard pictures.
+
+### The cat
+
+![The cat's new tree and the cat lying beside it](img/changelog/1.3.4/cat.jpg)
+
+- Pet it and it answers in new ways.
+- A new tree with places to sit, stand and sleep.
+- It climbs your desktop widgets, and no longer spins when you hold it by the tail.
+- The cat is off until you turn it on in Settings > Jyson Mochi.
+
 ## 1.3.3
 
 A small update: Jyson for Android is easier to get, and the cat looks and moves more like a cat.
