@@ -34,7 +34,7 @@
     <a href="#safe">Is it safe?</a>
   </nav>
   <a class="notch-account" href="account.html">Account</a>
-  <a class="btn btn-primary btn-small dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.4/Jyson-AI-Setup.exe">Download</a>
+  <a class="btn btn-primary btn-small dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.5/Jyson-AI-Setup.exe">Download</a>
 </header>
 
 <main id="main-content">
@@ -43,7 +43,7 @@
       <h1>Windows, but yours.</h1>
       <p class="lede">A new taskbar, an island at the top, widgets on the desktop, an assistant you can talk to. And a cat.</p>
       <div class="top-actions">
-        <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.4/Jyson-AI-Setup.exe">Download for Windows</a>
+        <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.5/Jyson-AI-Setup.exe">Download for Windows</a>
         <button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button>
         <a class="btn btn-secondary" href="#looks">See what it does</a>
       </div>
@@ -194,12 +194,12 @@
       <div class="safe">
         <div class="vt">
           <img class="puss puss-sleep" style="--x:68%" src="img/site/puss-sleep.webp" width="291" height="190" alt="" loading="lazy" />
-          <p class="vt-num"><b>62</b> of 63</p>
+          <p class="vt-num"><b>62</b> of 64</p>
           <p>antivirus engines on VirusTotal found nothing in the installer. BitDefender, ESET, Malwarebytes, Sophos and Symantec are among them.</p>
-          <div class="vt-bar" role="img" aria-label="62 engines found nothing, 1 flagged it"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i></div>
-          <p class="vt-one"><span aria-hidden="true"></span>One flagged it: Microsoft, as Trojan:Win32/Wacatac.B!ml. The ending ml means a guess by machine learning. We think it is a false alarm, because the other 62 found nothing, but Microsoft Defender may block the file. If it does, leave your protection on and take <a class="text-link" href="https://github.com/MrSausainis/Jyson/releases/tag/1.3.1" target="_blank" rel="noopener">Jyson 1.3.1</a>, which Microsoft did not flag, until this is cleared up.</p>
-          <a class="btn btn-secondary" href="https://www.virustotal.com/gui/file/0dce113064d04d892c0c9683fab5651f31d048f0561ef42e783a7b45cfffef99" target="_blank" rel="noopener">Open the VirusTotal report</a>
-          <p class="fine">Jyson 1.3.4, scanned 30 December 2026. Avast, AVG, ClamAV, Kaspersky and Rising ran out of time and gave no answer.</p>
+          <div class="vt-bar" role="img" aria-label="62 engines found nothing, 2 flagged it"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i></div>
+          <p class="vt-one"><span aria-hidden="true"></span>Two flagged it: Microsoft, as Trojan:Win32/Wacatac.B!ml, and DeepInstinct, which names no virus. The ending ml means a guess by machine learning, and DeepInstinct works by machine learning too. We think both are false alarms, because the other 62 found nothing, but Microsoft Defender may block the file. If it does, leave your protection on and take <a class="text-link" href="https://github.com/MrSausainis/Jyson/releases/tag/1.3.1" target="_blank" rel="noopener">Jyson 1.3.1</a>, which Microsoft did not flag, until this is cleared up.</p>
+          <a class="btn btn-secondary" href="https://www.virustotal.com/gui/file/cb4834827f909e6046803cec72f16d9d91c7bfed60b97042a0a5e5f22ec34679" target="_blank" rel="noopener">Open the VirusTotal report</a>
+          <p class="fine">Jyson 1.3.5, scanned 31 December 2026. Avast, AVG, Kaspersky and Rising ran out of time and gave no answer.</p>
         </div>
         <ul class="facts">
           <li><b>Why Windows warns you</b>Jyson is new and the installer has no paid code-signing certificate yet. Windows usually warns about apps like that.</li>
@@ -211,8 +211,8 @@
       </div>
       <details class="sha">
         <summary>Check that your file is the real one</summary>
-        <p>Right-click an empty place in your Downloads folder, choose Open in Terminal and run <code>Get-FileHash Jyson-AI-Setup.exe</code>. For Jyson 1.3.4 it must show:</p>
-        <p class="sha-line"><code id="sha">0DCE113064D04D892C0C9683FAB5651F31D048F0561EF42E783A7B45CFFFEF99</code><button type="button" class="link-btn" id="shaCopy">Copy</button></p>
+        <p>Right-click an empty place in your Downloads folder, choose Open in Terminal and run <code>Get-FileHash Jyson-AI-Setup.exe</code>. For Jyson 1.3.5 it must show:</p>
+        <p class="sha-line"><code id="sha">CB4834827F909E6046803CEC72F16D9D91C7BFED60B97042A0A5E5F22EC34679</code><button type="button" class="link-btn" id="shaCopy">Copy</button></p>
         <p>If it is different, delete the file and download it again from this page.</p>
       </details>
     </div>
@@ -308,7 +308,7 @@
     <div class="shell">
       <h2>Make it yours.</h2>
       <p data-free="Free to start.">Everything is free until New Year.</p>
-      <div class="top-actions"><a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.4/Jyson-AI-Setup.exe">Download for Windows</a><button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button></div>
+      <div class="top-actions"><a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.5/Jyson-AI-Setup.exe">Download for Windows</a><button class="btn btn-primary dl-phone" type="button" data-send-to-pc>Send this page to my PC</button></div>
       <div class="lastbar" aria-hidden="true"><img class="puss puss-loaf" style="--x:71%" src="img/site/puss-loaf.webp" width="262" height="244" alt="" loading="lazy" /><img src="img/site/lastbar.webp" width="1600" height="69" alt="" loading="lazy" /></div>
     </div>
   </section>
@@ -356,8 +356,8 @@
     </div>
   </div>
   <div class="steps-foot">
-    <p>Jyson 1.3.4 · 89 MB · <a class="text-link" href="https://www.virustotal.com/gui/file/0dce113064d04d892c0c9683fab5651f31d048f0561ef42e783a7b45cfffef99" target="_blank" rel="noopener">62 of 63 antivirus engines found nothing, Microsoft flagged it</a></p>
-    <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.4/Jyson-AI-Setup.exe">Download</a>
+    <p>Jyson 1.3.5 · 89 MB · <a class="text-link" href="https://www.virustotal.com/gui/file/cb4834827f909e6046803cec72f16d9d91c7bfed60b97042a0a5e5f22ec34679" target="_blank" rel="noopener">62 of 64 antivirus engines found nothing, Microsoft and DeepInstinct flagged it</a></p>
+    <a class="btn btn-primary dl" href="https://github.com/MrSausainis/Jyson/releases/download/1.3.5/Jyson-AI-Setup.exe">Download</a>
   </div>
   <p class="fine">Click Run anyway only for the file from this page. No &ldquo;Run anyway&rdquo; button? Then Smart App Control, or a rule set by your work or school, is probably blocking it, and Jyson may not run on that PC yet.</p>
 </dialog>

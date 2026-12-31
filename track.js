@@ -28,7 +28,7 @@ document.querySelectorAll('a[href*="Jyson-AI-Setup.exe"]').forEach((btn) => {
         "Content-Type": "application/json",
         "apikey": SUPABASE_KEY
       },
-      body: JSON.stringify({ p_version: "1.3.4", p_source: SRC, p_platform: platform() })
+      body: JSON.stringify({ p_version: "1.3.5", p_source: SRC, p_platform: platform() })
     }).catch(() => {});
   });
 });
