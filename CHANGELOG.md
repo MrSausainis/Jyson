@@ -3,6 +3,33 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.5
+
+A small one with fixes: sound survives a headset that disconnects, and Start does what you expect from it.
+
+**Everything is still free until New Year**, with or without an account. From 1 January 2027 the basics stay free and the extra looks and tools belong to Pro. Nobody is charged by itself, and what you chose is kept.
+
+### Sound
+
+- When a headset disconnects, Jyson no longer holds up Windows' sound. Before, the programs that play sound could freeze with it.
+- Clean mic waits a little longer between tries instead of opening your devices every two seconds, and the window never waits for it.
+- If the sound engine of Windows itself is frozen, "no sound" can restart it.
+- Clips get the sound of your PC back when Windows' sound was restarted.
+
+### Start and the taskbar
+
+![Start with cmd typed: Command Prompt is the best match, and its menu has Run as administrator](img/changelog/1.3.5/start.jpg)
+
+- Type `cmd`, `powershell` or `taskmgr` and get exactly that program.
+- A right click on Windows' own programs has **Run as administrator**, Pin to taskbar and Open file location.
+- PowerShell and other programs open in your own folder, not in Jyson's.
+- The box with background apps closes when you click somewhere else.
+
+### ASUS gaming laptops
+
+- **Turbo by itself while a game runs**: the laptop's own Turbo mode, more speed and louder fans. The normal mode comes back after the game, on battery, or when heat slows the graphics card.
+- It is off until you want it: Settings > System > Power, with Jyson power plans on Auto. Only laptops that have this mode show it.
+
 ## 1.3.4
 
 The cause of most sudden exits is gone, and Jyson does hundreds of everyday things without an AI, in your own words.
