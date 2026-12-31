@@ -747,7 +747,7 @@ async function refreshSession(){
   el("overviewPlanNote").textContent = planNote
     || (source === "expired" ? "Your plan ended. You are back on Free."
     : effectiveEntitlement.tier_id !== "free" ? (endDay ? `Active until ${endDay}.` : "This plan has no end date.")
-    : Date.now() < FREE_UNTIL ? "Every feature is free until 31 December 2026. After that the basics stay free."
+    : Date.now() < FREE_UNTIL ? "Every feature is free until 4 January 2027. After that the basics stay free."
     : "The basics, free for good.");
   el("planManual").textContent = planNote;
   el("planManual").classList.toggle("hidden", !planNote);
@@ -851,7 +851,7 @@ async function confirmCurrentLegal() {
 el("legalConfirmBtn").onclick = confirmCurrentLegal;
 el("legalRetryBtn").onclick = refreshSession;
 
-const FREE_UNTIL = Date.parse("2027-01-01T00:00:00+02:00");
+const FREE_UNTIL = Date.parse("2027-01-05T00:00:00+02:00");
 function renderFeatures(tier){
   const rows = [
     ["Cloud AI requests", tier.cloud_enabled],
@@ -866,7 +866,7 @@ function renderFeatures(tier){
       <span class="feature-name">${name}</span>
     </div>`).join("");
 
-  const noteText = rows.some(([, on]) => !on) && Date.now() < FREE_UNTIL ? "Until 31 December 2026 every feature is on for everyone, whatever the plan." : {
+  const noteText = rows.some(([, on]) => !on) && Date.now() < FREE_UNTIL ? "Until 4 January 2027 every feature is on for everyone, whatever the plan." : {
     all: "Every paid feature added later is included too, for good.",
     subscription: "Every paid feature added later is included too, while this plan is active.",
     none: "Paid features added later are not part of this plan.",

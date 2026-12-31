@@ -103,7 +103,7 @@ Promise.all([
   const line = document.getElementById("trialLine");
   if (release) {
     if (fact) fact.innerHTML = `<strong>Free until ${longDate(release)}.</strong> Every feature, no card. After that the basics stay free and the extras need a plan. You are never charged unless you buy one.`;
-    if (line) line.textContent = "After New Year the basics stay free: chat, voice, music on Mochi and the taskbar. The extras come with a plan.";
+    if (line) line.textContent = "After that the basics stay free: chat, voice, music on Mochi and the taskbar. The extras come with a plan.";
   } else if (trialOpen && p.trial_on_signup) {
     if (fact) fact.innerHTML = `<strong>Free trial.</strong> Every new account gets every feature for ${days} days. No card, nothing to pay, and it ends by itself.`;
     if (line) line.textContent = `${days}-day free trial for every new account. No card needed.`;
@@ -115,9 +115,9 @@ Promise.all([
     if (fact) fact.innerHTML = "<strong>Free to start.</strong> Jyson works on Free, no card needed.";
     if (line) line.textContent = "";
   }
-  if (!release) document.querySelectorAll("[data-free]").forEach((e) => { e.textContent = e.dataset.free; });   // after New Year
+  if (!release) document.querySelectorAll("[data-free]").forEach((e) => { e.textContent = e.dataset.free; });   // after the free time
   const note = document.getElementById("pricingNote");
-  if (note) note.textContent = show && p.checkout_open ? (release ? `Everything is free until ${longDate(release)}, with or without an account. ` : "") + "Lifetime is one payment, bought on your account page; " + (release ? "Monthly and Yearly come after New Year." : "Monthly and Yearly are not on sale yet.")
+  if (note) note.textContent = show && p.checkout_open ? (release ? `Everything is free until ${longDate(release)}, with or without an account. ` : "") + "Lifetime is one payment, bought on your account page; " + (release ? "Monthly and Yearly come later." : "Monthly and Yearly are not on sale yet.")
     : release ? `Everything is free until ${longDate(release)}, with or without an account.` + (show ? " These are the planned prices after that. Nothing can be bought yet." : "")
     : show ? "These are the planned prices. Paid plans aren't on sale yet while we finish the paperwork - until then the free trial gives you every paid feature."
     : trialOpen ? "Paid plans aren't on sale yet - we're finishing the paperwork to sell them. Until prices are announced, the free trial gives you everything the paid version has: every feature, no card, and it ends by itself."

@@ -57,7 +57,7 @@ Say the wake word or hold a key. Chats stay in their own window; quick commands 
 
 ## Price
 
-**Everything is free until 31 December 2026**, with or without an account. After that the basics stay free (chat, voice, Mochi, the taskbar, clips)
+**Everything is free until 4 January 2027**, with or without an account. After that the basics stay free (chat, voice, Mochi, the taskbar, clips)
 and the extras are part of Pro, with a free 14-day trial. Nobody is charged unless they buy a plan: see the [website](https://get-jyson.netlify.app/#pricing).
 
 ## Privacy
