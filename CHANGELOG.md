@@ -19,7 +19,7 @@ Jyson always opens now, and what breaks starts again by itself.
 
 - The taskbar starts again right after a crash, and it never gives up.
 - A main window or a Start that stopped answering is replaced.
-- If the whole of Jyson stops answering, it is started again after about 45 seconds.
+- If the whole of Jyson stops answering, it is started again after about 40 seconds.
 - Extensions, the memory, the sound of clips and the parts that work inside come back after an error. Before, some of them stayed off until Jyson was started again.
 
 ### Your other PC in File Explorer
