@@ -3,6 +3,37 @@
 All notable changes to Jyson AI. Downloads are on the
 [releases page](https://github.com/MrSausainis/Jyson/releases).
 
+## 1.3.6
+
+Jyson always opens now, and what breaks starts again by itself.
+
+**Everything is free until 4 January 2027**, with or without an account. After that the basics stay free and the extra looks and tools belong to Pro. Nobody is charged by itself, and what you chose is kept.
+
+### It always opens
+
+- Jyson could get stuck while closing. Then nothing happened when you clicked its icon, and only a restart of the PC or a new install helped. Now a stuck one ends by itself, and a click on the icon replaces it.
+- When Jyson is in the tray, its icon on the taskbar opens the window at once.
+- If Jyson's main file is missing, for example because an antivirus program removed it, Jyson says so instead of doing nothing.
+
+### It repairs itself
+
+- The taskbar starts again right after a crash, and it never gives up.
+- A main window or a Start that stopped answering is replaced.
+- If the whole of Jyson stops answering, it is started again after about 45 seconds.
+- Extensions, the memory, the sound of clips and the parts that work inside come back after an error. Before, some of them stayed off until Jyson was started again.
+
+### Your other PC in File Explorer
+
+![The switch in Settings: Show this PC's disks on your other PCs](img/changelog/1.3.6/disks.jpg)
+
+- The disks of your other PC appear on the left in File Explorer, like OneDrive. Open and copy its files, and put new ones in. The files that are already there are never changed or deleted.
+- It goes straight between your PCs, encrypted, and it is off until you want it: Settings > Several PCs. Turn on One mouse for several PCs on both, then the disks on the PC whose files you want.
+
+### Small things
+
+- **Win + D only on this monitor** works in games too. Sign out of Windows once after the update.
+- Say or type `put on idle power mode`. `auto`, `performance` and `off` work too.
+
 ## 1.3.5
 
 A small one with fixes: sound survives a headset that disconnects, and Start does what you expect from it.
