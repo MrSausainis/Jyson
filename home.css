@@ -50,6 +50,8 @@
 .home .text-link{color:var(--tint-soft);text-decoration:underline;text-underline-offset:3px;white-space:normal}
 .monitor{position:relative;width:min(1240px,calc(100% - 40px));margin:clamp(84px,11vh,112px) auto 0}
 .monitor video,.screen img,.screen video{display:block;width:100%;height:auto;border-radius:16px;background:#15101f}
+/* a playing film alone gets a graphics layer of its own, and a maximised browser can stand still with it (Opera GX, 2 Jan): .99 keeps it in the page, .999 not always */
+video.film{opacity:.99}
 .monitor video,.screen{box-shadow:0 0 0 1px rgba(255,255,255,.13),0 0 0 9px #08070d,0 0 0 10px rgba(255,255,255,.12),0 50px 110px rgba(0,0,0,.6);border-radius:16px}
 .still{position:absolute;right:0;top:calc(100% + 18px);appearance:none;border:0;background:none;color:var(--dim);font-size:.86rem;padding:8px 6px;cursor:pointer}
 .still:hover{color:var(--ink)}
